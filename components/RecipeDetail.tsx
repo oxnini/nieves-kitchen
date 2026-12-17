@@ -22,6 +22,7 @@ import { useModalScrollRef } from './recipe/ModalScrollContext';
 import { convertUnit, formatAmount as formatNum } from '@/lib/units';
 import CookedButton from './CookedButton';
 import DescriptionBlock from './recipe/DescriptionBlock';
+import CompanionLine from './recipe/CompanionLine';
 import AttributionLine from './recipe/AttributionLine';
 import ServingFacts from './recipe/ServingFacts';
 import RecipeTags from './recipe/RecipeTags';
@@ -508,6 +509,7 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
                     description={recipe.description}
                     dropcap={recipe.dropcap}
                   />
+                  <CompanionLine slug={recipe.id} inModal={inModal} />
                 </div>
 
                 <RecipeTags tags={recipe.tags} />
