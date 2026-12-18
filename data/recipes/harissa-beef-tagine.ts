@@ -75,7 +75,7 @@ const recipe: RecipeInput = {
 
   isVegetarian: false,
   isVegan: false,
-  isGlutenFree: true,
+  isGlutenFree: false,
   isDairyFree: true,
 
   quote:
@@ -100,7 +100,7 @@ const recipe: RecipeInput = {
 
   notes: [
     'Harissa: dried harissa and harissa paste differ a lot in strength. Start low and taste.',
-    'Stock: check the stock or stock cube is halal, as some beef cubes contain non-halal fat or flavourings. If you are cooking gluten-free, check it is gluten-free too.',
+    'Stock: check the stock or stock cube is halal, as some beef cubes contain non-halal fat or flavourings.',
     'Brown: on the Tefal Turbo Cuisine this is the lid-open programme for browning and simmering. The manual tells you to keep the lid open whenever you are cooking this way. Without a Tefal, a stainless steel pan does the same job and leaves good browned bits for the sauce.',
     'Oven: even with a lid, a pot loses more liquid over two hours than a sealed pressure cooker, which is why it gets the extra 150ml. Times here are a guide for 3 to 4cm chunks; go by the fork, not the clock.',
     'Clay tagine: the cone-shaped lid drips the steam back onto the food, so it needs less water than a pot. Clay cracks with sudden temperature changes, so always use a diffuser on the hob, keep the heat low, and never pour cold liquid into a hot tagine. If you would rather use the oven, put the cold tagine into a cold oven, then set it to 160°C.',
