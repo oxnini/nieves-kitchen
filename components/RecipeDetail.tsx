@@ -635,9 +635,27 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
                     </div>
                   </div>
                 </div>
-                {/* Authored yield, raw ("Makes 5 lángos, one each"). */}
-                {recipe.yieldText?.trim() && (
-                  <p className="mt-2 text-[13px] text-brown-medium">{recipe.yieldText.trim()}</p>
+                {/* Under the rule: the authored yield, raw ("Makes 5 lángos,
+                    one each"), with Copy ingredients at the right, at the top
+                    of the list where it can be found rather than at its foot. */}
+                {(recipe.yieldText?.trim() || !isCook) && (
+                  <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    {recipe.yieldText?.trim() ? (
+                      <p className="text-[13px] text-brown-medium">{recipe.yieldText.trim()}</p>
+                    ) : (
+                      <span aria-hidden="true" />
+                    )}
+                    {!isCook && (
+                      <button
+                        type="button"
+                        onClick={copyIngredients}
+                        className="ml-auto flex items-center gap-1.5 text-sm text-teal hover:text-teal/70 transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+                      >
+                        {copiedIngredients ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+                        {copiedIngredients ? 'Copied!' : 'Copy ingredients'}
+                      </button>
+                    )}
+                  </div>
                 )}
                 <IngredientGroupList
                   groups={recipe.ingredients}
@@ -645,15 +663,6 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
                   isChecked={isChecked}
                   toggle={toggle}
                 />
-                {!isCook && (
-                  <button
-                    onClick={copyIngredients}
-                    className="mt-2 flex items-center gap-1.5 text-sm text-teal hover:text-teal/70 transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
-                  >
-                    {copiedIngredients ? <Check size={14} /> : <Copy size={14} />}
-                    {copiedIngredients ? 'Copied!' : 'Copy ingredients'}
-                  </button>
-                )}
                 {/* The step card, mounted once (audit C9). Fixed to the
                     viewport bottom below lg, docked in this column from lg.
                     In the overlay it mounts at the sheet's foot instead. */}
