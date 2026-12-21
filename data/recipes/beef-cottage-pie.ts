@@ -123,8 +123,22 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '',
-  imageIsStock: true,
+  image: '/recipes/beef-cottage-pie-hero.webp',
+  imageIsStock: false,
+  images: [
+    {
+      url: '/recipes/beef-cottage-pie-filling.webp',
+      caption: 'The filling, simmered down until thick and glossy',
+      width: 1536,
+      height: 1530,
+    },
+    {
+      url: '/recipes/beef-cottage-pie-mash.webp',
+      caption: 'Mash spread to the edges and roughed up with a fork, before the mozzarella goes on',
+      width: 1536,
+      height: 1024,
+    },
+  ],
 };
 
 export default recipe;

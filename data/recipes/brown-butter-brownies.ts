@@ -113,8 +113,8 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '',
-  imageIsStock: true,
+  image: '/recipes/brown-butter-brownies-hero.webp',
+  imageIsStock: false,
 };
 
 export default recipe;

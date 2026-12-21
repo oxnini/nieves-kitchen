@@ -166,8 +166,8 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '',
-  imageIsStock: true,
+  image: '/recipes/chicken-katsu-hero.webp',
+  imageIsStock: false,
 };
 
 export default recipe;

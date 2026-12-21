@@ -118,7 +118,8 @@ const recipe: RecipeInput = {
     'Orange loaf. Zest 2 large oranges (or 3 medium) into the bowl in place of the lemons, keeping a small pinch of zest for the top, then juice the oranges and 1 lemon into separate cups. Simmer 120ml of the orange juice in a small pan until only about 2 tablespoons are left, 6 to 8 minutes, and let it cool. Make the batter as written, using the cooled reduced orange juice and 1 teaspoon of lemon juice in place of the 20ml of lemon juice, with 120g of fat-free yogurt and 95ml of oil (vegetable oil topped up with olive oil is good here). Bake it the same way. For the syrup, warm 2 tablespoons of orange juice, 1 teaspoon of lemon juice and 20g of sugar until the sugar dissolves, and brush it over the warm loaf. Ice the cold loaf with 85g of icing sugar whisked with about 1 tablespoon of orange juice, added a few drops at a time until thick but spreadable, and scatter the saved zest on top.',
     'Crunchy drizzle, the classic British way. Skip the syrup and the icing. Instead stir 70g of granulated sugar into 40ml of lemon juice without heating it, and spoon it over the holes in the loaf as soon as it comes out of the oven. It sets into a white, crackly crust as it cools.',
     'Lemon and poppy seed: whisk 1 tablespoon of poppy seeds into the flour.',
-    'Lemon and blueberry: toss 100g of blueberries in 1 teaspoon of the measured flour and fold them in at the very end. Allow 5 to 10 minutes longer in the oven and test in the middle. Frozen berries work straight from the freezer.',
+    'Blueberry lemon loaf. Make the compote first, so it has time to cool. Simmer 150g of frozen blueberries with 2 tablespoons of sugar and 1 teaspoon of lemon juice for 5 to 6 minutes, until the berries burst. Stir in 1 teaspoon of cornflour mixed with 1 tablespoon of water, simmer for 1 minute more until thick, then cool it completely. Save 1 to 2 teaspoons for the glaze, spoon the rest over the batter in the tin and swirl it through with a knife. Allow 5 to 10 minutes longer in the oven and test in the middle. In place of the icing, mash the saved compote until smooth and whisk it with 100g of icing sugar and 1 tablespoon of lemon juice, until thick but pourable. Pour it over once the loaf is fully cool, since it slides off a warm cake, and let it set for about 30 minutes.',
+    'Whole blueberries, the quicker way: toss 100g of blueberries in 1 teaspoon of the measured flour and fold them in at the very end. Allow 5 to 10 minutes longer in the oven and test in the middle. Frozen berries work straight from the freezer.',
   ],
 
   storage:
@@ -126,8 +127,22 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '',
-  imageIsStock: true,
+  image: '/recipes/lemon-loaf-hero.webp',
+  imageIsStock: false,
+  images: [
+    {
+      url: '/recipes/lemon-loaf-blueberry.webp',
+      caption: 'The blueberry version from the variations, with a little lemon zest and gold leaf on the glaze',
+      width: 1536,
+      height: 1024,
+    },
+    {
+      url: '/recipes/lemon-loaf-blueberry-swirl.webp',
+      caption: 'Blueberry compote swirled through the batter, ready for the oven',
+      width: 1536,
+      height: 1024,
+    },
+  ],
 };
 
 export default recipe;

@@ -111,8 +111,8 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '',
-  imageIsStock: true,
+  image: '/recipes/harissa-beef-tagine-hero.webp',
+  imageIsStock: false,
 };
 
 export default recipe;
