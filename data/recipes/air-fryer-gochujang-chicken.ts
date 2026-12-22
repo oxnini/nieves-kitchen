@@ -103,8 +103,8 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '',
-  imageIsStock: true,
+  image: '/recipes/air-fryer-gochujang-chicken-hero.webp',
+  imageIsStock: false,
 };
 
 export default recipe;

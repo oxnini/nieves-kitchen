@@ -30,6 +30,9 @@ const recipe: RecipeInput = {
         { name: 'medium sweet potatoes (about 450 to 550g total)', amount: 2, unit: '' },
         { name: 'oil, for the potatoes', amount: 2, unit: 'tsp' },
         { name: 'grated mozzarella', amount: 100, unit: 'g', note: 2 },
+        { name: 'spring onion, sliced, to finish (optional)', amount: 0, unit: '' },
+        { name: 'fresh coriander, chopped, to finish (optional)', amount: 0, unit: '' },
+        { name: 'ripe avocado, sliced, to serve (optional)', amount: 0, unit: '' },
         { name: 'plain Greek yogurt, to serve (optional)', amount: 0, unit: '' },
       ],
     },
@@ -61,7 +64,7 @@ const recipe: RecipeInput = {
       heading: 'Melt and serve',
       items: [
         'Split the potatoes lengthways and fluff the insides with a fork. Season with salt and pepper and scatter over the mozzarella.',
-        'Air-fry at 190°C for 2 to 4 minutes, until melted. Serve alongside the cutlets, with a spoonful of plain Greek yogurt if you like.',
+        'Air-fry at 190°C for 2 to 4 minutes, until melted. Sprinkle with spring onion and coriander if you like, and serve alongside the cutlets, with sliced avocado or a spoonful of plain Greek yogurt.',
       ],
     },
   ],
@@ -98,8 +101,8 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '',
-  imageIsStock: true,
+  image: '/recipes/harissa-chicken-cutlets-sweet-potatoes-hero.webp',
+  imageIsStock: false,
 };
 
 export default recipe;
