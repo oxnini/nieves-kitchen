@@ -151,7 +151,7 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '/recipes/beef-chow-mein-hero.webp',
+  image: '/recipes/beef-chow-mein-hero-2.webp',
   imageIsStock: false,
 };
 
