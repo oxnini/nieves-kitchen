@@ -181,7 +181,7 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '/recipes/hainanese-chicken-rice-hero-2.webp',
+  image: '/recipes/hainanese-chicken-rice-hero-3.webp',
   imageIsStock: false,
 };
 
