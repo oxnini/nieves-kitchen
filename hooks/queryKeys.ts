@@ -20,3 +20,6 @@ export function currentRecipeSource(): RecipeSource {
 export function recipesQueryKey(source: RecipeSource = currentRecipeSource()) {
   return ['recipes', source] as const;
 }
+
+/** Prefix of every "my rating of this dish" query (`useMyRating`). */
+export const myRatingsKey = ['my-rating'] as const;

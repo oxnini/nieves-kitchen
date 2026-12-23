@@ -1,6 +1,7 @@
 'use client';
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { myRatingsKey } from './queryKeys';
 
 export interface MyRating {
   stars: number;
@@ -10,7 +11,7 @@ export interface MyRating {
 }
 
 const COLUMNS = 'stars, name, comment, comment_status';
-const keyFor = (slug: string) => ['my-rating', slug] as const;
+const keyFor = (slug: string) => [...myRatingsKey, slug] as const;
 
 /** This cook's own rating of one recipe. `enabled` once they have cooked it
     and have a session; until then nothing loads. */

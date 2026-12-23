@@ -8,7 +8,7 @@ import {
   type Stamp,
 } from '@/lib/passport';
 import type { CulinaryRegion, RecipeSummary } from '@/lib/types';
-import { recipesQueryKey } from './queryKeys';
+import { myRatingsKey, recipesQueryKey } from './queryKeys';
 
 export type CookTier = 'new_country' | 'new_recipe' | 'repeat';
 
@@ -99,6 +99,8 @@ export function useUndoCook() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['passport-stamps'] });
+      // The database drops the rating with the last cook of a dish.
+      queryClient.invalidateQueries({ queryKey: myRatingsKey });
     },
   });
 }
