@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { applyFilters, countActiveFilters, countWith, DEFAULT_FILTERS } from '../lib/filters';
 import { filtersFromParams, writeFilters } from '../lib/filters-url';
+import { PROTEIN_CHIP_THRESHOLD } from '../lib/collections';
 import { catalogue } from './catalogue';
 
 const all = catalogue();
@@ -55,4 +56,8 @@ test('nonsense in the URL is ignored', () => {
     filtersFromParams(new URLSearchParams('time=abc&diet=foo,&kcal=-5&protein=NaN&region=Narnia&meal=lunch&easy=maybe&tags=zzz')),
     DEFAULT_FILTERS,
   );
+});
+
+test('the "high protein" label means what the high-protein collection means', () => {
+  for (const r of catalogue()) assert.equal(r.tags.includes('high-protein'), r.nutrition.protein >= PROTEIN_CHIP_THRESHOLD, r.id);
 });

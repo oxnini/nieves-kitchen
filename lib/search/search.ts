@@ -1,6 +1,6 @@
 import { tagLabel } from '@/lib/filters';
 import type { RecipeSummary } from '@/lib/types';
-import { ALIASES, CONCEPTS, DIET_CONCEPTS, LEFT_OUT, NATIONALITIES, NEVER_HERE, type Concept } from './concepts';
+import { ALIASES, CONCEPTS, DIET_CONCEPTS, LEFT_OUT, NATIONALITIES, NEVER_HERE, NOT_A_TYPO, type Concept } from './concepts';
 import { distance, words } from './text';
 
 export interface SearchHit {
@@ -125,6 +125,10 @@ function timeTerm(minutes: number): Term {
   return { match: ({ recipe: r }) => (r.time.total <= minutes ? { score: 50, why: `Ready in ${r.time.total} min` } : { score: 0, why: null }) };
 }
 
+function calorieTerm(most: number): Term {
+  return { match: ({ recipe: r }) => (r.nutrition.calories <= most ? { score: 50, why: `${r.nutrition.calories} kcal` } : { score: 0, why: null }) };
+}
+
 const CONCEPT_KEYS = new Map<string, string>();
 for (const key of [...Object.keys(CONCEPTS), ...Object.keys(NATIONALITIES)]) CONCEPT_KEYS.set(words(key).join(' '), key);
 
@@ -210,6 +214,13 @@ function read(tokens: string[], vocabulary: Set<string>): { terms: Term[]; fixes
         continue;
       }
     }
+    // "500 calories", "500 kcal" or "500kcal", per serving.
+    const calories = /^(\d+)(?:k?cal|calorie)$/.exec(a) ?? (/^\d+$/.test(a) && b && /^(?:k?cal|calorie)$/.test(b) ? [a, a] : null);
+    if (calories) {
+      terms.push(calorieTerm(Number(calories[1])));
+      if (a === calories[1]) i++;
+      continue;
+    }
     const glued = /^(\d+)(m|min|minute|h|hr|hour)$/.exec(a);
     if (glued) {
       terms.push(timeTerm(Number(glued[1]) * (glued[2].startsWith('h') ? 60 : 1)));
@@ -241,7 +252,7 @@ function read(tokens: string[], vocabulary: Set<string>): { terms: Term[]; fixes
 }
 
 function nearest(word: string, vocabulary: Set<string>): string | null {
-  if (word.length < 4) return null;
+  if (word.length < 4 || NOT_A_TYPO.has(word)) return null;
   const limit = word.length >= 8 ? 2 : 1;
   let best: string | null = null;
   let bestDistance = limit + 1;
@@ -275,9 +286,11 @@ export function searchRecipes(recipes: RecipeSummary[], query: string): SearchRe
   if (terms.length === 0) return everything;
 
   const phrase = tokens.join(' ');
+  // "air fryer" describes a dish; the words in "or, for the air fryer: oil" do not.
+  const described = CONCEPT_KEYS.has(phrase);
   const scored = all.map((d) => {
     const fits = terms.every((t) => !t.strict || t.match(d).score > 0);
-    const whole = tokens.length > 1 && !negated && fits ? phraseMatch(d, phrase) : null;
+    const whole = tokens.length > 1 && !negated && !described && fits ? phraseMatch(d, phrase) : null;
     const matches = terms.map((t) => t.match(d)).filter((m) => m.score > 0);
     return {
       recipe: d.recipe,

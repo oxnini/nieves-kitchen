@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { getCatalogue } from '@/lib/recipes/catalogue';
+import { loadCatalogue } from '@/lib/recipes/catalogue';
 import { listPages } from '@/lib/seo';
 import { SITE_URL, absoluteUrl } from '@/lib/site';
 
@@ -8,9 +8,10 @@ export const revalidate = 3600;
 
 const STATIC_ROUTES = ['', '/recipes', '/atlas', '/pantry', '/promise', '/about'];
 
-/** Without a catalogue (CI builds have no keys) only the fixed pages. */
+/** Without a catalogue (CI builds have no keys) only the fixed pages. A failed
+    read throws, which keeps the last good sitemap in place. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const recipes = (await getCatalogue()) ?? [];
+  const recipes = (await loadCatalogue()) ?? [];
   return [
     ...STATIC_ROUTES.map((route) => ({ url: `${SITE_URL}${route}` })),
     ...listPages(recipes).map((path) => ({ url: `${SITE_URL}${path}`.replaceAll('&', '&amp;') })),

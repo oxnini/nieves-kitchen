@@ -13,6 +13,7 @@ const PHRASES: [RegExp, string][] = [
   [/\b(powdered|confectioners) sugar\b/g, 'icing sugar'],
   [/\ball purpose flour\b/g, 'plain flour'],
   [/\bheavy cream\b/g, 'double cream'],
+  [/\bair ?(?:fryers?|fried|fry|frying)\b/g, 'air fryer'],
   [/\bgarbanzo( bean)?s?\b/g, 'chickpea'],
 ];
 
@@ -41,7 +42,7 @@ function readTimes(t: string): string {
 }
 
 export function normalise(text: string): string {
-  let t = readTimes(text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase())
+  let t = readTimes(text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/(\d),(?=\d{3}\b)/g, '$1'))
     .replace(/ı/g, 'i').replace(/ł/g, 'l').replace(/ø/g, 'o').replace(/['’]/g, '')
     .replace(/[^a-z0-9]+/g, ' ').trim();
   for (const [re, to] of PHRASES) t = t.replace(re, to);
