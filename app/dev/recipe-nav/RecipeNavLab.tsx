@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { Maximize2, X } from 'lucide-react';
 import RecipeDetail from '@/components/RecipeDetail';
 import { ModalScrollContext } from '@/components/recipe/ModalScrollContext';
-import { useRecipes } from '@/hooks/useRecipes';
+import { useFullRecipes } from '@/app/dev/useFullRecipes';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { setTheme, useIsSepia } from '@/hooks/useTheme';
 import { MOCK_RECIPES } from '@/lib/mock-recipes';
@@ -289,7 +289,7 @@ export default function RecipeNavLab() {
   const [s, setS] = useState<Settings>(DEFAULTS);
   const [open, setOpen] = useState(false);
   const [loaded, setLoaded] = useState(false);
-  const { data: live = [], isPending, isError } = useRecipes();
+  const { data: live = [], isPending, isError } = useFullRecipes();
   const modalScroll = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {

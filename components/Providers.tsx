@@ -12,10 +12,7 @@ import {
 import { createPortal } from 'react-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MotionConfig } from 'framer-motion';
-import { Turnstile } from '@marsidev/react-turnstile';
-import type { SupabaseClient } from '@supabase/supabase-js';
-import { createClient } from '@/lib/supabase/client';
-import { ensureAnonymousSession } from '@/lib/supabase/anonymous';
+import dynamic from 'next/dynamic';
 import PassportOverlayProvider from './passport/PassportOverlay';
 
 /**
@@ -73,6 +70,17 @@ export function useSessionState() {
   return useContext(SessionContext);
 }
 
+// Loaded only when a cook is being checked.
+const Turnstile = dynamic(() => import('@marsidev/react-turnstile').then((m) => m.Turnstile), { ssr: false });
+
+/** The database client, fetched on demand: most visitors have no session and
+    never need it (it is the largest library on the site). */
+const loadClient = () => import('@/lib/supabase/client').then((m) => m.createClient());
+
+/** Whether this browser holds a Supabase session. @supabase/ssr keeps it in
+    the cookie `sb-<project>-auth-token`, split into `.0`, `.1` when long. */
+const hasSavedSession = () => /(?:^|;\s*)sb-[^=;]*-auth-token(?:\.\d+)?=/.test(document.cookie);
+
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 /**
@@ -104,7 +112,6 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   // in a ref so the getSession effect can tell whether a cook is waiting.
   const [host, setHost] = useState<HTMLElement | null>(null);
   const hostRef = useRef<HTMLElement | null>(null);
-  const supabaseRef = useRef<SupabaseClient | null>(null);
 
   const fail = useCallback((reason: SessionFailure) => {
     setStatus(prev => (prev === 'ready' ? prev : 'unavailable'));
@@ -124,19 +131,21 @@ export default function Providers({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let cancelled = false;
-    const supabase = createClient();
-    supabaseRef.current = supabase;
-
-    supabase.auth.getSession().then(({ data }) => {
-      if (cancelled) return;
-      if (data.session) {
-        setStatus('ready');
-        return;
-      }
-      // No session is not a failure: the journal is simply empty. Only start
-      // the check if a cook is already waiting on it (a retry from the slip).
+    // No session is not a failure: the journal is simply empty. Only start
+    // the check if a cook is already waiting on it (a retry from the slip).
+    const noSession = () => {
       if (hostRef.current) startVerifying();
       else setStatus('none');
+    };
+    if (!hasSavedSession()) {
+      noSession();
+      return;
+    }
+
+    loadClient().then((supabase) => supabase.auth.getSession()).then(({ data }) => {
+      if (cancelled) return;
+      if (data.session) setStatus('ready');
+      else noSession();
     }).catch((error: unknown) => {
       if (cancelled) return;
       console.error('Could not read the Supabase session:', error);
@@ -169,9 +178,12 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   }, []);
 
   const handleCaptchaSuccess = useCallback(async (token: string) => {
-    const supabase = supabaseRef.current;
-    if (!supabase) return;
-    const session = await ensureAnonymousSession(supabase, token);
+    const session = await Promise.all([loadClient(), import('@/lib/supabase/anonymous')])
+      .then(([supabase, { ensureAnonymousSession }]) => ensureAnonymousSession(supabase, token))
+      .catch((error: unknown) => {
+        console.error('Anonymous sign-in failed:', error);
+        return null;
+      });
     if (session) {
       setStatus('ready');
       setFailure(null);

@@ -1,7 +1,6 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { z } from 'zod';
 import type { ShoppingEntry } from '@/lib/shopping';
 
 const STORAGE_KEY = 'nieves-shopping';
@@ -15,26 +14,29 @@ const MAX_OWN_LENGTH = 120;
  * A tick remembers which recipes the line was for. More servings keep it; a
  * new recipe that needs more of the same thing brings the line back unticked.
  */
-const TickSchema = z.object({ recipes: z.array(z.string()), hidden: z.boolean().optional() });
-const OwnSchema = z.object({
-  id: z.string(),
-  text: z.string(),
-  ticked: z.boolean().optional(),
-  hidden: z.boolean().optional(),
-});
-const EntrySchema = z.object({
-  slug: z.string().min(1),
-  servings: z.number().int().min(MIN_SERVINGS).max(MAX_SERVINGS),
-});
-const StoredSchema = z.object({
-  v: z.literal(VERSION),
-  recipes: z.array(z.unknown()).catch([]),
-  ticks: z.record(z.string(), z.unknown()).catch({}),
-  own: z.array(z.unknown()).catch([]),
-});
+export interface Tick { recipes: string[]; hidden?: boolean }
+export interface OwnItem { id: string; text: string; ticked?: boolean; hidden?: boolean }
 
-export type Tick = z.infer<typeof TickSchema>;
-export type OwnItem = z.infer<typeof OwnSchema>;
+/* Checked by hand: this runs in the navbar on every page, and a validation
+   library there would weigh more than the list. */
+type Raw = Record<string, unknown>;
+const isObject = (x: unknown): x is Raw => typeof x === 'object' && x !== null && !Array.isArray(x);
+const isFlag = (x: unknown): x is boolean | undefined => x === undefined || typeof x === 'boolean';
+
+function readEntry(x: unknown): ShoppingEntry[] {
+  if (!isObject(x) || typeof x.slug !== 'string' || !x.slug) return [];
+  const n = x.servings;
+  if (typeof n !== 'number' || !Number.isInteger(n) || n < MIN_SERVINGS || n > MAX_SERVINGS) return [];
+  return [{ slug: x.slug, servings: n }];
+}
+function readTick(x: unknown): Tick[] {
+  if (!isObject(x) || !Array.isArray(x.recipes) || !x.recipes.every((r) => typeof r === 'string') || !isFlag(x.hidden)) return [];
+  return [{ recipes: x.recipes, ...(x.hidden !== undefined && { hidden: x.hidden }) }];
+}
+function readOwn(x: unknown): OwnItem[] {
+  if (!isObject(x) || typeof x.id !== 'string' || typeof x.text !== 'string' || !isFlag(x.ticked) || !isFlag(x.hidden)) return [];
+  return [{ id: x.id, text: x.text, ...(x.ticked !== undefined && { ticked: x.ticked }), ...(x.hidden !== undefined && { hidden: x.hidden }) }];
+}
 
 export interface ShoppingState {
   recipes: ShoppingEntry[];
@@ -54,18 +56,16 @@ function parse(raw: string | null): ShoppingState {
   if (!raw) return EMPTY;
   let json: unknown;
   try { json = JSON.parse(raw); } catch { return EMPTY; }
-  const stored = StoredSchema.safeParse(json);
-  if (!stored.success) return EMPTY;
-  const good = <T>(schema: z.ZodType<T>, items: unknown[]) =>
-    items.flatMap((i) => { const r = schema.safeParse(i); return r.success ? [r.data] : []; });
-  const recipes = good(EntrySchema, stored.data.recipes);
+  if (!isObject(json) || json.v !== VERSION) return EMPTY;
+  const list = (x: unknown): unknown[] => (Array.isArray(x) ? x : []);
+  const recipes = list(json.recipes).flatMap(readEntry);
   return {
     ...EMPTY,
     recipes: recipes.filter((r, i) => recipes.findIndex((o) => o.slug === r.slug) === i),
     ticks: Object.fromEntries(
-      Object.entries(stored.data.ticks).flatMap(([key, t]) => good(TickSchema, [t]).map((tick) => [key, tick])),
+      Object.entries(isObject(json.ticks) ? json.ticks : {}).flatMap(([key, t]) => readTick(t).map((tick) => [key, tick])),
     ),
-    own: good(OwnSchema, stored.data.own),
+    own: list(json.own).flatMap(readOwn),
   };
 }
 

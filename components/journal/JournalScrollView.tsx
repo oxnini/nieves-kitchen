@@ -5,7 +5,7 @@ import Link from 'next/link';
 import type { JournalEntry } from '@/lib/journal';
 import type { PassportSummary, Stamp as StampRow } from '@/lib/passport';
 import type { Recommendation } from '@/lib/passport-recommend';
-import type { Recipe, CulinaryRegion } from '@/lib/types';
+import type { RecipeSummary, CulinaryRegion } from '@/lib/types';
 import type { CancellationInput } from '@/components/passport/CountryStampSlot';
 import StampedRecipesModal from '@/components/passport/StampedRecipesModal';
 import StampsUnavailable, { type StampsFailure } from '@/components/StampsUnavailable';
@@ -27,7 +27,7 @@ export interface JournalScrollViewProps {
   /** Country -> every recipe from that country (cooked and uncooked), for
    *  `StampedRecipesModal`. The dev route may pass an empty map — the modal
    *  degrades gracefully to "no recipes from here yet". */
-  recipesByCountry: Map<string, Recipe[]>;
+  recipesByCountry: Map<string, RecipeSummary[]>;
   isLoading: boolean;
   /** Non-null replaces the skeleton with an honest dead-end state. Optional so
    *  the `/dev/journal` fixture route can keep passing fixtures only. */
@@ -63,7 +63,7 @@ export default function JournalScrollView({
 }: JournalScrollViewProps) {
   const [modalCountry, setModalCountry] = useState<string | null>(null);
 
-  const modalRecipes: Recipe[] = useMemo(() => {
+  const modalRecipes: RecipeSummary[] = useMemo(() => {
     if (!modalCountry) return [];
     return recipesByCountry.get(modalCountry) ?? [];
   }, [modalCountry, recipesByCountry]);

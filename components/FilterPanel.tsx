@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { SlidersHorizontal, X } from 'lucide-react';
 import Slider from 'rc-slider';
 import 'rc-slider/assets/index.css';
-import type { Diet, Filters, MealFilter, CulinaryRegion, Recipe } from '@/lib/types';
+import type { Diet, Filters, MealFilter, CulinaryRegion, RecipeSummary } from '@/lib/types';
 import { applyFilters, CALORIE_MAX, CALORIE_MIN, countWith, DEFAULT_FILTERS, DIETS, DIET_LABELS, TAG_GROUPS, tagLabel } from '@/lib/filters';
 import { COLLECTIONS, type Collection } from '@/lib/collections';
 import { useRecipes } from '@/hooks/useRecipes';
@@ -41,9 +41,9 @@ interface FilterPanelProps {
   activeFilterCount: number;
   /** The dishes these filters narrow (after any search or collection), so every
       count is the number the page would show. Defaults to the catalogue. */
-  pool?: Recipe[];
+  pool?: RecipeSummary[];
   /** The dishes before any collection narrows them, for the collection counts. */
-  searched?: Recipe[];
+  searched?: RecipeSummary[];
   /**
    * 'fab'    — floating action button (used in the mobile map chrome band).
    * 'chip'   — the last chip in the `/recipes` collection row: the same pill

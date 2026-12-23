@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Check } from 'lucide-react';
 import { Ribbon } from './NavIcons';
-import type { Recipe } from '@/lib/types';
+import type { RecipeSummary } from '@/lib/types';
 import { formatMinutes } from '@/lib/recipes/format';
 import PhotoPending from './recipe/PhotoPending';
 
@@ -13,7 +13,7 @@ const BLUR_PLACEHOLDER =
   'data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABwAQCdASoEAAMAA4BaJZgCdAFAAAD+4IMuyfRjna8O7m69a2dq2PrsAAA=';
 
 interface RecipeCardProps {
-  recipe: Recipe;
+  recipe: RecipeSummary;
   isFavorited?: boolean;
   isCooked?: boolean;
   featured?: boolean;

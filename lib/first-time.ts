@@ -1,4 +1,4 @@
-import type { Recipe } from './types';
+import type { RecipeSummary } from './types';
 
 /**
  * "First time cooking?": the dishes to hand someone who has never cooked,
@@ -16,10 +16,10 @@ export const FIRST_TIME: { slug: string; why: string }[] = [
 
 const SLUGS = new Set(FIRST_TIME.map((f) => f.slug));
 
-export const isFirstTime = (r: Pick<Recipe, 'id'>) => SLUGS.has(r.id);
+export const isFirstTime = (r: Pick<RecipeSummary, 'id'>) => SLUGS.has(r.id);
 
 /** In the order above. A dish no longer in the catalogue is left out. */
-export function firstTimeRecipes(recipes: Recipe[]): { recipe: Recipe; why: string }[] {
+export function firstTimeRecipes(recipes: RecipeSummary[]): { recipe: RecipeSummary; why: string }[] {
   return FIRST_TIME.flatMap(({ slug, why }) => {
     const recipe = recipes.find((r) => r.id === slug);
     return recipe ? [{ recipe, why }] : [];

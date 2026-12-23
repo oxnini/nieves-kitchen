@@ -14,7 +14,7 @@ import InstructionGroupList from '@/components/recipe/InstructionGroupList';
 import PaperTexture from '@/components/passport/PaperTexture';
 import JournalScrollView from '@/components/journal/JournalScrollView';
 import JournalLog from '@/components/journal/JournalLog';
-import { useRecipes } from '@/hooks/useRecipes';
+import { useFullRecipes } from '@/app/dev/useFullRecipes';
 import { setTheme, useIsSepia } from '@/hooks/useTheme';
 import { buildDishCount, buildJournalEntries } from '@/lib/journal';
 import { summarizeStamps } from '@/lib/passport';
@@ -700,7 +700,7 @@ export default function FrostLab() {
   const [frameClear, setFrameClear] = useState(true);
   const heroRef = useRef<HTMLElement>(null);
   const frameHeroRef = useRef<HTMLElement>(null);
-  const { data: live = [] } = useRecipes();
+  const { data: live = [] } = useFullRecipes();
 
   useEffect(() => {
     try {

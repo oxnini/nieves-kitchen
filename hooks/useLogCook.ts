@@ -1,14 +1,13 @@
 'use client';
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { createClient } from '@/lib/supabase/client';
 import {
   computeTitle,
   summarizeStamps,
   type ExplorerTitle,
   type Stamp,
 } from '@/lib/passport';
-import type { CulinaryRegion, Recipe } from '@/lib/types';
+import type { CulinaryRegion, RecipeSummary } from '@/lib/types';
 import { recipesQueryKey } from './queryKeys';
 
 export type CookTier = 'new_country' | 'new_recipe' | 'repeat';
@@ -23,14 +22,15 @@ export interface CookResult {
 export function useLogCook() {
   const queryClient = useQueryClient();
 
-  const mutation = useMutation<CookResult, Error, Recipe>({
+  const mutation = useMutation<CookResult, Error, RecipeSummary>({
     mutationFn: async (recipe) => {
+      const { createClient } = await import('@/lib/supabase/client');
       const supabase = createClient();
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) throw new Error('No session — please reload the page');
 
       const existing = (queryClient.getQueryData<Stamp[]>(['passport-stamps']) ?? []);
-      const recipes = queryClient.getQueryData<Recipe[]>(recipesQueryKey()) ?? [];
+      const recipes = queryClient.getQueryData<RecipeSummary[]>(recipesQueryKey()) ?? [];
 
       const countryToRegion = new Map<string, CulinaryRegion>();
       for (const r of recipes) {
@@ -86,6 +86,7 @@ export function useUndoCook() {
   const queryClient = useQueryClient();
   return useMutation<void, Error, string>({
     mutationFn: async (stampId) => {
+      const { createClient } = await import('@/lib/supabase/client');
       const supabase = createClient();
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) throw new Error('No session — please reload the page');

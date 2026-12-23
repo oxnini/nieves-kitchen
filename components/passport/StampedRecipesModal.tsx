@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { X, ChevronDown, Trash2 } from 'lucide-react';
-import type { Recipe } from '@/lib/types';
+import type { RecipeSummary } from '@/lib/types';
 import type { Stamp as StampRow } from '@/lib/passport';
 import { useFocusTrap } from './hooks/useFocusTrap';
 import { useScrollLock } from '@/hooks/useScrollLock';
@@ -12,7 +12,7 @@ import InkMark from './InkMark';
 interface Props {
   country: string;
   /** All recipes from this country — cooked and uncooked. */
-  recipes: Recipe[];
+  recipes: RecipeSummary[];
   /** Stamps keyed by recipe id. Uncooked recipes simply have no entry. */
   stampsByRecipe: Map<string, StampRow[]>;
   /** Deletes one `passport_stamps` row. Omit it (the `/dev/journal` fixture
@@ -22,7 +22,7 @@ interface Props {
 }
 
 interface CookedEntry {
-  recipe: Recipe;
+  recipe: RecipeSummary;
   stamps: StampRow[];
   latest: string;
   count: number;
@@ -44,7 +44,7 @@ export default function StampedRecipesModal({
 
   const { cooked, uncooked, region } = useMemo(() => {
     const cookedList: CookedEntry[] = [];
-    const uncookedList: Recipe[] = [];
+    const uncookedList: RecipeSummary[] = [];
     for (const r of recipes) {
       const stamps = stampsByRecipe.get(r.id);
       if (stamps && stamps.length > 0) {
@@ -183,7 +183,7 @@ function RecipesDivider() {
 function CookedRow({
   recipe, stamps, latest, count, onRemoveStamp, onNavigate,
 }: {
-  recipe: Recipe;
+  recipe: RecipeSummary;
   stamps: StampRow[];
   latest: string;
   count: number;
@@ -363,7 +363,7 @@ function LedgerRow({
 
 function UncookedRow({
   recipe, onNavigate,
-}: { recipe: Recipe; onNavigate: () => void }) {
+}: { recipe: RecipeSummary; onNavigate: () => void }) {
   return (
     <li className="border-b border-dotted border-brown-light/30 last:border-b-0 py-3">
       <Link

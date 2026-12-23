@@ -34,7 +34,7 @@ import { Eyebrow } from '@/components/courtyard/Eyebrow';
 import type { PantryEntry, PantryKind } from '@/data/pantry';
 import { useRecipes } from '@/hooks/useRecipes';
 import { formatMinutes } from '@/lib/recipes/format';
-import type { Recipe } from '@/lib/types';
+import type { RecipeSummary } from '@/lib/types';
 
 /* ── Small pieces ─────────────────────────────────────────────────────────── */
 
@@ -113,7 +113,7 @@ function Passage({ prophetic }: { prophetic: NonNullable<PantryEntry['prophetic'
   );
 }
 
-function CookWith({ entry, recipes }: { entry: PantryEntry; recipes: Recipe[] }) {
+function CookWith({ entry, recipes }: { entry: PantryEntry; recipes: RecipeSummary[] }) {
   const list = recipes.filter((r) => r.featuredIngredients.includes(entry.slug));
   return (
     <div>
@@ -158,7 +158,7 @@ function SpreadContent({
   reserveTopRight = false,
 }: {
   entry: PantryEntry;
-  recipes: Recipe[];
+  recipes: RecipeSummary[];
   artSize?: number;
   /** The mobile overlay's close button sits absolute top-right of the panel;
       reserve clearance so the art never sits under it (C2, fix round 1). */
@@ -184,7 +184,7 @@ function SpreadContent({
 }
 
 /* ── Mobile spread overlay (paper, not glass) ────────────────────────────── */
-function SpreadOverlay({ entry, recipes, onClose }: { entry: PantryEntry; recipes: Recipe[]; onClose: () => void }) {
+function SpreadOverlay({ entry, recipes, onClose }: { entry: PantryEntry; recipes: RecipeSummary[]; onClose: () => void }) {
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
     if (e.key === 'Escape') onClose();
   }, [onClose]);

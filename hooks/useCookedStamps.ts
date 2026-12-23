@@ -2,7 +2,6 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { useCallback, useMemo } from 'react';
-import { createClient } from '@/lib/supabase/client';
 import { summarizeStamps, type Stamp } from '@/lib/passport';
 import {
   buildDishCount,
@@ -83,6 +82,7 @@ export function useCookedStamps() {
   const stampsQuery = useQuery<Stamp[]>({
     queryKey: ['passport-stamps'],
     queryFn: async () => {
+      const { createClient } = await import('@/lib/supabase/client');
       const supabase = createClient();
       const { data, error } = await supabase
         .from('passport_stamps')

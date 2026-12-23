@@ -1,5 +1,5 @@
 import type { UnitSystem } from '@/hooks/useUnitPref';
-import type { Recipe } from '@/lib/types';
+import type { RecipeSummary } from '@/lib/types';
 import { convertUnit, formatAmount } from '@/lib/units';
 
 /**
@@ -417,7 +417,7 @@ const sortName = (line: ShoppingLine) => line.label.toLowerCase().replace(/^(fre
  * Lines for every recipe on the list, scaled and grouped by aisle. Slugs the
  * catalogue no longer has are skipped; empty groups are left out.
  */
-export function buildShoppingList(entries: ShoppingEntry[], catalogue: Recipe[]): ShoppingGroup[] {
+export function buildShoppingList(entries: ShoppingEntry[], catalogue: RecipeSummary[]): ShoppingGroup[] {
   const bySlug = new Map(catalogue.map((r) => [r.id, r]));
   const wanted = new Map<string, { needs: Need[]; parts: AmountPart[]; recipes: Map<string, string> }>();
 

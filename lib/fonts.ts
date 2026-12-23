@@ -1,4 +1,4 @@
-import { Courier_Prime } from 'next/font/google';
+import localFont from 'next/font/local';
 
 /**
  * The passport cancellation face (CancellationMark): it needs a real bold
@@ -7,9 +7,12 @@ import { Courier_Prime } from 'next/font/google';
  * (app/journal, app/dev), not the root layout, so other pages don't download
  * it (audit F21, spec §4.1). Apply `stampCancel.variable` to a wrapper there.
  */
-export const stampCancel = Courier_Prime({
-  subsets: ['latin'],
+export const stampCancel = localFont({
+  src: [
+    { path: '../app/fonts/courier-prime.woff2', weight: '400', style: 'normal' },
+    { path: '../app/fonts/courier-prime-bold.woff2', weight: '700', style: 'normal' },
+  ],
   variable: '--font-stamp-cancel',
-  weight: ['400', '700'],
   display: 'swap',
+  adjustFontFallback: false,
 });

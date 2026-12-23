@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { searchRecipes } from '../lib/search/search';
 import { catalogue } from './catalogue';
+import type { RecipeSummary } from '../lib/types';
 
 const all = catalogue();
 const by = new Map(all.map((r) => [r.id, r]));
@@ -15,7 +16,7 @@ test('searches that returned nothing in the December audit now find dishes', () 
 });
 
 test('facet words mean what they say', () => {
-  const every = (q: string, ok: (r: (typeof all)[number]) => boolean) => {
+  const every = (q: string, ok: (r: RecipeSummary) => boolean) => {
     const hits = find(q);
     assert.ok(hits.length > 0, q);
     for (const id of hits) assert.ok(ok(by.get(id)!), `${q}: ${id}`);
@@ -115,7 +116,7 @@ test('leaving out something the diet flags do not cover finds nothing, and says 
 });
 
 test('leaving out meat, dairy or gluten follows the diet flags', () => {
-  const ok = { veg: (r: (typeof all)[number]) => r.isVegetarian || r.isVegan, gf: (r: (typeof all)[number]) => r.isGlutenFree, df: (r: (typeof all)[number]) => r.isDairyFree || r.isVegan };
+  const ok = { veg: (r: RecipeSummary) => r.isVegetarian || r.isVegan, gf: (r: RecipeSummary) => r.isGlutenFree, df: (r: RecipeSummary) => r.isDairyFree || r.isVegan };
   const cases: [string, (keyof typeof ok)[]][] = [
     ['no meat', ['veg']], ['meat-free', ['veg']], ['meatless', ['veg']], ['no dairy', ['df']], ['free from dairy', ['df']], ['lactose free', ['df']], ['no milk', ['df']],
     ["can't have gluten", ['gf']], ['gluten intolerant', ['gf']], ['no gluten', ['gf']], ['no meat or dairy', ['veg', 'df']], ['quick no dairy', ['df']], ['gluten free sauce', ['gf']],

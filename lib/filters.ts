@@ -1,4 +1,4 @@
-import type { Diet, Filters, Recipe } from './types';
+import type { Diet, Filters, RecipeSummary } from './types';
 
 export const TAG_GROUPS = [
   {
@@ -65,7 +65,7 @@ export const DIET_LABELS: Record<Diet, string> = {
 };
 
 /** The recipe's own flags, not its tags. Vegan implies vegetarian and dairy-free. */
-export function fitsDiet(r: Pick<Recipe, 'isVegan' | 'isVegetarian' | 'isGlutenFree' | 'isDairyFree'>, diet: Diet): boolean {
+export function fitsDiet(r: Pick<RecipeSummary, 'isVegan' | 'isVegetarian' | 'isGlutenFree' | 'isDairyFree'>, diet: Diet): boolean {
   switch (diet) {
     case 'vegan': return r.isVegan;
     case 'vegetarian': return r.isVegetarian || r.isVegan;
@@ -92,7 +92,7 @@ export const DEFAULT_FILTERS: Filters = {
 
 /** Everything narrows: tags and diets combine as "and". Regions are "or",
     since a dish has only one. */
-export function applyFilters<T extends Recipe>(allRecipes: T[], filters: Filters): T[] {
+export function applyFilters<T extends RecipeSummary>(allRecipes: T[], filters: Filters): T[] {
   return allRecipes.filter(r => {
     if (filters.mealType !== 'all' && r.category !== filters.mealType) return false;
     if (r.nutrition.protein < filters.minProtein) return false;
@@ -107,7 +107,7 @@ export function applyFilters<T extends Recipe>(allRecipes: T[], filters: Filters
 }
 
 /** How many dishes would be left if `patch` were chosen on top of `filters`. */
-export function countWith(recipes: Recipe[], filters: Filters, patch: Partial<Filters>): number {
+export function countWith(recipes: RecipeSummary[], filters: Filters, patch: Partial<Filters>): number {
   return applyFilters(recipes, { ...filters, ...patch }).length;
 }
 

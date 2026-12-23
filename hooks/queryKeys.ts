@@ -1,6 +1,5 @@
 /**
- * Shared TanStack Query keys. Centralised so that producers (`useRecipes`,
- * `useRecipeIndex`) and consumers reading from the cache directly
+ * Shared TanStack Query keys. Centralised so that producers (`useRecipes`) and consumers reading from the cache directly
  * (`useLogCook` peeks at the cached recipe list to compute region tier
  * unlocks) cannot drift apart.
  *
@@ -17,12 +16,7 @@ export function currentRecipeSource(): RecipeSource {
   return USE_MOCK ? 'mock' : 'live';
 }
 
-/** Full-row recipe list — used by anything that needs ingredients/steps. */
+/** The catalogue of recipe summaries (`RecipeSummary`). */
 export function recipesQueryKey(source: RecipeSource = currentRecipeSource()) {
   return ['recipes', source] as const;
-}
-
-/** Slim recipe index — id/slug/title/country/region/coordinates/etc. */
-export function recipeIndexQueryKey(source: RecipeSource = currentRecipeSource()) {
-  return ['recipes', 'index', source] as const;
 }

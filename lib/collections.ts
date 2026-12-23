@@ -1,5 +1,5 @@
 import { isFirstTime } from './first-time';
-import type { Recipe } from './types';
+import type { RecipeSummary } from './types';
 
 /**
  * Minimum per-serving protein (grams) for the quiet protein chip and the
@@ -15,7 +15,7 @@ export interface Collection {
   /** Where the banner links. */
   href: string;
   /** Membership predicate; null when the collection is a lens elsewhere (atlas). */
-  includes: ((r: Recipe) => boolean) | null;
+  includes: ((r: RecipeSummary) => boolean) | null;
   /** Margin-voice copy for an empty collection grid. */
   emptyCopy?: string;
   /**

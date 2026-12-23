@@ -1,13 +1,13 @@
 import { RECIPE_COMPANIONS } from './recipe-companions';
-import type { Recipe } from './types';
+import type { RecipeSummary } from './types';
 
 /* "Cook next" at the end of a recipe: up to three dishes, each with a reason
    that is true (findability spec 2026-12-23). Pairs written by hand come
    first, because the recipes themselves suggest them; the rest are worked out
    from the catalogue and say only what the data can back up. */
 
-export interface CookNextPick {
-  recipe: Recipe;
+export interface CookNextPick<R = RecipeSummary> {
+  recipe: R;
   /** User-facing: one short sentence, no em dashes. */
   reason: string;
 }
@@ -59,7 +59,7 @@ const MAINS: readonly [RegExp, string][] = [
 ];
 const NOT_A_MAIN = /\b(stock|broth|fat|dripping|sausages?|goulash|optional|water)\b/;
 
-function mainOf(r: Recipe): string | null {
+function mainOf(r: RecipeSummary): string | null {
   if (r.category === 'dessert' || r.category === 'drink') return null;
   for (const group of r.ingredients) {
     for (const { name } of group.items) {
@@ -73,14 +73,14 @@ function mainOf(r: Recipe): string | null {
 }
 
 const HOT = /chil(l)?i|gochu|sriracha|harissa|cayenne/i;
-const isHot = (r: Recipe) =>
+const isHot = (r: RecipeSummary) =>
   r.tags.includes('spicy') ||
   r.ingredients.some((g) => g.items.some((i) => HOT.test(i.name) && !/optional/i.test(i.name)));
 
 /** Countries that read with an article in a sentence. */
 const placeName = (country: string) => (/^United |Netherlands|Philippines/.test(country) ? `the ${country}` : country);
 
-type Rule = (from: Recipe, to: Recipe) => string | null;
+type Rule = (from: RecipeSummary, to: RecipeSummary) => string | null;
 
 const sameCountry: Rule = (a, b) =>
   a.country && a.country === b.country ? `Also from ${placeName(a.country)}.` : null;
@@ -117,13 +117,13 @@ function hash(s: string): number {
   return h >>> 0;
 }
 
-export function cookNext(catalogue: Recipe[], id: string, limit = 3): CookNextPick[] {
+export function cookNext(catalogue: RecipeSummary[], id: string, limit = 3): CookNextPick[] {
   const from = catalogue.find((r) => r.id === id);
   if (!from) return [];
 
   const picks: CookNextPick[] = [];
   const used = new Set([id, RECIPE_COMPANIONS[id]?.slug]);
-  const take = (recipe: Recipe, reason: string) => {
+  const take = (recipe: RecipeSummary, reason: string) => {
     picks.push({ recipe, reason });
     used.add(recipe.id);
   };

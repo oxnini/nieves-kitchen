@@ -1,35 +1,39 @@
 import type { Metadata } from 'next';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
-import { Newsreader, Hanken_Grotesk, Cutive_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
+import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Providers from '@/components/Providers';
 import SiteGround from '@/components/SiteGround';
 
-// Body / UI face. Hanken Grotesk is variable; load the whole weight axis so
-// in-between weights render true (the navbar links are 450).
-const hanken = Hanken_Grotesk({
-  subsets: ['latin'],
+// Served from app/fonts, cut to the letters and weights the site uses
+// (scripts/subset-fonts.py): a third of the weight of Google's files. (Only
+// the old labs in app/dev/redesign still fetch from Google at build time.) Only the two faces every page
+// opens with are preloaded.
+
+// Body / UI face, with the weight axis so in-between weights render true (the
+// navbar links are 450).
+const hanken = localFont({
+  src: './fonts/hanken-grotesk.woff2',
+  weight: '400 800',
   variable: '--font-hanken',
   display: 'swap',
+  adjustFontFallback: 'Arial',
 });
 
-// Display face. Newsreader is variable with an optical-size axis, so display
-// sizes get the tighter display cut automatically (font-optical-sizing: auto).
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  variable: '--font-newsreader',
-  axes: ['opsz'],
-  style: ['normal', 'italic'],
-  display: 'swap',
-});
+// The display face, Newsreader, is declared in globals.css: roman and italic
+// have to share one family, and here that would preload both.
+const DISPLAY_FACE = '/fonts/v1/newsreader.woff2';
 
-const cutiveMono = Cutive_Mono({
-  subsets: ['latin'],
+const cutiveMono = localFont({
+  src: './fonts/cutive-mono.woff2',
+  weight: '400',
   variable: '--font-cutive',
-  weight: ['400'],
   display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
 });
 
 // The cancellation face (Courier Prime) is not here: it loads only on the
@@ -40,8 +44,10 @@ const cutiveMono = Cutive_Mono({
 // recipes override the share image with their own dish photo.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: SITE_NAME,
+  title: `Halal recipes from around the world · ${SITE_NAME}`,
   description: SITE_DESCRIPTION,
+  // Lets Google show dish photos at full size.
+  robots: { index: true, follow: true, 'max-image-preview': 'large' },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
@@ -60,8 +66,9 @@ export default function RootLayout({
   modal: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${hanken.variable} ${newsreader.variable} ${cutiveMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${hanken.variable} ${cutiveMono.variable}`} suppressHydrationWarning>
       <head>
+        <link rel="preload" href={DISPLAY_FACE} as="font" type="font/woff2" crossOrigin="anonymous" />
         <script
           dangerouslySetInnerHTML={{
             __html: `try{if(localStorage.getItem('nieves-theme')==='sepia')document.documentElement.dataset.theme='sepia'}catch(e){}`,
@@ -95,6 +102,9 @@ export default function RootLayout({
           <Footer />
           {modal}
         </Providers>
+        {/* Anonymous visit counts: no cookies, nothing kept on the device. Only
+            on Vercel, which serves the script. */}
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );

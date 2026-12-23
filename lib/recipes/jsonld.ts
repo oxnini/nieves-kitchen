@@ -53,13 +53,14 @@ export function recipeJsonLd(recipe: Recipe, slug: string) {
     : toSteps(recipe.instructions.flatMap((g) => g.items));
 
   const { calories, protein, carbs, fat } = recipe.nutrition;
+  const images = [recipe.image, ...(recipe.images ?? []).map((i) => i.url)].filter(Boolean).map(absoluteUrl);
 
   return {
     '@context': 'https://schema.org',
     '@type': 'Recipe',
     name: recipe.name,
     description: plain(recipe.description || recipe.quote),
-    image: [recipe.image, ...(recipe.images ?? []).map((i) => i.url)].filter(Boolean).map(absoluteUrl),
+    image: images.length ? images : undefined,
     url: `${SITE_URL}/recipes/${slug}`,
     author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
     datePublished: recipe.createdAt,
@@ -81,5 +82,19 @@ export function recipeJsonLd(recipe: Recipe, slug: string) {
       : undefined,
     recipeIngredient: ingredients,
     recipeInstructions: instructions,
+  };
+}
+
+/** Recipes > country > dish, the trail Google shows in place of the address. */
+export function breadcrumbJsonLd(recipe: Recipe, slug: string) {
+  const trail = [
+    { name: 'Recipes', url: `${SITE_URL}/recipes` },
+    ...(recipe.country ? [{ name: recipe.country, url: `${SITE_URL}/recipes?${new URLSearchParams({ country: recipe.country })}` }] : []),
+    { name: recipe.name, url: `${SITE_URL}/recipes/${slug}` },
+  ];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, item: t.url })),
   };
 }

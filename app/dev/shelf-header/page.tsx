@@ -13,7 +13,7 @@ import { Search, ArrowUpDown, X } from 'lucide-react';
 import RecipeCard from '@/components/RecipeCard';
 import { COLLECTIONS, type Collection } from '@/lib/collections';
 import { useRecipes } from '@/hooks/useRecipes';
-import type { Recipe } from '@/lib/types';
+import type { RecipeSummary } from '@/lib/types';
 
 const ROMAN = ['I', 'II', 'III', 'IV'];
 
@@ -198,7 +198,7 @@ export default function ShelfHeaderPreview() {
 
   const index = COLLECTIONS.findIndex(c => c.slug === slug);
   const collection = COLLECTIONS[index];
-  const members: Recipe[] = collection.includes ? recipes.filter(collection.includes) : [];
+  const members: RecipeSummary[] = collection.includes ? recipes.filter(collection.includes) : [];
   const count = members.length;
 
   const grid =
