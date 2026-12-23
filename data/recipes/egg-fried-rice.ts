@@ -10,7 +10,7 @@ const recipe: RecipeInput = {
   servings: 2,
   time: { active: 25, total: 25 },
   yield: 'Serves 2, each with a crispy fried egg on top',
-  tags: ['quick', 'vegetarian', 'budget-friendly', 'comfort food', 'spicy'],
+  tags: ['quick', 'high-protein', 'vegetarian', 'budget-friendly', 'comfort food', 'spicy'],
 
   region: 'East Asia',
   coordinates: { lat: 32.3942, lng: 119.4129 },

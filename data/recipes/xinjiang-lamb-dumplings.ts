@@ -10,7 +10,7 @@ const recipe: RecipeInput = {
   servings: 3,
   time: { active: 40, total: 55 },
   yield: 'About 25 dumplings',
-  tags: ['high-protein', 'budget-friendly', 'meal-prep friendly', 'comfort food'],
+  tags: ['budget-friendly', 'meal-prep friendly', 'comfort food'],
 
   region: 'East Asia',
   coordinates: { lat: 43.83, lng: 87.62 },

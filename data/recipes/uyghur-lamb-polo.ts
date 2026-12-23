@@ -94,7 +94,7 @@ const recipe: RecipeInput = {
 
   isVegetarian: false,
   isVegan: false,
-  isGlutenFree: true,
+  isGlutenFree: false,
   isDairyFree: true,
 
   quote:

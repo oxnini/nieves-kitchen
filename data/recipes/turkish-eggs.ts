@@ -10,7 +10,7 @@ const recipe: RecipeInput = {
   servings: 2,
   time: { active: 25, total: 30 },
   yield: 'Serves 2, with 2 poached eggs each',
-  tags: ['quick', 'comfort food', 'high-protein', 'vegetarian', 'budget-friendly'],
+  tags: ['quick', 'comfort food', 'vegetarian', 'budget-friendly'],
 
   region: 'Middle East',
   coordinates: { lat: 39.0, lng: 35.0 },
