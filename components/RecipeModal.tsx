@@ -1,12 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { animate, motion, useMotionValue, AnimatePresence } from 'framer-motion';
 import { X, Maximize2 } from 'lucide-react';
 import { ModalScrollContext } from './recipe/ModalScrollContext';
 import { useScrollLock } from '@/hooks/useScrollLock';
 import { useIsMobile } from '@/hooks/useIsMobile';
+import { OPENING_ATTR } from './recipe/OpeningSheet';
 import { useFocusTrap } from './passport/hooks/useFocusTrap';
 
 const TRANSITION = {
@@ -53,6 +54,15 @@ export default function RecipeModal({
   // left the shared refs (close button, scroll container) pointing at the
   // hidden twin, so on desktop focus never entered the dialog.
   const isMobile = useIsMobile();
+
+  // A tap on a card has usually raised a stand-in already (OpeningSheet). It is
+  // still on the page during this first render, so start from its height
+  // instead of sliding up a second time.
+  const [openingAt] = useState<number | null>(() => {
+    if (typeof document === 'undefined') return null;
+    const el = document.querySelector<HTMLElement>(`[${OPENING_ATTR}]`);
+    return el ? new DOMMatrix(getComputedStyle(el).transform).m42 : null;
+  });
 
   // Escape is handled below (it must close via the router), so the trap only
   // keeps Tab inside.
@@ -172,7 +182,7 @@ export default function RecipeModal({
       <AnimatePresence>
         <motion.div
           key="backdrop"
-          initial={{ opacity: 0 }}
+          initial={{ opacity: openingAt === null ? 0 : 1 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={TRANSITION}
@@ -182,7 +192,8 @@ export default function RecipeModal({
           // touch-action:none claims the vertical gesture for the sheet instead
           // of letting the browser treat it as a page pull.
           style={{ touchAction: 'none' }}
-          className="fixed inset-0 z-[60] bg-brown-dark/55 backdrop-blur-sm"
+          // No blur on phones: it is redrawn on every frame of the slide.
+          className="fixed inset-0 z-[60] bg-brown-dark/55 sm:backdrop-blur-sm"
         />
 
         {/* Desktop: centered card. The sheet opens on the recipe's title on
@@ -228,7 +239,7 @@ export default function RecipeModal({
           aria-modal="true"
           aria-label="Recipe detail"
           variants={MOBILE_VARIANTS}
-          initial="initial"
+          initial={openingAt === null ? 'initial' : { y: openingAt }}
           animate="animate"
           exit="exit"
           transition={TRANSITION}

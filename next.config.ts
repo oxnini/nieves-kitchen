@@ -43,6 +43,9 @@ const nextConfig: NextConfig = {
   // `Foo` icon module, so tree-shaking actually drops the ~1k other icons.
   experimental: {
     optimizePackageImports: ['lucide-react'],
+    // Going back to a page or a recipe opened in the last few minutes shows it
+    // at once instead of asking the server again.
+    staleTimes: { dynamic: 180 },
   },
   images: {
     // No AVIF: measured 2026-10-10 against our WebP sources, it came out
