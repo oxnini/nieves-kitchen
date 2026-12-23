@@ -336,7 +336,7 @@ export default function CookedButton({ recipe }: { recipe: Recipe }) {
                 </motion.div>
               )}
             </div>
-            {isCooked && <RateDish slug={recipe.id} enabled={sessionReady && !!latestStamp} />}
+            {isCooked && <RateDish slug={recipe.id} enabled={!!latestStamp} />}
           </div>
         </div>
 

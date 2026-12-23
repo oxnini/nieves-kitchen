@@ -13,7 +13,8 @@ import { COMMENT_MAX, NAME_MAX } from '@/lib/ratings';
 export default function RateDish({ slug, enabled }: { slug: string; enabled: boolean }) {
   const mine = useMyRating(slug, enabled);
   const save = useSaveRating(slug);
-  if (!enabled || !mine.isSuccess) return null;
+  // Not `isSuccess`: a later reload that fails must not close a half-written note.
+  if (!enabled || mine.data === undefined) return null;
   return (
     <RateDishView
       rating={mine.data}
@@ -60,6 +61,10 @@ export function RateDishView({
   const lit = hover || stars;
 
   async function rate(n: number) {
+    if (saving) return;
+    // A tap on a phone leaves its hover behind, which would keep a star lit
+    // that was never saved.
+    setHover(0);
     setPicked(n);
     await onSave({ stars: n, name: rating?.name ?? null, comment: rating?.comment ?? null });
     setPicked(null);
@@ -79,7 +84,8 @@ export function RateDishView({
 
   return (
     <div className="mt-5 border-t border-line pt-4">
-      <fieldset disabled={saving} onMouseLeave={() => setHover(0)}>
+      {/* Not `disabled` while saving: that drops keyboard focus on every star. */}
+      <fieldset aria-busy={saving} onMouseLeave={() => setHover(0)}>
         <legend className="font-heading text-[19px] leading-tight text-brown-dark">How was it?</legend>
         <div className="-ml-2 mt-1 flex flex-wrap items-center">
           {[1, 2, 3, 4, 5].map((n) => (
