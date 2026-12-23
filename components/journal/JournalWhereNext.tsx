@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Eyebrow } from '@/components/courtyard/Eyebrow';
+import OpeningSheet from '@/components/recipe/OpeningSheet';
 import type { Recommendation } from '@/lib/passport-recommend';
 
 export interface JournalWhereNextProps {
@@ -28,6 +29,7 @@ export default function JournalWhereNext({ recommendation }: JournalWhereNextPro
         className="font-body text-base font-medium text-teal underline underline-offset-4 whitespace-nowrap ml-0 sm:ml-auto"
       >
         Open recipe
+        <OpeningSheet recipe={recipe} />
       </Link>
     </section>
   );

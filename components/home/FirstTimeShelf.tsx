@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import OpeningSheet from '@/components/recipe/OpeningSheet';
 import PhotoPending from '@/components/recipe/PhotoPending';
 import { useRecipes } from '@/hooks/useRecipes';
 import { firstTimeRecipes } from '@/lib/first-time';
@@ -52,6 +53,7 @@ export default function FirstTimeShelf() {
                   </div>
                   <p className="mt-0.5 font-body text-[14.5px] leading-snug text-brown-medium sm:text-[15px]">{why}</p>
                 </div>
+                <OpeningSheet recipe={recipe} />
               </Link>
             </li>
           ))}

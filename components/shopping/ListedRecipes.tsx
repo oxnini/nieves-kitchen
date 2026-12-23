@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { Minus, Plus, X } from 'lucide-react';
+import OpeningSheet from '@/components/recipe/OpeningSheet';
 import { MAX_SERVINGS, MIN_SERVINGS, shoppingStore } from '@/hooks/useShoppingList';
 import type { RecipeSummary } from '@/lib/types';
 
@@ -28,6 +29,7 @@ export default function ListedRecipes({
             className="min-w-0 basis-full rounded-sm font-heading text-[19px] leading-snug text-brown-dark hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal print:basis-auto"
           >
             {recipe.name}
+            <OpeningSheet recipe={recipe} />
           </Link>
           <span className="hidden text-sm print:inline">for {servings}</span>
           <div

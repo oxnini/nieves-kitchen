@@ -27,6 +27,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
+import OpeningSheet from '@/components/recipe/OpeningSheet';
 import PhotoPending from '@/components/recipe/PhotoPending';
 import Link from 'next/link';
 import { X } from 'lucide-react';
@@ -141,6 +142,7 @@ function CookWith({ entry, recipes }: { entry: PantryEntry; recipes: RecipeSumma
                   <span className="nums-tabular shrink-0">{formatMinutes(r.time.total)}</span>
                 </span>
               </span>
+              <OpeningSheet recipe={r} />
             </Link>
           ))}
         </div>

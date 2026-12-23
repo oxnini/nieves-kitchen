@@ -128,7 +128,6 @@ export const DETAIL_ONLY = [
   'storage',
   'equipment',
   'images',
-  'attribution',
   'dropcap',
 ] as const satisfies readonly (keyof Recipe)[];
 
