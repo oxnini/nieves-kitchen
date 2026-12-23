@@ -15,6 +15,36 @@
   font-display: swap;
 }
 
+/* Newsreader, the display face. Roman and italic are one family so the italic
+   is real, not a slanted roman. The roman is preloaded in app/layout.tsx; the
+   italic downloads where it is used. The fallback is Times cut to the same
+   measure, so nothing moves when the font lands. Files: scripts/subset-fonts.py. */
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/v1/newsreader.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/v1/newsreader-italic.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Times New Roman");
+  ascent-override: 69.68%;
+  descent-override: 25.12%;
+  line-gap-override: 0%;
+  size-adjust: 105.48%;
+}
+:root {
+  --font-newsreader: "Newsreader", "Newsreader Fallback";
+}
+
 @theme {
   /* D "Glazed Folio" (2026-09 premium revamp): teal + mist. Token NAMES are
      kept (about 1,000 call sites); only values moved. brown-* is the ink
@@ -585,6 +615,22 @@ time,
   letter-spacing: -0.005em;
 }
 
+/* Recipe overlay in cook mode: hide the sheet's expand / close pills and the
+   grabber, so the cook ribbon's labelled Exit is the one control at the top
+   (audit C5). RecipeModal tags the chrome; RecipeDetail sets data-cook-mode. */
+.recipe-sheet:has([data-cook-mode]) .recipe-sheet-chrome {
+  display: none;
+}
+
+/* Full-page cook mode below lg: the step card is fixed to the viewport
+   bottom, so the body gets room for it under the footer (audit C8).
+   RecipeDetail sets --cook-card-h on <html> from the card's measured height. */
+@media (max-width: 63.999rem) {
+  body:has([data-cook-page]) {
+    padding-bottom: var(--cook-card-h, 0px);
+  }
+}
+
 /* Gentle pulse for filter FAB first-visit nudge */
 @keyframes filter-pulse {
   0%, 100% { transform: scale(1); opacity: 0.3; }
@@ -897,14 +943,22 @@ time,
 [data-theme="sepia"] .hero-dusk { display: block; }
 [data-theme="sepia"] .hero-day { display: none; }
 
-/* The painting's bottom edge: a plain fade to transparent, so it melts into
-   the frosted ground below. 90px by day, 340px at night. */
-.hero-fade {
-  --fade: 90px;
-  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
+/* The painting's bottom edge melts into the frosted ground below: 90px by day,
+   340px at night. By day that ground is within a shade or two of the plain page
+   colour, so a page-colour gradient over the painting does it; a mask (night)
+   makes phones redraw the whole painting off screen on every scrolled frame. */
+.hero-fade::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 90px;
+  background: linear-gradient(to bottom, transparent, var(--color-parchment));
 }
-[data-theme="sepia"] .hero-fade { --fade: 340px; }
+[data-theme="sepia"] .hero-fade::after { content: none; }
+[data-theme="sepia"] .hero-fade {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 340px), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 340px), transparent);
+}
 
 /* A page-colour mist at the top of the hero, so the clear navbar reads over
    the painting. It eases out on smoothstep stops (1 - t^2(3 - 2t) at eighths)
@@ -942,7 +996,10 @@ nav[data-clear="true"] svg {
 /* The frosted site background (components/SiteGround.tsx, spec 2026-09-25
    §6.3): a tiny pre-blurred copy of the hero painting behind every page,
    stretched by the browser. Saturation and brightness are baked into the
-   files; only strength (opacity) and a page-colour tint stay here. By day
+   files; only strength (opacity) stays here. One layer on purpose: the page
+   colour that used to be laid over it is multiplied into the opacity (day
+   0.22 x 0.2, night 0.4 x 0.35), which looks the same and saves phones
+   blending a second page-sized layer. By day
    the day painting scrolls with the page, stretched down its whole height;
    at night the dusk painting stays still behind the content. */
 .site-ground { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
@@ -950,8 +1007,83 @@ nav[data-clear="true"] svg {
 [data-theme="sepia"] .site-ground-day { display: none; }
 [data-theme="sepia"] .site-ground-night { display: block; }
 .site-ground-paint { position: absolute; inset: 0; background-size: cover; background-position: center; background-repeat: no-repeat; }
-.site-ground-day .site-ground-paint { background-image: url(/home/frost/frost-day.webp); opacity: 0.22; }
-.site-ground-night .site-ground-paint { background-image: url(/home/frost/frost-dusk.webp); opacity: 0.4; }
-.site-ground-tint { position: absolute; inset: 0; background-color: var(--color-parchment); }
-.site-ground-day .site-ground-tint { opacity: 0.8; }
-.site-ground-night .site-ground-tint { opacity: 0.65; }
+.site-ground-day .site-ground-paint { background-image: url(/home/frost/frost-day.webp); opacity: 0.044; }
+.site-ground-night .site-ground-paint { background-image: url(/home/frost/frost-dusk.webp); opacity: 0.14; }
+
+/* Phones: the sheet that rises the moment a recipe is tapped
+   (components/recipe/OpeningSheet.tsx). Timing matches RecipeModal's. */
+.opening-backdrop { animation: opening-fade 250ms cubic-bezier(0.25, 0.1, 0.25, 1) both; }
+.opening-sheet { animation: opening-rise 250ms cubic-bezier(0.25, 0.1, 0.25, 1) both; }
+@keyframes opening-fade { from { opacity: 0; } }
+@keyframes opening-rise { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .opening-backdrop, .opening-sheet { animation: none; }
+}
+
+/* ── Print: a recipe page ─────────────────────────────────────────────────
+   Title, facts, ingredients at the servings showing, method and notes, ink on
+   white in both themes. What a component leaves out it hides itself with
+   `print:hidden`; this block strips the site around the recipe. Scoped to
+   pages holding a recipe ([data-recipe-page] is RecipeDetail's root). With the
+   overlay open, the recipe in it prints and the page behind does not. */
+@media print {
+  body:has([data-recipe-page]) {
+    display: block;
+    min-height: 0;
+    overflow: visible !important; /* beats the overlay's inline scroll lock */
+    padding: 0 !important;
+  }
+  body:has([data-recipe-page]) :is(.site-ground, nav, footer, .recipe-sheet-chrome, [role="group"]),
+  body:has(.recipe-sheet) > main,
+  body:has(.recipe-sheet) > [aria-hidden="true"] {
+    display: none !important;
+  }
+  body:has([data-recipe-page]) main { padding: 0; }
+
+  /* The overlay's fixed, scrolling, animated boxes become plain flow. */
+  [role="dialog"]:has(.recipe-sheet),
+  [role="dialog"]:has(.recipe-sheet) :is(.recipe-sheet, .recipe-sheet > div) {
+    position: static !important;
+    display: block;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    transform: none !important;
+  }
+
+  [data-recipe-page],
+  [data-recipe-page] * {
+    color: var(--color-print-ink) !important;
+    border-color: var(--color-print-line) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    text-decoration: none !important;
+  }
+  body:has([data-recipe-page]) { background: var(--color-print-paper) !important; }
+  :root { --color-print-ink: #1A2B2D; --color-print-paper: #FFFFFF; --color-print-line: #BFC8C7; }
+
+  [data-recipe-page] { min-height: 0; }
+  [data-recipe-page] > div { max-width: none; padding: 0; }
+  [data-recipe-page] :is(button, input, textarea) { display: none !important; }
+  /* Words that are buttons on screen are still words on paper. */
+  [data-recipe-page] :is(.glossary-term, .duration-token, li[data-step] button) { display: inline !important; }
+
+  /* A smaller, tighter setting, so most recipes fit two or three sheets. */
+  [data-recipe-page] section,
+  [data-recipe-page] div:has(> section) { padding: 0; }
+  [data-recipe-page] section { margin-top: 1.25rem; }
+  [data-recipe-page] :is(li, li p, label) { font-size: 10.5pt; line-height: 1.45; }
+  [data-recipe-page] li { padding-block: 0.35rem; }
+  [data-recipe-page] label { padding-block: 0.2rem; }
+  [data-recipe-page] li p { max-width: none; }
+  [data-recipe-page] ol { columns: 1; }
+  [data-recipe-page] section:has(> * li[data-step]) { border: 0; }
+  [data-recipe-page] .grid:has(li[data-step]) { display: block; }
+  [data-recipe-page] :is(li, label) { break-inside: avoid; }
+  [data-recipe-page] :is(h2, h3) { break-after: avoid; }
+}
+/* ── end print ── */

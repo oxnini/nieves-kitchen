@@ -1,7 +1,5 @@
 import { notFound } from 'next/navigation';
-import { dbToRecipe } from '@/lib/types';
-import { getRecipe } from '@/lib/recipes/get';
-import { landedPantryPlates } from '@/lib/pantry/landed';
+import { recipePageData } from '@/lib/recipes/page-data';
 import RecipeDetail from '@/components/RecipeDetail';
 import RecipeModal from '@/components/RecipeModal';
 
@@ -9,16 +7,20 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+// Not static like the full page. The page behind the overlay has no part in this
+// route, so when a stored copy is refreshed Next marks it 404, and every later
+// click falls back to a full page load.
+export const dynamic = 'force-dynamic';
+
 export default async function InterceptedRecipePage({ params }: Props) {
   const { slug } = await params;
-  const data = await getRecipe(slug);
+  const data = await recipePageData(slug);
 
   if (!data) notFound();
 
-  const recipe = dbToRecipe(data);
   return (
     <RecipeModal slug={slug}>
-      <RecipeDetail recipe={recipe} pantry={landedPantryPlates(recipe.featuredIngredients)} inModal />
+      <RecipeDetail {...data} inModal />
     </RecipeModal>
   );
 }

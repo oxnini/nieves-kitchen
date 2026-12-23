@@ -27,13 +27,15 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
+import OpeningSheet from '@/components/recipe/OpeningSheet';
+import PhotoPending from '@/components/recipe/PhotoPending';
 import Link from 'next/link';
 import { X } from 'lucide-react';
 import { Eyebrow } from '@/components/courtyard/Eyebrow';
 import type { PantryEntry, PantryKind } from '@/data/pantry';
 import { useRecipes } from '@/hooks/useRecipes';
 import { formatMinutes } from '@/lib/recipes/format';
-import type { Recipe } from '@/lib/types';
+import type { RecipeSummary } from '@/lib/types';
 
 /* ── Small pieces ─────────────────────────────────────────────────────────── */
 
@@ -112,7 +114,7 @@ function Passage({ prophetic }: { prophetic: NonNullable<PantryEntry['prophetic'
   );
 }
 
-function CookWith({ entry, recipes }: { entry: PantryEntry; recipes: Recipe[] }) {
+function CookWith({ entry, recipes }: { entry: PantryEntry; recipes: RecipeSummary[] }) {
   const list = recipes.filter((r) => r.featuredIngredients.includes(entry.slug));
   return (
     <div>
@@ -127,8 +129,8 @@ function CookWith({ entry, recipes }: { entry: PantryEntry; recipes: Recipe[] })
               href={`/recipes/${encodeURIComponent(r.id)}`}
               className="flex items-center gap-3 border-t border-line py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
             >
-              <span className="relative h-11 w-[66px] shrink-0 overflow-hidden rounded-[2px]">
-                <Image src={r.image} alt={r.name} fill sizes="66px" className="object-cover" />
+              <span className="relative h-11 w-[66px] shrink-0 overflow-hidden rounded-[2px] bg-parchment-dark">
+                {r.image ? <Image src={r.image} alt={r.name} fill sizes="66px" className="object-cover" /> : <PhotoPending size="thumb" />}
               </span>
               <span className="min-w-0">
                 <span className="block font-heading text-[17px] font-normal leading-tight text-brown-dark">
@@ -140,6 +142,7 @@ function CookWith({ entry, recipes }: { entry: PantryEntry; recipes: Recipe[] })
                   <span className="nums-tabular shrink-0">{formatMinutes(r.time.total)}</span>
                 </span>
               </span>
+              <OpeningSheet recipe={r} />
             </Link>
           ))}
         </div>
@@ -157,7 +160,7 @@ function SpreadContent({
   reserveTopRight = false,
 }: {
   entry: PantryEntry;
-  recipes: Recipe[];
+  recipes: RecipeSummary[];
   artSize?: number;
   /** The mobile overlay's close button sits absolute top-right of the panel;
       reserve clearance so the art never sits under it (C2, fix round 1). */
@@ -183,7 +186,7 @@ function SpreadContent({
 }
 
 /* ── Mobile spread overlay (paper, not glass) ────────────────────────────── */
-function SpreadOverlay({ entry, recipes, onClose }: { entry: PantryEntry; recipes: Recipe[]; onClose: () => void }) {
+function SpreadOverlay({ entry, recipes, onClose }: { entry: PantryEntry; recipes: RecipeSummary[]; onClose: () => void }) {
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
     if (e.key === 'Escape') onClose();
   }, [onClose]);

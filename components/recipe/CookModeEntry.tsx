@@ -24,7 +24,7 @@ export default function CookModeEntry({ onEnter, inModal = false }: Props) {
 
   return (
     <motion.div
-      className="mb-10 flex flex-wrap items-center gap-x-4 gap-y-2"
+      className="mb-10 print:hidden flex flex-wrap items-center gap-x-4 gap-y-2"
       initial={{ opacity: 0, y: 8 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.6, root: inModal ? modalScrollRef ?? undefined : undefined }}
@@ -34,7 +34,7 @@ export default function CookModeEntry({ onEnter, inModal = false }: Props) {
         Start cooking
       </Button>
       <p className="text-[13px] leading-snug text-brown-medium">
-        Step by step and hands-free. The screen stays awake.
+        Step by step, with timers. The screen stays awake.
       </p>
     </motion.div>
   );

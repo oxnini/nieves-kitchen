@@ -1,6 +1,14 @@
+import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import CatalogueBoundary from '@/components/CatalogueBoundary';
+import { getCatalogue } from '@/lib/recipes/catalogue';
+import { recipesPageMeta, type Query } from '@/lib/seo';
 import RecipesBrowse from './RecipesBrowse';
+
+/** A collection, a country or a diet is a page of its own in search. */
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Query> }): Promise<Metadata> {
+  return recipesPageMeta(await searchParams, (await getCatalogue()) ?? []);
+}
 
 /**
  * /recipes renders per request (audit F5). The browse UI reads the query
@@ -12,7 +20,7 @@ import RecipesBrowse from './RecipesBrowse';
 export default async function RecipesPage() {
   await connection();
   return (
-    <CatalogueBoundary>
+    <CatalogueBoundary perRequest>
       <RecipesBrowse />
     </CatalogueBoundary>
   );

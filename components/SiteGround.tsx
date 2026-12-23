@@ -16,11 +16,9 @@ export default function SiteGround() {
     <>
       <div aria-hidden="true" className="site-ground site-ground-day">
         <div className="site-ground-paint" />
-        <div className="site-ground-tint" />
       </div>
       <div aria-hidden="true" className="site-ground site-ground-night">
         <div className="site-ground-paint" />
-        <div className="site-ground-tint" />
       </div>
     </>
   );

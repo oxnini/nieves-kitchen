@@ -12,6 +12,7 @@ import {
 } from '@/lib/halal';
 
 export const metadata = {
+  alternates: { canonical: '/promise' },
   title: "The Halal Promise · Nieves's Kitchen",
   description:
     "How every recipe on Nieves's Kitchen is kept 100% halal: personally cooked, every ingredient checked, the questionable ones researched against trusted sources.",

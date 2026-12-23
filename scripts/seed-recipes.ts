@@ -8,10 +8,11 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createClient } from '@supabase/supabase-js';
 import { config } from 'dotenv';
-import { DbRecipeSchema } from '../lib/types';
+import { DbRecipeSchema } from '../lib/recipe-schema';
 import { inputToRow, needsRealPhoto, type RecipeInput, type RecipeRow } from '../data/recipes/_types';
 import { stampStatusForCountry } from './lib/stamp-coverage';
 import { PANTRY } from '../data/pantry';
+import { RECIPE_COMPANIONS } from '../lib/recipe-companions';
 
 const PANTRY_SLUGS = new Set(PANTRY.map((e) => e.slug));
 
@@ -42,6 +43,18 @@ async function main() {
   const inputs = await loadInputs();
   const rows: RecipeRow[] = [];
   let failed = false;
+
+  // A sister-recipe link must point at a recipe that exists, from a recipe that
+  // exists, or the line under the introduction leads to a 404.
+  const slugs = new Set(inputs.map((i) => i.slug));
+  for (const [from, c] of Object.entries(RECIPE_COMPANIONS)) {
+    for (const s of [from, c.slug]) {
+      if (!slugs.has(s)) {
+        failed = true;
+        console.error(`✗ lib/recipe-companions.ts: ${from} → ${c.slug}, but data/recipes/${s}.ts does not exist`);
+      }
+    }
+  }
 
   for (const { slug, input } of inputs) {
     // Every featuredIngredient must name a real pantry entry: a typo here would

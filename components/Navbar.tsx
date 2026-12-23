@@ -3,13 +3,15 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { Menu, ShoppingBasket, X } from 'lucide-react';
 
 import { useFavorites } from '@/hooks/useFavorites';
 import { useHideOnScroll } from '@/hooks/useHideOnScroll';
 import { useJournalPrefetch } from '@/hooks/useJournalPrefetch';
 import ThemeToggle from './ThemeToggle';
-import { Ribbon, SearchLoupe } from './NavIcons';
+import { Ribbon } from './NavIcons';
+import NavSearch from './NavSearch';
+import ShoppingCount, { useShoppingCount } from './shopping/ShoppingCount';
 import NavMenuDropdown from './NavMenuDropdown';
 
 /**
@@ -44,6 +46,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [favorites] = useFavorites();
   const favCount = favorites.size;
+  const shoppingCount = useShoppingCount();
   const [menuOpen, setMenuOpen] = useState(false);
   const [focusWithin, setFocusWithin] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -92,7 +95,7 @@ export default function Navbar() {
         onBlurCapture={() => setFocusWithin(false)}
         data-clear={clear ? 'true' : undefined}
         className={`fixed top-0 inset-x-0 z-50 transition-[transform,background-color,box-shadow] duration-300 ease-out motion-reduce:transition-none ${
-          clear ? 'bg-transparent' : 'bg-surface/95 backdrop-blur shadow-[0_1px_0_var(--color-line)]'
+          clear ? 'bg-transparent' : 'bg-surface shadow-[0_1px_0_var(--color-line)]'
         } ${hidden ? '-translate-y-full' : 'translate-y-0'}`}
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
@@ -159,24 +162,19 @@ export default function Navbar() {
               so all three still fit beside the wordmark and the menu toggle
               at 390px. Left out where the page has its own search. */}
           <div className="ml-auto flex items-center gap-1">
-            {!hasOwnSearch && (
-              <>
-                <Link
-                  href="/recipes?focus=search"
-                  className="mr-2 hidden sm:inline-flex h-9 w-[210px] items-center gap-2 rounded-full bg-surface/60 px-3.5 font-body text-[14px] text-brown-medium ring-1 ring-line transition-colors hover:ring-brown-light hover:text-brown-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
-                >
-                  <SearchLoupe size={17} strokeWidth={ICON.strokeWidth} />
-                  Search recipes
-                </Link>
-                <Link
-                  href="/recipes?focus=search"
-                  aria-label="Search recipes"
-                  title="Search recipes"
-                  className={`${ICON_BTN} sm:hidden`}
-                >
-                  <SearchLoupe {...ICON} />
-                </Link>
-              </>
+            {!hasOwnSearch && <NavSearch iconClass={ICON_BTN} />}
+            {/* Only once something is on it: an empty list is not worth an icon. */}
+            {shoppingCount > 0 && (
+              <Link
+                href="/shopping"
+                aria-label={`Shopping list, ${shoppingCount} on it`}
+                aria-current={pathname === '/shopping' ? 'page' : undefined}
+                title="Shopping list"
+                className={ICON_BTN}
+              >
+                <ShoppingBasket {...ICON} aria-hidden="true" className={pathname === '/shopping' ? 'text-terracotta' : ''} />
+                <ShoppingCount />
+              </Link>
             )}
             <Link
               href="/saved"
@@ -187,7 +185,9 @@ export default function Navbar() {
               }
               aria-current={pathname.startsWith('/saved') ? 'page' : undefined}
               title="Saved recipes"
-              className={ICON_BTN}
+              /* The narrowest phones have room for the name and four icons;
+                 Saved is in the menu there too, with its count. */
+              className={`${ICON_BTN} ${shoppingCount > 0 ? 'max-[389px]:hidden' : ''}`}
             >
               <Ribbon
                 {...ICON}
@@ -253,12 +253,18 @@ function useOverHero(active: boolean) {
     update();
     // On a client navigation to '/', the hero can mount a frame after this.
     const raf = requestAnimationFrame(update);
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    // At most once a frame: phones send several scroll events in one.
+    let frame = 0;
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(() => { frame = 0; update(); });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
     };
   }, [active]);
   return over;

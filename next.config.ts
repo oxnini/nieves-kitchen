@@ -43,6 +43,9 @@ const nextConfig: NextConfig = {
   // `Foo` icon module, so tree-shaking actually drops the ~1k other icons.
   experimental: {
     optimizePackageImports: ['lucide-react'],
+    // Going back to a page or a recipe opened in the last few minutes shows it
+    // at once instead of asking the server again.
+    staleTimes: { dynamic: 180 },
   },
   images: {
     // No AVIF: measured 2026-10-10 against our WebP sources, it came out
@@ -68,6 +71,11 @@ const nextConfig: NextConfig = {
       {
         source: '/:path*',
         headers: securityHeaders,
+      },
+      // The display face: the folder name changes when the files do.
+      {
+        source: '/fonts/v1/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       // Dev only: /dev/hero-crop/trio frames the real recipe page side by side,
       // which DENY forbids even from the same origin. The last match wins, and

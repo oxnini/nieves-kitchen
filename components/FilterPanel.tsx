@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
@@ -8,8 +8,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { SlidersHorizontal, X } from 'lucide-react';
 import Slider from 'rc-slider';
 import 'rc-slider/assets/index.css';
-import type { Filters, MealFilter, CulinaryRegion, Recipe } from '@/lib/types';
-import { TAG_GROUPS, tagLabel } from '@/lib/filters';
+import type { Diet, Filters, MealFilter, CulinaryRegion, RecipeSummary } from '@/lib/types';
+import { applyFilters, CALORIE_MAX, CALORIE_MIN, countWith, DEFAULT_FILTERS, DIETS, DIET_LABELS, TAG_GROUPS, tagLabel } from '@/lib/filters';
 import { COLLECTIONS, type Collection } from '@/lib/collections';
 import { useRecipes } from '@/hooks/useRecipes';
 
@@ -23,10 +23,10 @@ const MEAL_OPTIONS: { value: MealFilter; label: string }[] = [
 
 const TIME_OPTIONS = [
   { value: null, label: 'Any'       },
-  { value: 15,   label: 'Under 15m' },
-  { value: 30,   label: 'Under 30m' },
-  { value: 45,   label: 'Under 45m' },
-  { value: 60,   label: 'Under 1h'  },
+  { value: 15,   label: '15 min or less' },
+  { value: 30,   label: '30 min or less' },
+  { value: 45,   label: '45 min or less' },
+  { value: 60,   label: '1 hour or less' },
 ] as const;
 
 const REGIONS: CulinaryRegion[] = [
@@ -39,6 +39,11 @@ interface FilterPanelProps {
   filters: Filters;
   onChange: (filters: Filters) => void;
   activeFilterCount: number;
+  /** The dishes these filters narrow (after any search or collection), so every
+      count is the number the page would show. Defaults to the catalogue. */
+  pool?: RecipeSummary[];
+  /** The dishes before any collection narrows them, for the collection counts. */
+  searched?: RecipeSummary[];
   /**
    * 'fab'    — floating action button (used in the mobile map chrome band).
    * 'chip'   — the last chip in the `/recipes` collection row: the same pill
@@ -58,14 +63,13 @@ const CHIP_INACTIVE =
   'bg-transparent text-brown-medium border border-brown-light/35 hover:border-terracotta/60 hover:text-brown-dark';
 const CHIP_ACTIVE_TEAL =
   'bg-teal text-parchment border border-teal';
-const CHIP_ACTIVE_SAGE =
-  'bg-sage text-brown-dark border border-sage';
 
 /* Collections are URL presets, not filter state: each chip is a link that
    writes `?collection=` on /recipes (or flies to /atlas for travels). Short
    chip labels and the active fill live here; the long titles stay in
    lib/collections for the shelf headers. */
 const COLLECTION_CHIP_LABEL: Record<string, string> = {
+  'first-time': 'First time cooking',
   'high-protein': 'High protein',
   sides: 'Sides',
   sweets: 'Sweets & bakes',
@@ -73,6 +77,7 @@ const COLLECTION_CHIP_LABEL: Record<string, string> = {
   sunnah: 'From the Prophet’s ﷺ table',
 };
 const COLLECTION_CHIP_ACTIVE: Record<string, string> = {
+  'first-time': 'bg-teal text-parchment border border-teal',
   'high-protein': 'bg-terracotta text-parchment border border-terracotta',
   sides: 'bg-sage text-brown-dark border border-sage',
   // Ink fill, pale paper text: the palette has no third accent to spare.
@@ -83,12 +88,6 @@ const COLLECTION_CHIP_ACTIVE: Record<string, string> = {
   sunnah: 'bg-paprika text-parchment border border-paprika',
 };
 
-function collectionSize(c: Collection, recipes: Recipe[]): number {
-  if (c.includes) return recipes.filter(c.includes).length;
-  if (c.slug === 'travels') return recipes.filter((r) => r.country !== null).length;
-  return 0;
-}
-
 /* Section kicker — body font small caps, modest tracking, full-opacity
    brown-medium so contrast clears WCAG AA (~7:1 on parchment). */
 const SECTION_LABEL =
@@ -96,12 +95,12 @@ const SECTION_LABEL =
 const SECTION_VALUE =
   'text-[13px] font-semibold text-teal nums-tabular';
 const SCALE_LABEL =
-  'text-[11px] font-medium text-brown-medium nums-tabular';
+  'text-[13px] font-medium text-brown-medium nums-tabular';
 /* Tag subgroup label — quieter than SECTION_LABEL, sits above each chip row inside the Tags fieldset. */
 const SUBSECTION_LABEL =
   'text-[13px] font-medium text-brown-medium';
 
-export default function FilterPanel({ filters, onChange, activeFilterCount, variant = 'fab' }: FilterPanelProps) {
+export default function FilterPanel({ filters, onChange, activeFilterCount, pool, searched, variant = 'fab' }: FilterPanelProps) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -118,10 +117,36 @@ export default function FilterPanel({ filters, onChange, activeFilterCount, vari
       const qs = next.toString();
       return qs ? `/recipes?${qs}` : '/recipes';
     }
+    // On /recipes a collection joins the filters already set, as its chip in
+    // the row above the list does.
+    if (c.includes && pathname === '/recipes') {
+      const next = new URLSearchParams(searchParams.toString());
+      next.set('collection', c.slug);
+      return `/recipes?${next.toString()}`;
+    }
     return c.href;
   }, [activeCollectionSlug, pathname, searchParams]);
   const [showPulse, setShowPulse] = useState(false);
   const [showMoreTags, setShowMoreTags] = useState(false);
+
+  /* Influence copies (the atlas lists a dish once per country) count once. */
+  const dishes = useMemo(() => {
+    const seen = new Set<string>();
+    return (pool ?? allRecipes).filter((r) => !seen.has(r.id) && seen.add(r.id));
+  }, [pool, allRecipes]);
+  const count = (patch: Partial<Filters>) => countWith(dishes, filters, patch);
+  const showing = applyFilters(dishes, filters).length;
+  const onList = pathname === '/recipes';
+  const collectionSize = (c: Collection) => {
+    const from = onList ? applyFilters(searched ?? allRecipes, filters) : allRecipes;
+    return from.filter(c.includes ?? ((r) => r.country !== null)).length;
+  };
+
+  /* A slider commits when it is let go: each change rewrites the address bar,
+     and Safari limits how often a page may do that. */
+  const [draft, setDraft] = useState<{ minProtein?: number; maxCalories?: number }>({});
+  const protein = draft.minProtein ?? filters.minProtein;
+  const calories = draft.maxCalories ?? filters.maxCalories ?? CALORIE_MAX;
   /* The dialog portals to <body>: on the map the trigger sits inside an
      absolute z-10 control cluster, and a fixed overlay rendered in that
      stacking context paints *below* later map chrome (zoom controls,
@@ -188,7 +213,7 @@ export default function FilterPanel({ filters, onChange, activeFilterCount, vari
   }
 
   function clearAll() {
-    onChange({ mealType: 'all', minProtein: 0, maxCalories: 800, maxTime: null, regions: [], tags: [] });
+    onChange(DEFAULT_FILTERS);
   }
 
   function toggleTag(tag: string) {
@@ -200,10 +225,16 @@ export default function FilterPanel({ filters, onChange, activeFilterCount, vari
 
   const hasActiveFilters = activeFilterCount > 0;
 
-  const hiddenTagCount = TAG_GROUPS.reduce((sum, group) => {
-    const hidden = group.tags.slice(group.visibleCount).filter(t => !filters.tags.includes(t));
-    return sum + hidden.length;
-  }, 0);
+  function toggleDiet(diet: Diet) {
+    update({ diets: filters.diets.includes(diet) ? filters.diets.filter(d => d !== diet) : [...filters.diets, diet] });
+  }
+
+  /* A choice that would leave nothing is not offered, unless it is already on. */
+  const tagSize = new Map(TAG_GROUPS.flatMap(g => [...g.tags]).map(t =>
+    [t as string, count({ tags: filters.tags.includes(t) ? filters.tags : [...filters.tags, t] })] as const));
+  const offered = (tag: string) => filters.tags.includes(tag) || (tagSize.get(tag) ?? 0) > 0;
+  const hiddenTagCount = TAG_GROUPS.reduce((sum, group) =>
+    sum + [...group.tags].filter(offered).slice(group.visibleCount).filter(t => !filters.tags.includes(t)).length, 0);
 
   function toggleRegion(region: CulinaryRegion) {
     const regions = filters.regions.includes(region)
@@ -283,7 +314,9 @@ export default function FilterPanel({ filters, onChange, activeFilterCount, vari
                 <div className="flex items-start justify-between gap-4 mb-6">
                   <div>
                     <h2 className="font-heading text-[28px] leading-none font-normal tracking-tight text-brown-dark">Filters</h2>
-                    <p className="font-heading italic text-[14px] font-normal text-brown-medium mt-2">Curate the journey</p>
+                    <p className="font-body text-[14px] text-brown-medium mt-2" aria-live="polite">
+                      {showing} {showing === 1 ? 'recipe' : 'recipes'}
+                    </p>
                   </div>
                   <button onClick={() => setOpen(false)} aria-label="Close filters" className="-mr-2 -mt-1 p-2 hover:bg-parchment-dark rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-terracotta">
                     <X size={20} className="text-brown-medium" />
@@ -291,11 +324,108 @@ export default function FilterPanel({ filters, onChange, activeFilterCount, vari
                 </div>
 
                 <fieldset className="border-0 p-0 m-0">
+                  <legend className={`${SECTION_LABEL} mb-2.5`}>Time</legend>
+                  <div className="flex flex-wrap gap-1.5">
+                    {TIME_OPTIONS.map(opt => {
+                      const n = count({ maxTime: opt.value });
+                      const on = filters.maxTime === opt.value;
+                      if (!on && opt.value !== null && n === 0) return null;
+                      return (
+                        <Option key={opt.label} on={on} n={opt.value === null ? undefined : n} onClick={() => update({ maxTime: opt.value })}>
+                          {opt.label}
+                        </Option>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+
+                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-0.5 mt-6">
+                  <legend className={`${SECTION_LABEL} mb-2.5`}>Diet</legend>
+                  <div className="flex flex-wrap gap-1.5">
+                    {DIETS.map(diet => {
+                      const on = filters.diets.includes(diet);
+                      const n = count({ diets: on ? filters.diets : [...filters.diets, diet] });
+                      if (!on && n === 0) return null;
+                      return <Option key={diet} on={on} n={n} onClick={() => toggleDiet(diet)}>{DIET_LABELS[diet]}</Option>;
+                    })}
+                  </div>
+                  <p className="mt-2.5 text-[13px] text-brown-medium">Every recipe is halal.</p>
+                </fieldset>
+
+                {(filters.easy || count({ easy: true }) > 0) && (
+                  <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-0.5 mt-6">
+                    <legend className={`${SECTION_LABEL} mb-2.5`}>Difficulty</legend>
+                    <Option on={filters.easy} n={count({ easy: true })} onClick={() => update({ easy: !filters.easy })}>Easy</Option>
+                  </fieldset>
+                )}
+
+                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-0.5 mt-6">
+                  <legend className={`${SECTION_LABEL} mb-2.5`}>Type of meal</legend>
+                  <div className="flex flex-wrap gap-1.5">
+                    {MEAL_OPTIONS.map(opt => {
+                      const n = count({ mealType: opt.value });
+                      const on = filters.mealType === opt.value;
+                      if (!on && opt.value !== 'all' && n === 0) return null;
+                      return (
+                        <Option key={opt.value} on={on} n={opt.value === 'all' ? undefined : n} onClick={() => update({ mealType: opt.value })}>
+                          {opt.label}
+                        </Option>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+
+                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-0.5 mt-6">
+                  <legend className={`${SECTION_LABEL} mb-2.5`}>Region</legend>
+                  <div className="flex flex-wrap gap-1.5">
+                    {REGIONS.map(region => {
+                      const on = filters.regions.includes(region);
+                      const n = count({ regions: [region] });
+                      if (!on && n === 0) return null;
+                      return <Option key={region} on={on} n={n} onClick={() => toggleRegion(region)}>{region}</Option>;
+                    })}
+                  </div>
+                </fieldset>
+
+                {TAG_GROUPS.some(g => [...g.tags].some(offered)) && (
+                  <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-0.5 mt-6">
+                    <legend className={`${SECTION_LABEL} mb-3`}>Tags</legend>
+                    {TAG_GROUPS.map((group, gi) => {
+                      const tags = [...group.tags].filter(offered);
+                      const visible = tags.filter((tag, i) => showMoreTags || i < group.visibleCount || filters.tags.includes(tag));
+                      if (visible.length === 0) return null;
+                      return (
+                        <div key={group.label} className={gi === 0 ? '' : 'mt-3.5'}>
+                          <div className={SUBSECTION_LABEL}>{group.label}</div>
+                          <div className="flex flex-wrap gap-1.5 mt-1.5">
+                            {visible.map(tag => (
+                              <Option key={tag} on={filters.tags.includes(tag)} n={tagSize.get(tag)} onClick={() => toggleTag(tag)}>
+                                {tagLabel(tag)}
+                              </Option>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
+                    {(showMoreTags || hiddenTagCount > 0) && (
+                      <button
+                        type="button"
+                        onClick={() => setShowMoreTags(v => !v)}
+                        className="mt-3 min-h-8 text-[14px] font-medium text-teal underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+                      >
+                        {showMoreTags ? 'Show fewer tags' : `Show ${hiddenTagCount} more`}
+                      </button>
+                    )}
+                  </fieldset>
+                )}
+
+                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-0.5 mt-6">
                   <legend className={`${SECTION_LABEL} mb-2.5`}>Collections</legend>
                   <div className="flex flex-wrap gap-1.5">
                     {COLLECTIONS.map(c => {
                       const active = c.slug === activeCollectionSlug;
-                      const size = collectionSize(c, allRecipes);
+                      const size = collectionSize(c);
+                      if (size === 0 && !active) return null;
                       return (
                         <Link
                           key={c.slug}
@@ -306,146 +436,70 @@ export default function FilterPanel({ filters, onChange, activeFilterCount, vari
                           className={`${CHIP_BASE} gap-1.5 ${active ? COLLECTION_CHIP_ACTIVE[c.slug] : CHIP_INACTIVE}`}
                         >
                           <span>{COLLECTION_CHIP_LABEL[c.slug]}</span>
-                          {size > 0 && (
-                            <span className={`text-[13px] nums-tabular ${active ? '' : 'text-brown-medium'}`}>
-                              {size}
-                            </span>
-                          )}
+                          <span className="nums-tabular">{size}</span>
                         </Link>
                       );
                     })}
                   </div>
                 </fieldset>
 
-                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-5 mt-5">
-                  <legend className={`${SECTION_LABEL} mb-2.5`}>Type of Meal</legend>
-                  <div className="flex flex-wrap gap-1.5">
-                    {MEAL_OPTIONS.map(opt => (
-                      <button
-                        key={opt.value}
-                        onClick={() => update({ mealType: opt.value })}
-                        className={`${CHIP_BASE} ${filters.mealType === opt.value ? CHIP_ACTIVE_TEAL : CHIP_INACTIVE}`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-
-                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-5 mt-5">
+                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-5 mt-6">
                   <legend className="contents">
                     <div className="flex items-baseline justify-between mb-2.5">
-                      <span className={SECTION_LABEL}>Min Protein</span>
-                      <span className={SECTION_VALUE}>{filters.minProtein} g+</span>
+                      <span className={SECTION_LABEL}>Protein</span>
+                      <span className={SECTION_VALUE}>{protein === 0 ? 'Any' : `${protein} g or more`}</span>
                     </div>
                   </legend>
                   <div className="px-1 pt-1">
-                    <Slider min={0} max={50} step={5} value={filters.minProtein}
-                      onChange={v => update({ minProtein: v as number })} />
+                    <Slider min={0} max={50} step={5} value={protein}
+                      ariaLabelForHandle="Least protein, in grams"
+                      onChange={v => setDraft(d => ({ ...d, minProtein: v as number }))}
+                      onChangeComplete={v => { setDraft(d => ({ ...d, minProtein: undefined })); update({ minProtein: v as number }); }} />
                   </div>
                   <div className={`${SCALE_LABEL} flex justify-between mt-2 px-1`}>
-                    <span>0</span><span>25</span><span>50+</span>
+                    <span>Any</span><span>25</span><span>50</span>
                   </div>
                 </fieldset>
 
-                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-5 mt-5">
+                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-5 mt-6">
                   <legend className="contents">
                     <div className="flex items-baseline justify-between mb-2.5">
-                      <span className={SECTION_LABEL}>Max Calories</span>
-                      <span className={SECTION_VALUE}>{filters.maxCalories} kcal</span>
+                      <span className={SECTION_LABEL}>Calories</span>
+                      <span className={SECTION_VALUE}>{calories >= CALORIE_MAX ? 'Any' : `${calories} kcal or less`}</span>
                     </div>
                   </legend>
                   <div className="px-1 pt-1">
-                    <Slider min={100} max={800} step={50} value={filters.maxCalories}
-                      onChange={v => update({ maxCalories: v as number })} />
+                    <Slider min={CALORIE_MIN} max={CALORIE_MAX} step={50} value={calories}
+                      ariaLabelForHandle="Most calories per serving"
+                      onChange={v => setDraft(d => ({ ...d, maxCalories: v as number }))}
+                      onChangeComplete={v => {
+                        setDraft(d => ({ ...d, maxCalories: undefined }));
+                        update({ maxCalories: (v as number) >= CALORIE_MAX ? null : (v as number) });
+                      }} />
                   </div>
                   <div className={`${SCALE_LABEL} flex justify-between mt-2 px-1`}>
-                    <span>100</span><span>400</span><span>800</span>
+                    <span>{CALORIE_MIN}</span><span>650</span><span>Any</span>
                   </div>
                 </fieldset>
+              </div>
 
-                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-5 mt-5">
-                  <legend className={`${SECTION_LABEL} mb-2.5`}>Total Time</legend>
-                  <div className="flex flex-wrap gap-1.5">
-                    {TIME_OPTIONS.map(opt => (
-                      <button
-                        key={opt.label}
-                        onClick={() => update({ maxTime: opt.value })}
-                        className={`${CHIP_BASE} ${filters.maxTime === opt.value ? CHIP_ACTIVE_TEAL : CHIP_INACTIVE}`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-
-                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-5 mt-5">
-                  <legend className={`${SECTION_LABEL} mb-2.5`}>Region</legend>
-                  <div className="flex flex-wrap gap-1.5">
-                    {REGIONS.map(region => (
-                      <button
-                        key={region}
-                        onClick={() => toggleRegion(region)}
-                        className={`${CHIP_BASE} ${filters.regions.includes(region) ? CHIP_ACTIVE_TEAL : CHIP_INACTIVE}`}
-                      >
-                        {region}
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-
-                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-5 mt-5">
-                  <legend className={`${SECTION_LABEL} mb-3`}>Tags</legend>
-                  {TAG_GROUPS.map((group, gi) => {
-                    const visibleTags = group.tags.filter((tag, i) =>
-                      showMoreTags || i < group.visibleCount || filters.tags.includes(tag)
-                    );
-                    return (
-                      <div key={group.label} className={gi === 0 ? '' : 'mt-3.5'}>
-                        <div className={SUBSECTION_LABEL}>{group.label}</div>
-                        <div className="flex flex-wrap gap-1.5 mt-1.5">
-                          {visibleTags.map(tag => (
-                            <button
-                              key={tag}
-                              onClick={() => toggleTag(tag)}
-                              className={`${CHIP_BASE} ${filters.tags.includes(tag) ? CHIP_ACTIVE_SAGE : CHIP_INACTIVE}`}
-                            >
-                              {tagLabel(tag)}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  })}
-                  {hiddenTagCount > 0 && !showMoreTags && (
-                    <button
-                      type="button"
-                      onClick={() => setShowMoreTags(true)}
-                      className="mt-4 text-[12px] font-semibold uppercase tracking-[0.1em] text-brown-medium hover:text-terracotta transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
-                    >
-                      + {hiddenTagCount} more
-                    </button>
-                  )}
-                  {showMoreTags && (
-                    <button
-                      type="button"
-                      onClick={() => setShowMoreTags(false)}
-                      className="mt-4 text-[12px] font-semibold uppercase tracking-[0.1em] text-brown-medium hover:text-terracotta transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
-                    >
-                      Show fewer
-                    </button>
-                  )}
-                </fieldset>
-
+              {/* Always in reach: what the choices add up to, and the way back. */}
+              <div className="sticky bottom-0 flex items-center gap-3 border-t border-line bg-parchment px-7 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+                <button
+                  type="button"
+                  onClick={() => { setOpen(false); triggerRef.current?.focus(); }}
+                  className="min-h-11 flex-1 rounded-md bg-teal px-4 text-[15px] font-semibold text-parchment transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
+                >
+                  {showing === 0 ? 'No recipes fit' : `Show ${showing} ${showing === 1 ? 'recipe' : 'recipes'}`}
+                </button>
                 {activeFilterCount > 0 && (
-                  <div className="border-t border-brown-light/15 pt-6 mt-8 flex justify-end">
-                    <button
-                      onClick={clearAll}
-                      className="text-[12px] font-semibold uppercase tracking-[0.1em] text-brown-medium hover:text-terracotta transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
-                    >
-                      Reset all <span className="nums-tabular">({activeFilterCount})</span>
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={clearAll}
+                    className="min-h-11 px-2 text-[14px] font-medium text-brown-dark underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
+                  >
+                    Clear all
+                  </button>
                 )}
               </div>
             </motion.div>
@@ -454,5 +508,15 @@ export default function FilterPanel({ filters, onChange, activeFilterCount, vari
       </AnimatePresence>,
       document.body)}
     </>
+  );
+}
+
+/** One choice, with how many recipes it would leave. */
+function Option({ on, n, onClick, children }: { on: boolean; n?: number; onClick: () => void; children: ReactNode }) {
+  return (
+    <button type="button" aria-pressed={on} onClick={onClick} className={`${CHIP_BASE} gap-1.5 ${on ? CHIP_ACTIVE_TEAL : CHIP_INACTIVE}`}>
+      <span>{children}</span>
+      {n !== undefined && <span className="nums-tabular">{n}</span>}
+    </button>
   );
 }

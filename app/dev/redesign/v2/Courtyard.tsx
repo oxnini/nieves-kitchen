@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Fraunces, Karla } from 'next/font/google';
+import { serif as display, sans as body } from '../fonts';
 import {
   INK_ART,
   SAMPLE_COLLECTIONS,
@@ -23,8 +23,6 @@ import { Filmstrip, NavFlash, NavText, useNavFlash } from './shared';
  * dense magazine-index home, contained (never full-bleed) imagery, plain copy.
  */
 
-const display = Fraunces({ subsets: ['latin'], weight: ['400', '500', '600'], style: ['normal', 'italic'] });
-const body = Karla({ subsets: ['latin'], weight: ['400', '500', '700'] });
 
 const C = {
   cream: '#F4ECDC',

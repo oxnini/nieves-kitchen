@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Eyebrow } from '@/components/courtyard';
 import { COLLECTIONS, collectionBySlug, type Collection } from '@/lib/collections';
 import { useRecipes } from '@/hooks/useRecipes';
-import type { Recipe } from '@/lib/types';
+import type { RecipeSummary } from '@/lib/types';
 
 /**
  * "Ways in" — a ruled three-column list drawn from lib/collections.ts.
@@ -24,7 +24,7 @@ const BLOCKS: { slug: string }[] = [
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** The thread's link, description and line, from the live recipe list. */
-function thread(c: Collection, recipes: Recipe[], pantrySunnah: number) {
+function thread(c: Collection, recipes: RecipeSummary[], pantrySunnah: number) {
   // The atlas lens: every recipe with a country has a pin.
   if (c.includes === null) {
     return { href: c.href, description: c.description, line: `${plural(recipes.filter((r) => r.country).length, 'dish', 'dishes')} on the atlas` };

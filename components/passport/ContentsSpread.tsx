@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { CULINARY_REGION_ORDER, type CulinaryRegion, type Recipe } from '@/lib/types';
+import { CULINARY_REGION_ORDER, type CulinaryRegion, type RecipeSummary } from '@/lib/types';
 import type { PassportSummary } from '@/lib/passport';
 import {
   recommendNextRecipes,
@@ -18,7 +18,7 @@ const BLUR_PLACEHOLDER =
 interface Props {
   summary: PassportSummary;
   spreads: SpreadDescriptor[];
-  recipes: Recipe[];
+  recipes: RecipeSummary[];
   onJumpToSpread: (spreadIndex: number) => void;
 }
 
@@ -141,7 +141,7 @@ function NextChapter({
                 </div>
               </div>
               <div className="relative h-16 w-24 flex-shrink-0 rounded-md overflow-hidden bg-parchment-dark">
-                <Image
+                {recipe.image && <Image
                   src={recipe.image}
                   alt=""
                   fill
@@ -149,7 +149,7 @@ function NextChapter({
                   placeholder="blur"
                   blurDataURL={BLUR_PLACEHOLDER}
                   className="object-cover"
-                />
+                />}
               </div>
             </Link>
           </li>

@@ -3,7 +3,7 @@
 import { Fragment, type ReactNode } from 'react';
 
 import { formatMinutes } from '@/lib/recipes/format';
-import type { Recipe } from '@/lib/types';
+import type { RecipeSummary } from '@/lib/types';
 
 /**
  * The meta line under a recipe title on the atlas (desktop sidebar card and
@@ -12,7 +12,7 @@ import type { Recipe } from '@/lib/types';
  * separators, Fusion as the one terracotta word. Replaces the old difficulty
  * and Fusion pills, whose dark ink on terracotta read 2.95:1 by day.
  */
-export default function AtlasRecipeMeta({ recipe, showCountry = false }: { recipe: Recipe; showCountry?: boolean }) {
+export default function AtlasRecipeMeta({ recipe, showCountry = false }: { recipe: RecipeSummary; showCountry?: boolean }) {
   const items: { key: string; node: ReactNode }[] = [];
   if (showCountry && recipe.country) {
     items.push({ key: 'place', node: <span className="truncate">{recipe.country}</span> });

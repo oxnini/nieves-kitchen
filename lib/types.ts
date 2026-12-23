@@ -1,11 +1,11 @@
-import { z } from 'zod';
-
 export interface Ingredient {
   name: string;
   amount: number;
   unit: string;
   metricAmount?: number;
   metricUnit?: string;
+  /** 1-based number of the recipe note this ingredient points to (`Recipe.notes`). */
+  note?: number;
 }
 
 export interface IngredientGroup {
@@ -106,12 +106,37 @@ export interface Recipe {
   nutrition: Nutrition;
   flavorProfile: FlavorProfile;
   tips?: string[];
+  /** Numbered recipe notes (swaps, label checks, how-tos), pointed to by `Ingredient.note`
+   *  and by "(see note N)" in step text. Supersedes `substitutions`. */
+  notes?: string[];
   substitutions?: string[];
   variations?: string[];
   storage?: string;
   /** Per-recipe opt-in for editorial drop cap on the description block. */
   dropcap?: boolean;
 }
+
+/** What only a recipe's own page shows. Over half the catalogue's weight. */
+export const DETAIL_ONLY = [
+  'instructions',
+  'headnoteIngredients',
+  'headnoteInstructions',
+  'tips',
+  'notes',
+  'substitutions',
+  'variations',
+  'storage',
+  'equipment',
+  'images',
+  'dropcap',
+] as const satisfies readonly (keyof Recipe)[];
+
+/**
+ * A recipe as lists, search, the atlas and the shopping list see it. The whole
+ * catalogue ships with most pages, so it leaves out what only the recipe page
+ * shows. A full `Recipe` fits anywhere a summary is asked for.
+ */
+export type RecipeSummary = Omit<Recipe, (typeof DETAIL_ONLY)[number]>;
 
 export type CulinaryRegion =
   | 'Western Europe'
@@ -183,13 +208,19 @@ export type SubCulinaryRegion =
 
 export type MealFilter = 'all' | 'main' | 'dessert' | 'drink' | 'side';
 
+export type Diet = 'vegetarian' | 'vegan' | 'gluten-free' | 'dairy-free';
+
 export interface Filters {
   mealType: MealFilter;
   minProtein: number;
-  maxCalories: number;
+  /** Null means any: nothing is hidden for its calories. */
+  maxCalories: number | null;
   maxTime: number | null;
   regions: CulinaryRegion[];
   tags: string[];
+  diets: Diet[];
+  /** Only dishes marked Easy. */
+  easy: boolean;
 }
 
 export interface DbRecipe {
@@ -231,205 +262,13 @@ export interface DbRecipe {
   headnote_ingredients: string | null;
   headnote_instructions: string | null;
   tips: string[] | null;
+  /** Absent on rows read before the 2026-10-27 recipe-notes migration. */
+  notes?: string[] | null;
   substitutions: string[] | null;
   variations: string[] | null;
   storage: string | null;
   dropcap: boolean;
   created_at: string;
-}
-
-/* ─────────────────────────────────────────────────────────────────────────── *
- * Zod validators for Supabase rows
- *
- * Defines runtime parsers that mirror `DbRecipe`. Used at the Supabase
- * boundary (`getRecipe`, `useRecipes`, `useRecipeIndex`) so a malformed
- * jsonb cell can't crash a Server Component or React Query consumer.
- *
- * `passthrough()` on objects accepts unknown extra keys (forwards
- * compatibility with new columns). Lists drop invalid rows; single-row
- * fetches return `null` on parse failure.
- * ─────────────────────────────────────────────────────────────────────────── */
-
-const IngredientSchema: z.ZodType<Ingredient> = z.object({
-  name: z.string(),
-  amount: z.number(),
-  unit: z.string(),
-  metricAmount: z.number().optional(),
-  metricUnit: z.string().optional(),
-});
-
-const IngredientGroupSchema: z.ZodType<IngredientGroup> = z.object({
-  heading: z.string().optional(),
-  items: z.array(IngredientSchema),
-});
-
-const RecipeImageSchema: z.ZodType<RecipeImage> = z.object({
-  url: z.string(),
-  caption: z.string().optional(),
-  width: z.number(),
-  height: z.number(),
-});
-
-const StepGroupSchema: z.ZodType<StepGroup> = z.object({
-  heading: z.string().optional(),
-  headnote: z.string().optional(),
-  items: z.array(z.string()),
-});
-
-const NutritionSchema: z.ZodType<Nutrition> = z.object({
-  calories: z.number(),
-  protein: z.number(),
-  carbs: z.number(),
-  fat: z.number(),
-});
-
-const FlavorProfileSchema: z.ZodType<FlavorProfile> = z.object({
-  sweet: z.number(),
-  salty: z.number(),
-  sour: z.number(),
-  bitter: z.number(),
-  umami: z.number(),
-  spicy: z.number(),
-});
-
-const CulinaryRegionSchema = z.enum([
-  'Western Europe',
-  'Eastern Europe',
-  'East Asia',
-  'Southeast Asia',
-  'South Asia',
-  'Middle East',
-  'North Africa',
-  'Sub-Saharan Africa',
-  'North America',
-  'South America',
-  'Oceania',
-]);
-
-const CoordinatesSchema = z.object({
-  lat: z.number(),
-  lng: z.number(),
-});
-
-/** Full row from `public.recipes`. */
-export const DbRecipeSchema = z.object({
-  id: z.string(),
-  slug: z.string(),
-  title: z.string(),
-  country: z.string().nullable(),
-  region: CulinaryRegionSchema.nullable(),
-  description: z.string().nullable(),
-  attribution: z.string().nullable(),
-  ingredients: z.array(IngredientGroupSchema),
-  steps: z.array(StepGroupSchema),
-  tags: z.array(z.string()),
-  // `image_url` is nullable at the DB level (schema.sql:12). Consumers see
-  // `Recipe.image: string` via the empty-string fallback in `dbToRecipe`.
-  image_url: z.string().nullable(),
-  // Optional + nullable so a row predating the `images` column still parses
-  // (the key is simply absent until the migration adds it).
-  images: z.array(RecipeImageSchema).nullable().optional(),
-  time_active: z.number(),
-  time_total: z.number(),
-  time_resting: z.number().nullable(),
-  yield: z.string().nullable(),
-  equipment: z.array(z.string()).nullable(),
-  is_vegetarian: z.boolean(),
-  is_vegan: z.boolean(),
-  is_gluten_free: z.boolean(),
-  is_dairy_free: z.boolean(),
-  servings: z.number(),
-  difficulty: z.enum(['Easy', 'Medium', 'Hard']),
-  category: z.enum(['main', 'dessert', 'drink', 'side']),
-  coordinates: CoordinatesSchema.nullable(),
-  is_fusion: z.boolean(),
-  // Optional + nullable so rows predating the influences migration still parse.
-  influences: z.array(z.string()).nullable().optional(),
-  is_sunnah: z.boolean().nullable().optional(),
-  featured_ingredients: z.array(z.string()).nullable().optional(),
-  inspired_by: z.array(z.string()).nullable(),
-  quote: z.string(),
-  nutrition: NutritionSchema,
-  flavor_profile: FlavorProfileSchema,
-  headnote_ingredients: z.string().nullable(),
-  headnote_instructions: z.string().nullable(),
-  tips: z.array(z.string()).nullable(),
-  substitutions: z.array(z.string()).nullable(),
-  variations: z.array(z.string()).nullable(),
-  storage: z.string().nullable(),
-  dropcap: z.boolean(),
-  created_at: z.string(),
-});
-
-/**
- * Slim projection used by `useRecipeIndex`. Mirrors the columns the
- * Supabase `select` actually pulls down — keeps payloads small for
- * consumers that don't need ingredient/step blobs.
- */
-export const DbRecipeIndexSchema = z.object({
-  id: z.string(),
-  slug: z.string(),
-  title: z.string(),
-  country: z.string().nullable(),
-  region: CulinaryRegionSchema.nullable(),
-  tags: z.array(z.string()),
-  image_url: z.string().nullable(),
-  time_active: z.number(),
-  time_total: z.number(),
-  time_resting: z.number().nullable(),
-  difficulty: z.enum(['Easy', 'Medium', 'Hard']),
-  category: z.enum(['main', 'dessert', 'drink', 'side']),
-  coordinates: CoordinatesSchema.nullable(),
-  is_fusion: z.boolean(),
-  influences: z.array(z.string()).nullable().optional(),
-  quote: z.string(),
-  nutrition: NutritionSchema,
-  flavor_profile: FlavorProfileSchema,
-});
-
-export type DbRecipeIndex = z.infer<typeof DbRecipeIndexSchema>;
-
-/** Slim Recipe shape returned by `useRecipeIndex` (no ingredients/steps). */
-export interface RecipeIndexEntry {
-  id: string;
-  name: string;
-  country: string | null;
-  region: CulinaryRegion | null;
-  coordinates: { lat: number; lng: number } | null;
-  /** Every country that shaped the dish (world-atlas names). Empty for origin-less recipes. */
-  influences: string[];
-  category: 'main' | 'dessert' | 'drink' | 'side';
-  tags: string[];
-  isFusion: boolean;
-  quote: string;
-  image: string;
-  time: RecipeTime;
-  difficulty: 'Easy' | 'Medium' | 'Hard';
-  nutrition: Nutrition;
-  flavorProfile: FlavorProfile;
-}
-
-export function dbIndexToEntry(db: DbRecipeIndex): RecipeIndexEntry {
-  const active = db.time_active ?? 0;
-  const total = db.time_total ?? active;
-  const resting = db.time_resting ?? undefined;
-  return {
-    id: db.slug,
-    name: db.title,
-    country: db.country,
-    region: db.region,
-    coordinates: db.coordinates,
-    influences: db.influences ?? (db.country ? [db.country] : []),
-    category: db.category,
-    tags: db.tags,
-    isFusion: db.is_fusion,
-    quote: db.quote,
-    image: db.image_url ?? '',
-    time: { active, total, resting },
-    difficulty: db.difficulty,
-    nutrition: db.nutrition,
-    flavorProfile: db.flavor_profile,
-  };
 }
 
 export function dbToRecipe(db: DbRecipe): Recipe {
@@ -479,6 +318,7 @@ export function dbToRecipe(db: DbRecipe): Recipe {
     nutrition: db.nutrition,
     flavorProfile: db.flavor_profile,
     tips: db.tips ?? undefined,
+    notes: db.notes ?? undefined,
     substitutions: db.substitutions ?? undefined,
     variations: db.variations ?? undefined,
     storage: db.storage ?? undefined,

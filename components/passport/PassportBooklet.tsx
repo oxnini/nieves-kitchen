@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useRecipes } from '@/hooks/useRecipes';
 import { useCookedStamps } from '@/hooks/useCookedStamps';
 import { useUndoCook } from '@/hooks/useLogCook';
-import type { Recipe } from '@/lib/types';
+import type { RecipeSummary } from '@/lib/types';
 import type { Stamp as StampRow } from '@/lib/passport';
 import { regionSlug } from '@/lib/passport-pack';
 import { recommendNextRecipes } from '@/lib/passport-recommend';
@@ -48,7 +48,7 @@ export default function PassportBooklet() {
     const recs = recommendNextRecipes(recipes, summary, 3);
     const w = pickDeviceSize(Math.ceil(96 * dpr()));
     for (const { recipe } of recs) {
-      prefetchOne(optimizedSrc(recipe.image, w));
+      if (recipe.image) prefetchOne(optimizedSrc(recipe.image, w));
     }
   }, [recipes, summary]);
 
@@ -69,7 +69,7 @@ export default function PassportBooklet() {
   );
 
   const recipesByCountry = useMemo(() => {
-    const m = new Map<string, Recipe[]>();
+    const m = new Map<string, RecipeSummary[]>();
     for (const r of recipes) {
       if (r.country === null) continue;
       const a = m.get(r.country) ?? [];
@@ -79,7 +79,7 @@ export default function PassportBooklet() {
     return m;
   }, [recipes]);
 
-  const modalRecipes: Recipe[] = useMemo(() => {
+  const modalRecipes: RecipeSummary[] = useMemo(() => {
     if (!modalCountry) return [];
     return recipesByCountry.get(modalCountry) ?? [];
   }, [modalCountry, recipesByCountry]);

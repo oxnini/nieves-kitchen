@@ -6,11 +6,13 @@ import RecipeCard from '@/components/RecipeCard';
 import { useRecipes } from '@/hooks/useRecipes';
 import { useFavorites } from '@/hooks/useFavorites';
 import { useCookedRecipeSlugs } from '@/hooks/useCookedRecipeSlugs';
+import { compareNewest } from '@/lib/recipes/newest';
 
 /**
  * "Cook something new" — the three newest recipes, newest first, under a
  * plain heading and a "Browse all N recipes" link. Replaces the old
- * ThisWeek mosaic (spec 2026-09-25 §6.2).
+ * ThisWeek mosaic (spec 2026-09-25 §6.2). On phones the newest is a full card
+ * and the other two are rows, so the page stays short.
  */
 export default function CookSomethingNew() {
   const { data: recipes = [], isLoading } = useRecipes();
@@ -18,7 +20,7 @@ export default function CookSomethingNew() {
   const cookedRecipeSlugs = useCookedRecipeSlugs();
 
   const latest = useMemo(
-    () => [...recipes].sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+    () => [...recipes].sort(compareNewest),
     [recipes],
   );
   const countryCount = useMemo(
@@ -28,7 +30,7 @@ export default function CookSomethingNew() {
 
   if (isLoading) {
     return (
-      <section className="mx-auto max-w-[1160px] px-4 sm:px-10 py-14 sm:py-20" aria-busy="true">
+      <section className="mx-auto max-w-[1160px] px-4 sm:px-10 py-10 sm:py-16" aria-busy="true">
         <h2 className="font-heading font-normal text-[clamp(2rem,3.4vw,2.8rem)] leading-tight text-brown-dark">
           Cook something new
         </h2>
@@ -56,7 +58,7 @@ export default function CookSomethingNew() {
   const countryNoun = countryCount === 1 ? 'country' : 'countries';
 
   return (
-    <section className="mx-auto max-w-[1160px] px-4 sm:px-10 py-14 sm:py-20" aria-labelledby="cook-something-new-heading">
+    <section className="mx-auto max-w-[1160px] px-4 sm:px-10 py-10 sm:py-16" aria-labelledby="cook-something-new-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-6">
         <div>
           <h2
@@ -79,11 +81,12 @@ export default function CookSomethingNew() {
         </Link>
       </div>
 
-      <div className="mt-8 grid gap-x-7 gap-y-8 sm:grid-cols-2 sm:gap-y-11 lg:grid-cols-3">
-        {featured.map((recipe) => (
+      <div className="mt-8 grid gap-x-7 max-sm:[&>:first-child]:mb-2 sm:grid-cols-2 sm:gap-y-11 lg:grid-cols-3">
+        {featured.map((recipe, i) => (
           <RecipeCard
             key={recipe.id}
             recipe={recipe}
+            listOnPhone={i > 0}
             isFavorited={favorites.has(recipe.id)}
             isCooked={cookedRecipeSlugs.has(recipe.id)}
           />

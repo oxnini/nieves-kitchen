@@ -1,4 +1,4 @@
-import { getCatalogue } from '@/lib/recipes/catalogue';
+import { getCatalogue, loadCatalogue } from '@/lib/recipes/catalogue';
 import CatalogueSeed from './CatalogueSeed';
 
 /**
@@ -8,11 +8,16 @@ import CatalogueSeed from './CatalogueSeed';
  * HTML → JS → Supabase round trip (audit F5). Search engines and link
  * previews see real recipes; people see cards instead of skeletons.
  *
- * With nothing to hand over (see getCatalogue) it renders its children
- * untouched and `useRecipes` fetches in the browser as before.
+ * With no catalogue (mock mode, CI builds) it renders its children untouched
+ * and `useRecipes` fetches in the browser as before.
+ *
+ * On a page kept and refreshed (`revalidate`), a failed read throws, so the
+ * last good copy stays up instead of being replaced by one with no recipes.
+ * A page rendered on each visit has no copy to keep: it passes `perRequest`
+ * and lets the browser fetch.
  */
-export default async function CatalogueBoundary({ children }: { children: React.ReactNode }) {
-  const recipes = await getCatalogue();
+export default async function CatalogueBoundary({ children, perRequest = false }: { children: React.ReactNode; perRequest?: boolean }) {
+  const recipes = await (perRequest ? getCatalogue() : loadCatalogue());
   if (!recipes) return children;
   return (
     <CatalogueSeed recipes={recipes} fetchedAt={Date.now()}>

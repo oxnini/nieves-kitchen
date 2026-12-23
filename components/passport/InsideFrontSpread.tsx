@@ -1,14 +1,14 @@
 'use client';
 
 import { useMemo } from 'react';
-import type { Recipe } from '@/lib/types';
+import type { RecipeSummary } from '@/lib/types';
 import { progressToNextTier, type PassportSummary, type Stamp as StampRow } from '@/lib/passport';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import TierLedger from './TierLedger';
 
 interface Props {
   summary: PassportSummary;
-  recipes: Recipe[];
+  recipes: RecipeSummary[];
 }
 
 export default function InsideFrontSpread({ summary, recipes }: Props) {

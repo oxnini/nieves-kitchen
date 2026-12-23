@@ -1,25 +1,23 @@
+import 'server-only';
 import { cache } from 'react';
-import { createClient } from '@/lib/supabase/server';
-import { DbRecipeSchema, type DbRecipe } from '@/lib/types';
+import { DbRecipeSchema } from '@/lib/recipe-schema';
+import { createPublicClient } from '@/lib/supabase/public';
+import type { DbRecipe } from '@/lib/types';
 
 /**
- * Server-side fetch for a single recipe by slug. Wrapped in React `cache()`
- * so a Server Component and its `generateMetadata` sibling don't double-hit
- * Supabase for the same request.
+ * One recipe by slug, for the recipe page, its metadata and its share image.
+ * Wrapped in React `cache()` so they share one read.
  *
- * Returns `null` for the not-found case AND for malformed rows (e.g. a
- * jsonb cell that doesn't match the schema). The page's notFound() branch
- * handles both paths identically.
+ * Null means the recipe does not exist (or its row is malformed) and the page
+ * 404s. A failed read throws instead: recipe pages are static, and a throw
+ * leaves the last good page up where a null would replace it with a 404.
  */
 export const getRecipe = cache(async (slug: string): Promise<DbRecipe | null> => {
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from('recipes')
-    .select('*')
-    .eq('slug', slug)
-    .single();
-
-  if (!data || error) return null;
+  const supabase = createPublicClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase.from('recipes').select('*').eq('slug', slug).maybeSingle();
+  if (error) throw new Error(`[getRecipe] ${slug}: ${error.message}`);
+  if (!data) return null;
 
   const parsed = DbRecipeSchema.safeParse(data);
   if (!parsed.success) {

@@ -1,4 +1,5 @@
-import type { Recipe } from './types';
+import { isFirstTime } from './first-time';
+import type { RecipeSummary } from './types';
 
 /**
  * Minimum per-serving protein (grams) for the quiet protein chip and the
@@ -14,7 +15,7 @@ export interface Collection {
   /** Where the banner links. */
   href: string;
   /** Membership predicate; null when the collection is a lens elsewhere (atlas). */
-  includes: ((r: Recipe) => boolean) | null;
+  includes: ((r: RecipeSummary) => boolean) | null;
   /** Margin-voice copy for an empty collection grid. */
   emptyCopy?: string;
   /**
@@ -35,10 +36,19 @@ export interface Collection {
 }
 
 /**
- * Order is deliberate: the Prophet's ﷺ table is always last. Sunnah is a
- * thread, not a headline (spec §3).
+ * Order is deliberate: the shelf for someone who has never cooked comes first,
+ * and the Prophet's ﷺ table is always last. Sunnah is a thread, not a headline
+ * (spec §3).
  */
 export const COLLECTIONS: Collection[] = [
+  {
+    slug: 'first-time',
+    title: 'First time cooking',
+    description: 'Simple, forgiving dishes for a first evening in the kitchen.',
+    href: '/recipes?collection=first-time',
+    includes: isFirstTime,
+    emptyCopy: 'The first few dishes are being chosen.',
+  },
   {
     slug: 'high-protein',
     title: 'High protein, honest macros',
@@ -105,6 +115,12 @@ export const COLLECTION_ACCENTS: Record<
   string,
   { bar: string; hover: string; edge: string; borderL: string }
 > = {
+  'first-time': {
+    bar: 'bg-teal',
+    hover: 'group-hover:text-teal',
+    edge: 'hover:border-teal/50',
+    borderL: 'border-teal',
+  },
   'high-protein': {
     bar: 'bg-terracotta',
     hover: 'group-hover:text-terracotta',

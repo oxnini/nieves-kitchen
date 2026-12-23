@@ -5,6 +5,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
+import PhotoPending from './recipe/PhotoPending';
 import {
   ComposableMap, Geographies, Geography,
   Marker, ZoomableGroup, useMapContext,
@@ -984,6 +985,7 @@ export default function WorldMapDesktop({ recipes, allRecipes, isLoading = false
             filters={filters}
             onChange={onFiltersChange}
             activeFilterCount={activeFilterCount}
+            pool={allRecipes}
           />
         </div>
       </div>
@@ -1425,7 +1427,7 @@ export default function WorldMapDesktop({ recipes, allRecipes, isLoading = false
         href="/recipes"
         className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-10 flex items-center gap-1.5 bg-parchment/80 border border-brown-medium/20 rounded-full px-3.5 py-2 text-[13px] text-brown-medium hover:text-brown-dark hover:border-terracotta/35 hover:bg-terracotta/8 transition-colors shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
       >
-        See all {new Set(allRecipes.map(r => r.id)).size} recipes
+        See all recipes
       </Link>
 
       {/* ── Recipe sidebar ── */}
@@ -1495,14 +1497,14 @@ export default function WorldMapDesktop({ recipes, allRecipes, isLoading = false
                     onFocus={() => router.prefetch(`/recipes/${encodeURIComponent(recipe.id)}`)}
                     className="w-full bg-surface border border-brown-light/15 rounded-xl overflow-hidden text-left shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-[transform,box-shadow] duration-200 group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
                   >
-                    <div className="relative h-28 overflow-hidden">
-                      <Image
+                    <div className="relative h-28 overflow-hidden bg-parchment-dark">
+                      {recipe.image ? <Image
                         src={recipe.image}
                         alt={recipe.name}
                         fill
                         sizes="(max-width: 640px) calc(100vw - 2rem), 288px"
                         className="object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
+                      /> : <PhotoPending />}
                       {cookedRecipeSlugs.has(recipe.id) && (
                         <div className="absolute top-1.5 right-1.5 bg-sage/90 text-brown-dark rounded-full p-1" title="Cooked!">
                           <ChefHat size={12} />

@@ -1,6 +1,6 @@
 'use client';
 
-import type { Recipe } from '@/lib/types';
+import type { RecipeSummary } from '@/lib/types';
 import type { Stamp as StampRow, PassportSummary } from '@/lib/passport';
 import type { SpreadDescriptor } from './hooks/usePassportSpreads';
 import { useIsMobile } from '@/hooks/useIsMobile';
@@ -19,8 +19,8 @@ interface Props {
   summary: PassportSummary;
   stampsPerCountry: Map<string, StampRow[]>;
   cancellationsByCountry: Map<string, CancellationInput[]>;
-  recipes: Recipe[];
-  recipesByCountry: Map<string, Recipe[]>;
+  recipes: RecipeSummary[];
+  recipesByCountry: Map<string, RecipeSummary[]>;
   onCooked: (country: string) => void;
   onJump: (spreadIndex: number) => void;
 }

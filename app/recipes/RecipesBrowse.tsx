@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { ChevronDown, Search, X } from 'lucide-react';
 import RecipeCard from '@/components/RecipeCard';
 import { useRecipes } from '@/hooks/useRecipes';
@@ -15,19 +14,24 @@ const FilterPanel = dynamic(() => import('@/components/FilterPanel'), {
   loading: () => null,
 });
 import { useFavorites } from '@/hooks/useFavorites';
+import { useIsMobile } from '@/hooks/useIsMobile';
 import { useCookedRecipeSlugs } from '@/hooks/useCookedRecipeSlugs';
-import { applyFilters, countActiveFilters, DEFAULT_FILTERS, tagLabel } from '@/lib/filters';
-import { COLLECTIONS, collectionBySlug } from '@/lib/collections';
+import { usePageParams, replaceParams, useUrlFilters } from '@/hooks/useUrlFilters';
+import { applyFilters, countActiveFilters, DEFAULT_FILTERS, DIET_LABELS, tagLabel } from '@/lib/filters';
+import { searchRecipes } from '@/lib/search/search';
+import { COLLECTIONS, collectionBySlug, type Collection } from '@/lib/collections';
+import { compareNewest } from '@/lib/recipes/newest';
 import { Button, Chip, Eyebrow } from '@/components/courtyard';
-import type { CulinaryRegion, Filters, MealFilter, Recipe } from '@/lib/types';
+import type { MealFilter, RecipeSummary } from '@/lib/types';
 
-type SortOption = 'newest' | 'title' | 'protein-desc' | 'time-asc' | 'calories-asc' | 'region';
+type SortOption = 'best' | 'newest' | 'title' | 'protein-desc' | 'time-asc' | 'calories-asc' | 'region';
 
 /* "Newest first" is a real sort on created_at, which the database sets on
    first insert and seed-recipes never writes, so a re-seed keeps a recipe's
    date (spec §7). It replaced "Default", which was A to Z under a name that
    said nothing. */
 const SORT_LABELS: Record<SortOption, string> = {
+  'best':         'Best match',
   'newest':       'Newest first',
   'title':        'A to Z',
   'protein-desc': 'Most protein',
@@ -49,6 +53,7 @@ type FilterChipData = { key: string; label: string; onClear: () => void };
    editorial titles stay in lib/collections for the shelf header. "Travels"
    is excluded below since it links out to /atlas, not a filter here. */
 const COLLECTION_CHIP_LABEL: Record<string, string> = {
+  'first-time': 'First time cooking',
   'high-protein': 'High protein',
   sides: 'Sides',
   sweets: 'Sweets & bakes',
@@ -80,11 +85,11 @@ function FilterChip({ label, onClear }: { label: string; onClear: () => void }) 
   );
 }
 
-function sortRecipes(recipes: Recipe[], sort: SortOption): Recipe[] {
+function sortRecipes(recipes: RecipeSummary[], sort: SortOption): RecipeSummary[] {
   const sorted = [...recipes];
   switch (sort) {
     case 'newest':
-      return sorted.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      return sorted.sort(compareNewest);
     case 'title':
       return sorted.sort((a, b) => a.name.localeCompare(b.name));
     case 'protein-desc':
@@ -100,110 +105,75 @@ function sortRecipes(recipes: Recipe[], sort: SortOption): Recipe[] {
   }
 }
 
-/** Case-insensitive substring match across name, country, and ingredients. */
-function matchesSearch(recipe: Recipe, query: string): boolean {
-  const q = query.toLowerCase();
-  if (recipe.name.toLowerCase().includes(q)) return true;
-  if (recipe.country !== null && recipe.country.toLowerCase().includes(q)) return true;
-  return recipe.ingredients.some(group =>
-    group.items.some(i => i.name.toLowerCase().includes(q)),
-  );
-}
-
 function RecipesPageInner() {
   const { data: recipes = [], isLoading, isError, refetch } = useRecipes();
   const [favorites] = useFavorites();
   const cookedRecipeSlugs = useCookedRecipeSlugs();
-  const params = useSearchParams();
-  const router = useRouter();
-  const pathname = usePathname();
-
-  const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
-  const [sort, setSort] = useState<SortOption>('newest');
-  const [hydrated, setHydrated] = useState(false);
+  const pathname = '/recipes';
+  const params = usePageParams(pathname);
+  const [filters, setFilters] = useUrlFilters(pathname);
+  const [chosenSort, setSort] = useState<SortOption | null>(null);
+  const isPhone = useIsMobile();
 
   /* ── Search state ── */
   /* Seeded from ?q= in the first render, not an effect, so the server's HTML
      already holds the searched list (audit F5). */
-  const [searchInput, setSearchInput] = useState(() => params.get('q') ?? '');
-  const [searchQuery, setSearchQuery] = useState(() => params.get('q') ?? '');
+  const searchQuery = params.get('q') ?? '';
+  const [searchInput, setSearchInput] = useState(searchQuery);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  /* A search that arrives by link (the navbar's box, a tag, Back) fills the
+     field, unless the cook is typing in it. */
+  useEffect(() => {
+    if (document.activeElement !== inputRef.current) setSearchInput(searchQuery);
+  }, [searchQuery]);
+
   /* ?focus=search (the navbar's search icon): focus the input, then drop just
-     that param so the next click on the icon re-adds it and re-fires this,
-     including when it is clicked from /recipes itself. Every other param
-     (?collection=, ?country=, ?q=) is kept. */
+     that param so the next click on the icon re-fires this. */
   const focusParam = params.get('focus');
   useEffect(() => {
     if (focusParam !== 'search') return;
     inputRef.current?.focus();
-    const next = new URLSearchParams(window.location.search);
-    next.delete('focus');
-    const qs = next.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
-  }, [focusParam, router, pathname]);
+    replaceParams((p) => { p.delete('focus'); return p; });
+  }, [focusParam]);
 
-  /* Debounced search: update query + URL 200ms after typing stops. Reads
-     window.location.search inside the timeout (not the captured `params`)
-     so a chip click within the 200ms window keeps its own param changes
-     (e.g. ?collection=) instead of being clobbered by a stale snapshot. */
+  const commitSearch = useCallback((value: string) => {
+    // A recipe opened over the list has its own address; leave that alone.
+    if (window.location.pathname !== '/recipes') return;
+    replaceParams((p) => {
+      if (value.trim()) p.set('q', value.trim());
+      else p.delete('q');
+      return p;
+    });
+  }, []);
+
+  /* 200ms after typing stops. `replaceParams` reads the live address, so a
+     chip tapped inside that window keeps its own change. */
   const handleSearchChange = useCallback((value: string) => {
     setSearchInput(value);
     if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => {
-      setSearchQuery(value);
-      const next = new URLSearchParams(window.location.search);
-      if (value) next.set('q', value);
-      else next.delete('q');
-      const qs = next.toString();
-      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+      debounceRef.current = null;
+      commitSearch(value);
     }, 200);
-  }, [router, pathname]);
+  }, [commitSearch]);
+  /* A card clicked before the pause is up: write the search first, or the late
+     write lands in the middle of opening the recipe and cancels it. */
+  const flushSearch = () => {
+    if (!debounceRef.current) return;
+    clearTimeout(debounceRef.current);
+    debounceRef.current = null;
+    commitSearch(searchInput);
+  };
+  useEffect(() => () => { if (debounceRef.current) clearTimeout(debounceRef.current); }, []);
 
   const clearSearch = useCallback(() => {
+    if (debounceRef.current) clearTimeout(debounceRef.current);
     setSearchInput('');
-    setSearchQuery('');
-    const next = new URLSearchParams(params.toString());
-    next.delete('q');
-    const qs = next.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    commitSearch('');
     inputRef.current?.focus();
-  }, [params, router, pathname]);
-
-  /* ── Seed filters from URL on first load, then strip the params ── */
-  useEffect(() => {
-    if (hydrated) return;
-    if (recipes.length === 0) return;
-    const country = params.get('country');
-    const region = params.get('region');
-
-    const next = new URLSearchParams(params.toString());
-    let urlChanged = false;
-
-    if (region) {
-      const matched = recipes.some(r => r.region === region);
-      if (matched) {
-        setFilters(prev => ({ ...prev, regions: [region as CulinaryRegion] }));
-      }
-      // Always strip ?region — it's been consumed into filters.regions
-      next.delete('region');
-      urlChanged = true;
-    } else if (country) {
-      const match = recipes.find(r => r.country === country);
-      const matchedRegion = match?.region ?? null;
-      if (matchedRegion) {
-        setFilters(prev => ({ ...prev, regions: [matchedRegion] }));
-      }
-    }
-
-    if (urlChanged) {
-      const qs = next.toString();
-      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
-    }
-
-    setHydrated(true);
-  }, [recipes, params, hydrated, router, pathname]);
+  }, [commitSearch]);
 
   const activeCountry = params.get('country');
   const activeCollection = useMemo(() => {
@@ -211,36 +181,30 @@ function RecipesPageInner() {
     return slug ? collectionBySlug(slug) ?? null : null;
   }, [params]);
 
-  /* ── Filtering pipeline: filters → country → collection → search → sort ── */
-  const filteredRecipes = useMemo(() => {
-    const country = params.get('country');
-    let result = applyFilters(recipes, filters);
-    if (country) result = result.filter(r => r.country === country);
-    if (activeCollection?.includes) result = result.filter(activeCollection.includes);
-    if (searchQuery.trim()) result = result.filter(r => matchesSearch(r, searchQuery.trim()));
-    return sortRecipes(result, sort);
-  }, [recipes, filters, params, activeCollection, searchQuery, sort]);
-
-  const activeFilterCount = useMemo(() => {
-    const country = params.get('country');
-    return countActiveFilters(filters) + (country ? 1 : 0);
-  }, [filters, params]);
-
-  const clearCountry = useCallback(() => {
-    const next = new URLSearchParams(params.toString());
-    next.delete('country');
-    const qs = next.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
-  }, [params, router, pathname]);
-
-  const clearCollection = useCallback(() => {
-    const next = new URLSearchParams(params.toString());
-    next.delete('collection');
-    const qs = next.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
-  }, [params, router, pathname]);
-
   const hasSearch = searchQuery.trim().length > 0;
+  /* While searching, the best match leads until the cook picks another order. */
+  const sort: SortOption = chosenSort && (chosenSort !== 'best' || hasSearch) ? chosenSort : hasSearch ? 'best' : 'newest';
+
+  /* ── Search → country → collection → filters → sort ── */
+  const search = useMemo(() => searchRecipes(recipes, searchQuery), [recipes, searchQuery]);
+  const why = useMemo(() => new Map(search.hits.map(h => [h.recipe.id, h.why])), [search]);
+  const searched = useMemo(() => {
+    const found = search.hits.map(h => h.recipe);
+    return activeCountry ? found.filter(r => r.country === activeCountry) : found;
+  }, [search, activeCountry]);
+  const pool = useMemo(
+    () => (activeCollection?.includes ? searched.filter(activeCollection.includes) : searched),
+    [searched, activeCollection],
+  );
+  const filteredRecipes = useMemo(() => sortRecipes(applyFilters(pool, filters), sort), [pool, filters, sort]);
+
+  const activeFilterCount = countActiveFilters(filters);
+
+  const clearParam = useCallback((key: string) => replaceParams((p) => { p.delete(key); return p; }), []);
+  const clearCountry = useCallback(() => clearParam('country'), [clearParam]);
+  const clearCollection = useCallback(() => clearParam('collection'), [clearParam]);
+  /** Drop everything but the search. */
+  const widen = useCallback(() => replaceParams((p) => new URLSearchParams(p.get('q') ? { q: p.get('q')! } : {})), []);
 
   /* ── Active-filter chips: every dimension narrowing the catalogue ── */
   const chips = useMemo<FilterChipData[]>(() => {
@@ -256,55 +220,79 @@ function RecipesPageInner() {
       list.push({
         key: `region:${region}`,
         label: region,
-        onClear: () => setFilters(prev => ({ ...prev, regions: prev.regions.filter(r => r !== region) })),
+        onClear: () => setFilters({ ...filters, regions: filters.regions.filter(r => r !== region) }),
       });
     });
     if (filters.mealType !== 'all') {
       list.push({
         key: 'mealType',
         label: MEAL_LABELS[filters.mealType],
-        onClear: () => setFilters(prev => ({ ...prev, mealType: 'all' })),
+        onClear: () => setFilters({ ...filters, mealType: 'all' }),
       });
     }
     if (filters.maxTime !== null) {
       list.push({
         key: 'maxTime',
-        label: `Under ${filters.maxTime}m`,
-        onClear: () => setFilters(prev => ({ ...prev, maxTime: null })),
+        label: `${filters.maxTime} min or less`,
+        onClear: () => setFilters({ ...filters, maxTime: null }),
       });
     }
+    if (filters.easy) {
+      list.push({ key: 'easy', label: 'Easy', onClear: () => setFilters({ ...filters, easy: false }) });
+    }
+    filters.diets.forEach(diet => {
+      list.push({
+        key: `diet:${diet}`,
+        label: DIET_LABELS[diet],
+        onClear: () => setFilters({ ...filters, diets: filters.diets.filter(d => d !== diet) }),
+      });
+    });
     if (filters.minProtein > 0) {
       list.push({
         key: 'minProtein',
-        label: `≥ ${filters.minProtein}g protein`,
-        onClear: () => setFilters(prev => ({ ...prev, minProtein: 0 })),
+        label: `${filters.minProtein}g protein or more`,
+        onClear: () => setFilters({ ...filters, minProtein: 0 }),
       });
     }
-    if (filters.maxCalories < 800) {
+    if (filters.maxCalories !== null) {
       list.push({
         key: 'maxCalories',
-        label: `≤ ${filters.maxCalories} cal`,
-        onClear: () => setFilters(prev => ({ ...prev, maxCalories: 800 })),
+        label: `${filters.maxCalories} kcal or less`,
+        onClear: () => setFilters({ ...filters, maxCalories: null }),
       });
     }
     filters.tags.forEach(tag => {
       list.push({
         key: `tag:${tag}`,
         label: tagLabel(tag),
-        onClear: () => setFilters(prev => ({ ...prev, tags: prev.tags.filter(t => t !== tag) })),
+        onClear: () => setFilters({ ...filters, tags: filters.tags.filter(t => t !== tag) }),
       });
     });
 
     return list;
-  }, [hasSearch, searchQuery, activeCountry, filters, clearSearch, clearCountry]);
+  }, [hasSearch, searchQuery, activeCountry, filters, setFilters, clearSearch, clearCountry]);
 
-  const isFiltered = chips.length > 0;
+  const isFiltered = chips.length > 0 || activeCollection !== null;
   const showingCount = filteredRecipes.length;
   const totalCount = recipes.length;
   const countNoun = `recipe${showingCount === 1 ? '' : 's'}`;
 
+  // One Filters trigger, placed by viewport: in the chip row from sm, beside
+  // the sort on phones (S3). Chosen in JS, not CSS, so the panel (and its
+  // drawer state) mounts once. It is client-only anyway (ssr: false).
+  const filterPanel = (
+    <FilterPanel
+      filters={filters}
+      onChange={setFilters}
+      activeFilterCount={activeFilterCount}
+      pool={pool}
+      searched={searched}
+      variant="chip"
+    />
+  );
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-8 pt-5 pb-10 sm:pt-7 sm:pb-14">
+    <div onClickCapture={flushSearch} className="max-w-6xl mx-auto px-4 sm:px-8 pt-5 pb-10 sm:pt-7 sm:pb-14">
       {/* ── Editorial header ── */}
       <header className="max-w-3xl">
         <Eyebrow tone="terracotta">The Catalogue &middot; Nieves&#39;s Kitchen</Eyebrow>
@@ -343,7 +331,7 @@ function RecipesPageInner() {
             value={searchInput}
             onChange={e => handleSearchChange(e.target.value)}
             onKeyDown={e => { if (e.key === 'Escape') clearSearch(); }}
-            placeholder="Search by name, country, or ingredient…"
+            placeholder="Try “quick chicken” or “no meat”"
             aria-label="Search recipes"
             className="w-full h-11 bg-surface ring-1 ring-line rounded-full pl-11 pr-10 text-base sm:text-sm text-brown-dark placeholder:text-brown-medium focus:outline-none focus:ring-2 focus:ring-teal transition-shadow"
           />
@@ -363,8 +351,15 @@ function RecipesPageInner() {
               filters this page (travels excludes itself; it links to /atlas
               instead), then the Filters trigger as one more chip. A
               collection chip sets/clears ?collection= while keeping every
-              other param, so search and country presets survive a click. ── */}
-        <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Collections and filters">
+              other param, so search and country presets survive a click.
+              Phones: one swipeable row running to the screen edges, and
+              Filters moves beside the sort, so three rows of chips no
+              longer push the first recipe down (audit 2026-11 S3). ── */}
+        <div
+          className="mt-4 -mx-4 px-4 flex flex-nowrap items-center gap-2 overflow-x-auto scrollbar-quiet [&>*]:shrink-0 [&>*]:whitespace-nowrap sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible"
+          role="group"
+          aria-label={isPhone ? 'Collections' : 'Collections and filters'}
+        >
           <Chip href={collectionChipHref(null, params, pathname)} active={!activeCollection}>
             All recipes
           </Chip>
@@ -377,12 +372,7 @@ function RecipesPageInner() {
               {COLLECTION_CHIP_LABEL[c.slug] ?? c.title}
             </Chip>
           ))}
-          <FilterPanel
-            filters={filters}
-            onChange={setFilters}
-            activeFilterCount={activeFilterCount}
-            variant="chip"
-          />
+          {!isPhone && filterPanel}
         </div>
       </div>
 
@@ -420,6 +410,12 @@ function RecipesPageInner() {
         </div>
       )}
 
+      {search.corrected && search.hits.length > 0 && (
+        <p className="mt-5 text-[15px] text-brown-dark" role="status">
+          Showing results for <strong className="font-semibold">{search.corrected}</strong>.
+        </p>
+      )}
+
       {/* ── Count, with the sort opposite it, over the rule that heads the
             list. The sort is a quiet text select; 16px on phones so iOS
             doesn't zoom on focus. ── */}
@@ -431,9 +427,11 @@ function RecipesPageInner() {
           {isLoading
             ? 'Gathering…'
             : isFiltered
-              ? `${showingCount} of ${totalCount} ${countNoun}`
+              ? <>{showingCount} of {totalCount}<span className="max-sm:sr-only"> {countNoun}</span></>
               : `${showingCount} ${countNoun}`}
         </span>
+        <div className="flex items-center gap-3">
+        {isPhone && filterPanel}
         {!isLoading && !isError && filteredRecipes.length > 1 && (
           <label className="relative flex items-center text-brown-dark">
             <span className="sr-only">Sort recipes</span>
@@ -442,13 +440,14 @@ function RecipesPageInner() {
               onChange={e => setSort(e.target.value as SortOption)}
               className="h-11 appearance-none bg-transparent pl-2 pr-6 text-right font-body text-base sm:text-[14px] text-brown-dark cursor-pointer rounded-sm focus:outline-none focus-visible:outline-2 focus-visible:outline-teal"
             >
-              {Object.entries(SORT_LABELS).map(([value, label]) => (
+              {Object.entries(SORT_LABELS).filter(([value]) => value !== 'best' || hasSearch).map(([value, label]) => (
                 <option key={value} value={value}>{label}</option>
               ))}
             </select>
             <ChevronDown size={16} className="pointer-events-none absolute right-0 text-brown-medium" aria-hidden="true" />
           </label>
         )}
+        </div>
       </div>
 
       {/* ── Content ── */}
@@ -477,52 +476,23 @@ function RecipesPageInner() {
           ))}
         </div>
       ) : filteredRecipes.length === 0 ? (
-        <div className="text-center py-20">
-          <p className="font-heading text-xl text-brown-dark mb-2">
-            {hasSearch
-              ? <>No recipes match &ldquo;{searchQuery.trim()}&rdquo;</>
-              : activeCollection?.emptyCopy ?? 'Nothing here yet'}
-          </p>
-          {/* An empty collection points at where it lives meanwhile (the
-              Sunnah foods in the pantry, audit F14) rather than ending here. */}
-          {activeCollection?.meanwhile && !hasSearch && activeFilterCount === 0 && (
-            <>
-              <p className="text-brown-medium text-base mb-5">{activeCollection.meanwhile.emptyNote}</p>
-              <Button variant="primary" href={activeCollection.meanwhile.href}>
-                {activeCollection.meanwhile.emptyAction}
-              </Button>
-            </>
-          )}
-          {!(activeCollection && !hasSearch && countActiveFilters(filters) === 0) && (
-            <p className="text-brown-medium text-base mb-5">
-              {hasSearch && activeFilterCount > 0
-                ? 'Try a different search term or adjust your filters.'
-                : hasSearch
-                  ? 'Check the spelling or try a broader term.'
-                  : 'Try loosening your filters or exploring a different region.'}
-            </p>
-          )}
-          <div className="flex items-center justify-center gap-3">
-            {hasSearch && (
-              <Button variant="primary" onClick={clearSearch}>
-                Clear search
-              </Button>
-            )}
-            {activeFilterCount > 0 && (
-              <Button
-                variant={hasSearch ? 'secondary' : 'primary'}
-                onClick={() => setFilters(DEFAULT_FILTERS)}
-              >
-                Clear filters
-              </Button>
-            )}
-          </div>
-        </div>
+        <NothingFound
+          query={hasSearch ? searchQuery.trim() : null}
+          collection={activeCollection}
+          narrowed={activeFilterCount > 0 || activeCountry !== null}
+          withoutFilters={search.hits.length}
+          closest={search.closest}
+          leftOut={search.leftOut}
+          onWiden={widen}
+          onClearSearch={clearSearch}
+        />
       ) : (
         /* Phones: a ruled contents list, one row per recipe (each row draws
            its own hairline). From sm up: the ruled card grid. Spec §7. */
+        <section aria-label="Recipes">
+        <h2 className="sr-only">Recipes</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-11 lg:grid-cols-3">
-            {filteredRecipes.map((recipe: Recipe, index: number) => (
+            {filteredRecipes.map((recipe: RecipeSummary, index: number) => (
               <RecipeCard
                 key={recipe.id}
                 recipe={recipe}
@@ -530,8 +500,61 @@ function RecipesPageInner() {
                 isCooked={cookedRecipeSlugs.has(recipe.id)}
                 priority={index < 3}
                 listOnPhone
+                why={hasSearch ? why.get(recipe.id) : null}
               />
             ))}
+        </div>
+        </section>
+      )}
+    </div>
+  );
+}
+
+/** Nothing on the list: say why, and leave a way forward. */
+function NothingFound({ query, collection, narrowed, withoutFilters, closest, leftOut, onWiden, onClearSearch }: {
+  query: string | null;
+  collection: Collection | null;
+  narrowed: boolean;
+  /** How many dishes the search finds before the filters. */
+  withoutFilters: number;
+  closest: RecipeSummary[];
+  leftOut: string | null;
+  onWiden: () => void;
+  onClearSearch: () => void;
+}) {
+  const hiddenByFilters = query !== null && withoutFilters > 0;
+  const emptyCollection = query === null && !narrowed && collection !== null;
+
+  let title = 'No recipes fit all of that';
+  let note: string | null = 'Take one filter away and look again.';
+  if (emptyCollection) {
+    title = collection.emptyCopy ?? 'Nothing here yet';
+    note = collection.meanwhile?.emptyNote ?? null;
+  } else if (leftOut) {
+    title = `Search can’t leave out “${leftOut}” yet`;
+    note = 'It can find vegetarian, vegan, gluten-free and dairy-free dishes. For anything else, please check each recipe’s ingredients.';
+  } else if (hiddenByFilters) {
+    title = `No recipes for “${query}” with these filters`;
+    note = `Without them there ${withoutFilters === 1 ? 'is 1' : `are ${withoutFilters}`}.`;
+  } else if (query !== null) {
+    title = `No recipes for “${query}” yet`;
+    note = closest.length > 0 ? 'These come closest.' : 'Try an ingredient, a country, or how you feel like eating: quick, spicy, comforting.';
+  }
+
+  return (
+    <div className="py-14 text-center sm:py-20">
+      <p className="font-heading text-xl text-brown-dark mb-2">{title}</p>
+      {note && <p className="text-brown-medium text-base mb-5">{note}</p>}
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        {emptyCollection && collection.meanwhile && (
+          <Button variant="primary" href={collection.meanwhile.href}>{collection.meanwhile.emptyAction}</Button>
+        )}
+        {!emptyCollection && (narrowed || hiddenByFilters) && <Button variant="primary" onClick={onWiden}>Clear filters</Button>}
+        {query !== null && <Button variant={hiddenByFilters ? 'secondary' : 'primary'} onClick={onClearSearch}>Clear search</Button>}
+      </div>
+      {query !== null && !hiddenByFilters && closest.length > 0 && (
+        <div className="mt-10 grid grid-cols-1 text-left sm:grid-cols-2 sm:gap-x-7 sm:gap-y-11 lg:grid-cols-3">
+          {closest.map((r) => <RecipeCard key={r.id} recipe={r} listOnPhone />)}
         </div>
       )}
     </div>

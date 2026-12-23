@@ -15,6 +15,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Image from 'next/image';
+import OpeningSheet from '@/components/recipe/OpeningSheet';
+import PhotoPending from './recipe/PhotoPending';
 import { usePathname, useRouter } from 'next/navigation';
 import { ChevronRight, X } from 'lucide-react';
 import AtlasRecipeMeta from '@/components/map/AtlasRecipeMeta';
@@ -381,7 +383,7 @@ export default function WorldMapMobile({ recipes, allRecipes, isLoading, flyTo, 
   const sheetOpen = sheetScope !== null && sheetRecipes.length > 0;
 
   /* Dock footer counts — unique recipes and the countries they sit in,
-     unfiltered (mirrors desktop's "See all" count). */
+     unfiltered (dishes with a place; the full list has more). */
   const totalRecipeCount = useMemo(
     () => new Set(allRecipes.map(r => r.id)).size,
     [allRecipes],
@@ -493,6 +495,7 @@ export default function WorldMapMobile({ recipes, allRecipes, isLoading, flyTo, 
         filters={filters}
         onChange={onFiltersChange}
         activeFilterCount={activeFilterCount}
+        pool={allRecipes}
       />
 
       {/* Continent breadcrumb in top-left corner — orients the user as they pan.
@@ -566,7 +569,7 @@ export default function WorldMapMobile({ recipes, allRecipes, isLoading, flyTo, 
             <span className="font-body text-[13px] text-brown-medium">
               {totalRecipeCount} {totalRecipeCount === 1 ? 'recipe' : 'recipes'} from {totalCountryCount} {totalCountryCount === 1 ? 'country' : 'countries'}
             </span>
-            <Button href="/recipes" size="sm" aria-label={`See all ${totalRecipeCount} recipes`}>
+            <Button href="/recipes" size="sm" aria-label="See all recipes">
               See all
             </Button>
           </div>
@@ -629,13 +632,14 @@ export default function WorldMapMobile({ recipes, allRecipes, isLoading, flyTo, 
                   onPointerEnter={() => router.prefetch(`/recipes/${encodeURIComponent(recipe.id)}`)}
                   className="flex gap-3 bg-parchment rounded-xl overflow-hidden hover:shadow-md transition-shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
                 >
-                  <div className="relative w-24 h-24 shrink-0 overflow-hidden rounded-lg">
-                    <Image src={recipe.image} alt={recipe.name} fill sizes="96px" className="object-cover" />
+                  <div className="relative w-24 h-24 shrink-0 overflow-hidden rounded-lg bg-parchment-dark">
+                    {recipe.image ? <Image src={recipe.image} alt={recipe.name} fill sizes="96px" className="object-cover" /> : <PhotoPending size="thumb" />}
                   </div>
                   <div className="flex-1 min-w-0 py-1 pr-1">
                     <h4 className="font-heading text-sm font-semibold text-brown-dark leading-tight mb-1 line-clamp-2">{recipe.name}</h4>
                     <AtlasRecipeMeta recipe={recipe} showCountry={sheetScope.kind === 'region'} />
                   </div>
+                  <OpeningSheet recipe={recipe} />
                 </Link>
               ))}
               </div>

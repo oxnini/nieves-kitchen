@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { DM_Serif_Display, Karla } from 'next/font/google';
+import { serif as display, sans as body } from '../fonts';
 import {
   INK_ART,
   SAMPLE_COLLECTIONS,
@@ -19,8 +19,6 @@ import { Filmstrip, NavFlash, NavText, useNavFlash } from './shared';
  * and imagery — not ornament pasted on top. Terracotta and brass are the pops.
  */
 
-const display = DM_Serif_Display({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'] });
-const body = Karla({ subsets: ['latin'], weight: ['400', '500', '700'] });
 
 const C = {
   cream: '#F4ECDC',

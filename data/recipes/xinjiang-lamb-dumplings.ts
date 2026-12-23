@@ -6,11 +6,11 @@ const recipe: RecipeInput = {
   country: 'China',
   featuredIngredients: ['lamb'],
   category: 'main',
-  difficulty: 'Easy',
+  difficulty: 'Medium',
   servings: 3,
   time: { active: 40, total: 55 },
   yield: 'About 25 dumplings',
-  tags: ['high-protein', 'budget-friendly', 'meal-prep friendly', 'comfort food'],
+  tags: ['budget-friendly', 'meal-prep friendly', 'comfort food'],
 
   region: 'East Asia',
   coordinates: { lat: 43.83, lng: 87.62 },
@@ -30,15 +30,21 @@ const recipe: RecipeInput = {
     {
       heading: 'Seasoning',
       items: [
-        { name: 'soy sauce', amount: 1, unit: 'tbsp' },
-        { name: 'dark soy sauce (optional, recommended)', amount: 1, unit: 'tbsp' },
+        { name: 'soy sauce', amount: 1, unit: 'tbsp', note: 1 },
+        { name: 'dark soy sauce (optional, recommended)', amount: 1, unit: 'tbsp', note: 1 },
         { name: 'sesame oil', amount: 1, unit: 'tsp' },
         { name: 'ground cumin', amount: 1.5, unit: 'tsp' },
         { name: 'chili flakes (optional)', amount: 0.5, unit: 'tsp' },
-        { name: 'white pepper (or black pepper)', amount: 1, unit: 'tsp' },
+        { name: 'white pepper', amount: 1, unit: 'tsp', note: 2 },
         { name: 'salt', amount: 0.5, unit: 'tsp' },
         { name: 'ginger, grated', amount: 1, unit: 'tsp' },
         { name: 'water', amount: 1, unit: 'tbsp' },
+      ],
+    },
+    {
+      heading: 'To pan-fry',
+      items: [
+        { name: 'chicken stock (optional, or water)', amount: 8, unit: 'tbsp', note: 3 },
       ],
     },
     {
@@ -75,7 +81,7 @@ const recipe: RecipeInput = {
       heading: 'To pan-fry',
       items: [
         'Heat a thin layer of oil in a pan over medium-high heat and set the dumplings in flat side down. Cook until the bottoms are golden and crisp.',
-        'Pour in about 8 tablespoons of chicken stock, enough to steam them but not drown them, and cover with a lid straight away. Let them steam until the liquid has evaporated.',
+        'Pour in about 8 tablespoons of chicken stock or water, enough to steam them but not drown them, and cover with a lid straight away. Let them steam until the liquid has evaporated.',
         'Lift the lid and cook for another minute or two so the bottoms crisp back up, then lift them out.',
       ],
     },
@@ -113,7 +119,12 @@ const recipe: RecipeInput = {
     'Mix the filling until it feels slightly sticky and tacky. That is the sign it will hold together and stay juicy.',
     'Do not overfill. A heaped tablespoon is plenty, and a fuller wrapper is much harder to seal cleanly.',
     'For steaming, either line the basket or brush it with a little oil. Skipping this is how dumplings weld themselves to the steamer.',
-    'No white pepper? Black pepper works in its place.',
+  ],
+
+  notes: [
+    'Soy sauce: check the labels.',
+    'White pepper: no white pepper? Black pepper works in its place.',
+    'Chicken stock: water works just as well. If you use stock, check the label or buy halal-certified.',
   ],
 
   variations: [

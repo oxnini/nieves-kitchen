@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { useRecipes } from '@/hooks/useRecipes';
 import { useCookedStamps } from '@/hooks/useCookedStamps';
 import { useUndoCook } from '@/hooks/useLogCook';
-import type { Recipe } from '@/lib/types';
+import type { RecipeSummary } from '@/lib/types';
 import JournalScrollView from './JournalScrollView';
 
 /**
@@ -38,7 +38,7 @@ export default function JournalScroll() {
   } = useCookedStamps();
 
   const recipesByCountry = useMemo(() => {
-    const m = new Map<string, Recipe[]>();
+    const m = new Map<string, RecipeSummary[]>();
     for (const r of recipes) {
       if (r.country === null) continue;
       const a = m.get(r.country) ?? [];

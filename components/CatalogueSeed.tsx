@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { recipesQueryKey } from '@/hooks/queryKeys';
-import type { Recipe } from '@/lib/types';
+import type { RecipeSummary } from '@/lib/types';
 
 /**
  * Puts the server's copy of the catalogue into the `useRecipes` cache during
@@ -21,7 +21,7 @@ export default function CatalogueSeed({
   fetchedAt,
   children,
 }: {
-  recipes: Recipe[];
+  recipes: RecipeSummary[];
   fetchedAt: number;
   children: React.ReactNode;
 }) {

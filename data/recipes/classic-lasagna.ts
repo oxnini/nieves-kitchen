@@ -5,7 +5,7 @@ const recipe: RecipeInput = {
   title: 'Tomato and Beef Lasagna',
   country: 'Italy',
   category: 'main',
-  difficulty: 'Medium',
+  difficulty: 'Easy',
   servings: 6,
   time: { active: 40, total: 75, resting: 10 },
   tags: ['comfort food', 'high-protein', 'meal-prep friendly', 'weekend feast', 'budget-friendly'],
@@ -37,6 +37,7 @@ const recipe: RecipeInput = {
         { name: 'mozzarella, grated', amount: 400, unit: 'g' },
         { name: 'fresh mozzarella balls, thinly sliced (optional)', amount: 2, unit: '' },
         { name: 'dried oregano, to finish', amount: 1, unit: 'tsp' },
+        { name: 'fresh basil leaves, torn (optional)', amount: 0, unit: '' },
       ],
     },
   ],
@@ -66,7 +67,7 @@ const recipe: RecipeInput = {
         'Spread a thin layer of sauce across the bottom of a large oven-safe dish so the first sheets do not stick.',
         'Lay down a layer of lasagna sheets and smear them with a little sauce. Ladle over a generous layer of the meat sauce, then scatter a generous handful of grated mozzarella. If you like, tuck a few thin slices of fresh mozzarella between the layers here too.',
         'Repeat the layers three to four times until the ingredients run out, finishing with a layer of meat sauce.',
-        'Blanket the top with a heavy layer of grated mozzarella, along with a few slices of fresh mozzarella, so it can crisp, and scatter over a little oregano.',
+        'Blanket the top with a heavy layer of grated mozzarella, along with a few slices of fresh mozzarella, so it can crisp, and scatter over a little oregano, plus a few torn basil leaves if you like.',
         'Bake in the middle of the oven for 20 to 25 minutes, until bubbling and the top is starting to crisp and turn golden.',
         'If the top has not taken colour and everything else is cooked, move the dish higher and broil (grill) for no more than 5 minutes. Stay at the oven and watch it closely; it goes from golden to burnt fast.',
         'Let the lasagna rest for about 10 minutes so it sets, finish with a last pinch of oregano, and serve.',
@@ -109,7 +110,7 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '/recipes/classic-lasagna-hero.webp',
+  image: '/recipes/classic-lasagna-hero-2.webp',
   imageIsStock: false,
 
   images: [

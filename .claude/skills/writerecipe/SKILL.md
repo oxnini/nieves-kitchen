@@ -15,7 +15,7 @@ a browser check. Sits on top of the pipeline designed in
 This skill exists for **correctness**, not speed: four failure modes pass a
 casual eye (and even `recipes:check`) yet ship a broken recipe — a `country`
 that doesn't exactly match the GeoJSON name, a `tag` outside `ALL_TAGS`, a
-hallucinated image URL, a TS-level error `tsx` transpiles past. The phases below
+stand-in photo, a TS-level error `tsx` transpiles past. The phases below
 make those gates non-optional.
 
 **Core principle — reference sources of truth, never snapshot them.** Read the
@@ -27,7 +27,6 @@ shape into this file.
 | Valid country names | `public/countries-110m.json` → `objects.countries.geometries[].properties.name` |
 | Valid tags | `ALL_TAGS` in `lib/filters.ts` |
 | Field shape / tiers | `data/recipes/_types.ts` (`RecipeInput`) |
-| Allowed image domain | `next.config.ts` `images.remotePatterns` + CSP `img-src` |
 | Voice + structure example | `data/recipes/classic-lasagna.ts` |
 | Stamp status | `scripts/lib/stamp-coverage.ts#stampStatusForCountry` |
 
@@ -119,7 +118,8 @@ a ruling.
 
 ### Phase 4 — Editorial draft (voice), single approval
 Draft `quote` (required), `description`, `attribution`, `headnoteIngredients`,
-`headnoteInstructions`, `equipment`, `tips`, `substitutions`, `variations`,
+`headnoteInstructions`, `equipment`, `tips`, `notes` (numbered; use these, not
+`substitutions`), `variations`,
 `storage`, `dropcap`, and `isFusion`/`inspiredBy` when relevant. Match
 `data/recipes/classic-lasagna.ts` for structure and register. Voice: warm,
 considered, well-traveled. **No em dashes in any user-facing string** (fine in
@@ -134,18 +134,21 @@ this skill / comments / commits, never in recipe copy).
   Seeding is `upsert` on conflict slug, so a reused slug **silently overwrites** a
   live recipe. New slug → write a new file. Existing → confirm intentional
   edit/replace, then `Edit` the existing file.
-- **Image.** Pick an `images.unsplash.com` URL (`?w=1200&q=80`, the only
-  allowlisted domain). Verify it resolves before writing:
-  ```bash
-  curl -sI -o /dev/null -w "%{http_code}" "<url>"
-  ```
-  Expect `200`. If not, ask the cook for a URL. Set `imageIsStock: true`.
+- **Image.** Leave it blank until the cook's own photo exists: `image: ''`, with
+  no `imageIsStock` line (it defaults to `true`). The site shows "Photo on its
+  way". Never use a stock photo or one from the source recipe. Once the cook
+  supplies a photo, save it in `public/recipes/`, point `image` at it and set
+  `imageIsStock: false`.
 - **Real photos: a replaced photo always gets a new filename.** Optimized
   images are cached for 31 days (`images.minimumCacheTTL` in `next.config.ts`),
   so overwriting `public/recipes/<slug>-hero.webp` in place keeps showing the
   old photo to visitors for up to a month. When swapping a photo, write it as a
   new file (`<slug>-hero-2.webp`, then `-3`, ...), point the recipe at the new
   path, `git rm` the old file, and reseed. Same for gallery `images[]`.
+- **Short method.** Write `data/short-method/<slug>.ts` (one tight line per step,
+  same groups and count as `steps`; keep every time, temperature, doneness cue and
+  safety step, change no number) and add its line to both index files there. Edited
+  the method? Edit its short lines too. `npm test` checks all of this.
 - **Authoring conventions** (match the gold-standard file): author amounts in
   metric base weights (`g`, `ml`) + standard spoon/cup units; do NOT hand-set
   `metricAmount`/`metricUnit` (`lib/units.ts` converts). "to taste" →
@@ -191,7 +194,7 @@ Hand the browser check to the cook. Never `git add`/`commit` unless asked.
 | 2 | Halal scan | No non-halal in final file |
 | 3 | Derive region/coords/nutrition/flavor/diet | `country` exact-matches `countries-110m.json`; tags ∈ `ALL_TAGS`; `total >= active` |
 | 4 | Draft editorial + propose tags | No em dashes; tags as own approval line |
-| 5 | Slug + write file + image | Slug-collision confirmed; image `images.unsplash.com` + `200` |
+| 5 | Slug + write file + image | Slug-collision confirmed; `image: ''` unless it is the cook's own photo |
 | 6 | typecheck → check → seed → check | typecheck + check pass before seed |
 | 6.5 | If stamp not approved: CHECKLIST.md + banner | Durable record before reporting |
 | 7 | Report + handoff (stamp banner last) | No commit unless asked |
@@ -202,7 +205,7 @@ Hand the browser check to the cook. Never `git add`/`commit` unless asked.
 |---------|---------|-----|
 | Trusted memory for `country` | No map marker; never resolves | Match exactly against `countries-110m.json` (US = "United States of America") |
 | Off-list tag | Not filterable | Use only `ALL_TAGS`; extend `TAG_GROUPS` deliberately |
-| Hallucinated image URL | Broken image | `curl -sI` expect `200`; else ask the cook |
+| Stock or source photo used | Site shows a dish the cook didn't make | `image: ''` until the cook's own photo exists |
 | Overwrote a photo in place | Old photo shows for up to 31 days | New filename (`-hero-2.webp`), repoint, remove old |
 | Skipped `typecheck` | Type error ships | Always typecheck before seeding |
 | Reused a slug | Silently overwrote a live recipe | Check `data/recipes/*.ts` first; confirm edit vs. new |

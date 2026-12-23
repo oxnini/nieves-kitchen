@@ -8,15 +8,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run dev              # Start dev server (Next.js HMR)
 npm run build            # Production build
 npm run start            # Serve production build
-npm run typecheck        # tsc --noEmit — the real correctness gate
+npm run typecheck        # tsc --noEmit
+npm test                 # node:test over tests/*.test.ts, against the real data/recipes files
 npm run seed:recipes     # Upsert data/recipes/ into Supabase (needs SERVICE_ROLE_KEY)
 npm run recipes:check    # Offline report on data/recipes/ vs the live catalogue
 npm run optimize-images  # Convert all PNG/JPG in public/ to WebP
 ```
 
-There is also a `lint` script (`next lint`), but no ESLint flat config is checked in and `next lint` is deprecated in this Next version, so it does nothing useful — **use `npm run typecheck` to validate changes**. No unit test suite is configured; correctness is enforced by `tsc` and a production build.
+There is also a `lint` script (`next lint`), but no ESLint flat config is checked in and `next lint` is deprecated in this Next version, so it does nothing useful — **use `npm run typecheck` and `npm test` to validate changes**. The tests cover the pure logic in `lib/` and the editorial data (short methods, glossary, reasons), not components.
 
-CI: `.github/workflows/ci.yml` runs `npm run typecheck` then `npm run build` on every PR into `main` (Node 20, `npm ci --legacy-peer-deps`). Match it locally before pushing.
+CI: `.github/workflows/ci.yml` runs `npm run typecheck`, `npm test`, then `npm run build` on every PR into `main` (Node 20, `npm ci --legacy-peer-deps`). Match it locally before pushing.
 
 `husky` is wired via the `prepare` script — installs a pre-commit hook that auto-converts staged PNG/JPG → WebP for files inside `AUTO_CONVERT_DIRS` (`.husky/pre-commit`).
 
@@ -38,21 +39,32 @@ App Router structure under `app/`. The root layout uses a **parallel `@modal` sl
 
 | Route | File | Rendering |
 |-------|------|-----------|
-| `/` | `app/page.tsx` | Server shell — `PaintedHero` (full-viewport "book jacket" hero: `100svh`, pulled up under the navbar, which goes clear over it; pitch set on the painting over a soft page-colour glow, dusk painting at night, bottom edge fading onto the frosted site background; server-safe), then client `CookSomethingNew` (newest recipes) and `WaysIn` (ruled collections list) inside `CatalogueBoundary`, so both render from a server-fetched catalogue (static, `revalidate = 300`) |
+| `/` | `app/page.tsx` | Server shell — `PaintedHero` (full-viewport "book jacket" hero: `100svh`, pulled up under the navbar, which goes clear over it; pitch set on the painting over a soft page-colour glow, dusk painting at night, bottom edge fading onto the frosted site background; server-safe), then client `SentenceFinder`, `TonightsDish`, `CookSomethingNew` (newest recipes), `FirstTimeShelf` and `WaysIn` (ruled collections list) inside `CatalogueBoundary`, so both render from a server-fetched catalogue (static, `revalidate = 300`) |
 | `/atlas` | `app/atlas/page.tsx` | Client — the interactive `WorldMap` + `MapSearch` + `FilterPanel` (moved here from `/` in the phase 1 revamp). `app/atlas/layout.tsx` wraps it in `CatalogueBoundary` so the recipes ship with the page |
 | `/recipes` | `app/recipes/page.tsx` | Server, **per request** (`connection()`) — `CatalogueBoundary` around the client `RecipesBrowse.tsx`, so the first HTML holds the cards already narrowed by the query (audit F5; keep `RecipesBrowse` free of a `<Suspense>` wrapper, which makes React stream the cards behind a fallback). Card grid (below `sm` a ruled list of rows: 120px photo, meta, title, calories and protein, two lines of description; via `RecipeCard listOnPhone`) + `FilterPanel` as the last collection chip; opens sorted Newest first (`created_at`); reads `?collection=` / `?country=` / `?q=` from the URL |
-| `/recipes/[slug]` | `app/recipes/[slug]/page.tsx` | Server — Supabase fetch via cached `getRecipe()`, `generateMetadata` (SEO) |
+| `/recipes/[slug]` | `app/recipes/[slug]/page.tsx` | Server, **static** (`generateStaticParams`, `revalidate = 300`): `recipePageData()` gives the recipe, its pantry plates and its `related` links, so all of it is in the first HTML. Never read cookies or headers here, or every page is rendered per visit. No `loading.tsx`: it would turn 404s into 200s |
 | `/pantry` | `app/pantry/page.tsx` | Server shell (fs-resolves landed art via `landedPantryEntries()`) → client `PantryShelf` + entry overlay |
 | `/saved` | `app/saved/page.tsx` | Client — "Saved recipes", reads from `localStorage`. `/favorites` 308-redirects here (`next.config.ts`, audit F15) |
+| `/shopping` | `app/shopping/page.tsx` | Client — the shopping list, kept in `localStorage` (`nieves-shopping`); noindex. The navbar shows its basket only once something is on it |
 | `/about` | `app/about/page.tsx` | Server — static |
 | `/journal` | `app/journal/page.tsx` | Client — **the Cook's Journal, the live progression surface.** Thin shell: mounts `PaperTexture`, hands off to the self-fetching `JournalScroll` |
 | `/promise` | `app/promise/page.tsx` | Server — the halal promise page |
-| `@modal/(.)recipes/[slug]` | `app/@modal/(.)recipes/[slug]/page.tsx` | Server — intercepts in-app navigation to a recipe and renders `RecipeDetail` inside `RecipeModal` |
+| `@modal/(.)recipes/[slug]` | `app/@modal/(.)recipes/[slug]/page.tsx` | Server — intercepts in-app navigation to a recipe and renders `RecipeDetail` inside `RecipeModal`. **Keep it `force-dynamic`**: a static copy turns into a 404 at its first revalidation, and clicks then load the full page |
 | `@modal/default.tsx` | — | Returns `null` so the slot collapses on direct navigation / refresh |
 
-Navigation uses `next/link`; active state uses `usePathname()` in `components/Navbar.tsx`. The navbar search (desktop field and phone loupe) is left out on `/recipes` and `/atlas`, which have their own search box. On `/` the navbar is **clear** (no paper, hairline or blur, plus a soft text halo) while the hero is under it, and turns back into the paper band once the hero scrolls away or the mobile menu opens (`useOverHero`, keyed off the hero's `data-hero`; styles under `nav[data-clear]` in `globals.css`). `--nav-h` in `globals.css` is the single nav-height constant: `<main>` is padded by it and the hero pulls itself up by it. Spec: 2026-09-25 §5, §6.1. Direct navigation to `/recipes/[slug]` (refresh, external link) renders the full server page; client navigation from cards/markers gets intercepted into the modal. `app/recipes/[slug]/loading.tsx` provides the route-level suspense fallback.
+Navigation uses `next/link`; active state uses `usePathname()` in `components/Navbar.tsx`. The navbar search (desktop field and phone loupe) is left out on `/recipes` and `/atlas`, which have their own search box. On `/` the navbar is **clear** (no paper, hairline or blur, plus a soft text halo) while the hero is under it, and turns back into the paper band once the hero scrolls away or the mobile menu opens (`useOverHero`, keyed off the hero's `data-hero`; styles under `nav[data-clear]` in `globals.css`). `--nav-h` in `globals.css` is the single nav-height constant: `<main>` is padded by it and the hero pulls itself up by it. Spec: 2026-09-25 §5, §6.1. Direct navigation to `/recipes/[slug]` (refresh, external link) renders the full server page; client navigation from cards/markers gets intercepted into the modal.
+
+**Phones, opening a recipe** (2026-12-23): `components/recipe/OpeningSheet.tsx`, placed inside any `next/link` to a recipe, raises the sheet on the tap itself with what the list already knows; `RecipeModal` joins its slide by the same clock (`followOpening`), never by reading its position: that made the sheet jump back. Put it in any new link that opens the overlay, and keep its header in step with `RecipeDetail`'s (`lib/recipes/header.ts`). For smooth scrolling, no `backdrop-blur`, page-sized masks or `placeholder="blur"` in anything that scrolls or slides on phones.
 
 `app/dev/*` holds scratch/preview routes for visual iteration on stamps and UI experiments (e.g. `dev/cancellation`, `dev/cook-mode`, `dev/passport-cover`, `dev/journal`, per-country stamp previews), plus `dev/passport` — the retired passport booklet, parked here so it 404s in production. They share `app/dev/layout.tsx` and are not part of the shipped navigation; treat them as a design sandbox.
+
+### Finding a recipe (spec: `docs/superpowers/specs/2026-12-23-findability-design.md`)
+
+- **Filters live in the URL and hide nothing by default.** `hooks/useUrlFilters.ts` reads and writes them with `history.replaceState`; `lib/filters-url.ts` owns the keys (`meal, protein, kcal, time, easy, diet, region, tags`). Tags combine as "and". Every choice in `FilterPanel` shows how many dishes it would leave (`countWith`), and one that would leave none is not offered.
+- **One search everywhere**: `searchRecipes()` in `lib/search/search.ts`, used by `/recipes`, the navbar (`components/NavSearch.tsx`) and the atlas. It reads intent ("quick", "no meat"), UK and US names, and typos, and says why a dish matched. Everyday words live in `lib/search/concepts.ts`; add one there with a test.
+- **Home** opens with `SentenceFinder` (`lib/finder.ts`; up to two moods, "vegetarian and cheap to make"; its counts must equal the `/recipes` list it links to), then `TonightsDish` (`lib/tonight.ts`, one dish per London day) and `FirstTimeShelf` (`lib/first-time.ts`, chosen by hand, also the `first-time` collection).
+- **On a recipe**: `lib/cook-next.ts` (every reason must be true), `data/glossary.ts`, `hooks/useRecipeNotes.ts` (this device only), and `data/short-method/<slug>.ts`. **A new recipe needs a short method** and a line in both index files there, or `npm test` fails. Never import `data/short-method/index.server.ts` from client code: it holds every recipe.
+- **Shopping list**: `lib/shopping.ts` merges two lines only when they are certainly the same thing to buy; a duplicate is harmless, a wrong merge ruins dinner.
 
 ### The Cook's Journal (`/journal`) — the live progression surface
 
@@ -86,7 +98,7 @@ Parked code that still compiles is not live work. **Before starting work that to
 
 Cooked stamps are scoped to a Supabase user, but there's no login UI. Supabase enforces a captcha on anonymous sign-ins, so the flow is:
 
-1. On mount, `Providers` (`components/Providers.tsx`) reads `supabase.auth.getSession()`. If a session already exists, status goes `ready` and nothing else happens.
+1. On mount, `Providers` (`components/Providers.tsx`) looks for the `sb-*-auth-token` cookie, and only if it is there loads the Supabase client and reads `getSession()`. If a session already exists, status goes `ready` and nothing else happens.
 2. If there's no session, status goes `none`. **Nothing loads**: no widget, no Cloudflare script. A new visitor's journal is known to be empty, so `/journal` draws it at once.
 3. The captcha starts **lazily, on the first "I cooked this" tap** (audit F1, 2026-10-07). `CookedButton` calls `begin(slot)`, and `Providers` portals the `<Turnstile>` widget (`appearance: 'interaction-only'`) into that slip's check slot, so any visible challenge sits under the button that asked for it, captioned "One quick check". The tap is remembered (`wantsCook`) and the stamp lands by itself once the check clears.
 4. On captcha success, it calls `lib/supabase/anonymous.ts#ensureAnonymousSession(client, token)`, which passes the token as `signInAnonymously({ options: { captchaToken } })`.
@@ -105,10 +117,10 @@ Tables:
 - `public.recipes` — anon-readable SELECT policy (`to anon, authenticated using (true)`); no write policy, so writes only happen via the service role (`seed:recipes`).
 - `public.passport_stamps` — RLS scoped to `auth.uid()` for select/insert/delete, plus the rate-limit trigger above.
 
-Rows from Supabase are **validated at the edge**: `useRecipes` runs each row through `DbRecipeSchema.safeParse` (zod, from `lib/types.ts`) and drops malformed rows with a console error rather than letting bad data reach the UI. `lib/database.types.ts` holds the generated Supabase row types.
+Rows from Supabase are **validated on the server** (`DbRecipeSchema`, zod, in `lib/recipe-schema.ts`): malformed rows are dropped with a console error. **Never import `lib/recipe-schema.ts`, zod or the Supabase client statically from client code**: they are large and load on every page. Client code reaches Supabase through `await import('@/lib/supabase/client')`, only when there is a session or a cook to log.
 
 Lib modules:
-- `lib/types.ts` — `Recipe`, `DbRecipe`, `Filters`, `CulinaryRegion` (11 regions), `SubCulinaryRegion`, `Continent`, plus `CULINARY_REGION_ORDER` / `CONTINENT_ORDER` / `CONTINENT_OF`, `dbToRecipe()` (snake_case → camelCase), and the zod schemas `DbRecipeSchema` / `DbRecipeIndexSchema`.
+- `lib/types.ts` — `Recipe`, `DbRecipe`, `Filters`, `CulinaryRegion` (11 regions), `SubCulinaryRegion`, `Continent`, plus `CULINARY_REGION_ORDER` / `CONTINENT_ORDER` / `CONTINENT_OF`, `dbToRecipe()` (snake_case → camelCase). **`Recipe` vs `RecipeSummary`**: lists, search, the atlas and the shopping list get summaries (no method, tips, notes and so on: `DETAIL_ONLY`; introduction shortened), because the catalogue ships with most pages. Only a recipe's own page has the full `Recipe`.
 - `lib/database.types.ts` — generated Supabase table/row types.
 - `lib/filters.ts` — `ALL_TAGS`, `DEFAULT_FILTERS`, `applyFilters`, `countActiveFilters`.
 - `lib/units.ts` — metric/imperial conversion helpers (pairs with `useUnitPref`).
@@ -121,27 +133,32 @@ Lib modules:
 - `lib/passport-origin.ts` — module-level store for the affordance's click origin (used by the overlay's open animation).
 - `lib/stamp-traits.ts` — visual trait data for procedurally generated stamps (used when a country has no custom asset).
 - `lib/cancellation-traits.ts` — trait data for cancellation marks (the postmark/cancellation system over stamps).
-- `lib/recipes/get.ts` — `getRecipe(slug)` wrapped in React `cache()` for Server Component dedup.
-- `lib/recipes/fetch-all.ts` — `fetchAllRecipes(client)`: the one catalogue query + zod parse, shared by `useRecipes` and `getCatalogue` so server and browser lists can't drift.
-- `lib/recipes/catalogue.ts` — `getCatalogue()` (server-only): the catalogue for server rendering, via a cookieless anon client in Next's data cache for `CATALOGUE_REVALIDATE` (300s). Returns null in mock mode, without Supabase keys (CI) or on error, and the page falls back to the browser fetch. Consumed by `components/CatalogueBoundary.tsx` (a Server Component) → `CatalogueSeed.tsx`, which fills the `useRecipes` cache during render. Not TanStack's `HydrationBoundary`: the Navbar (`useJournalPrefetch` → `useCookedStamps` → `useRecipes`) creates the query first, and `HydrationBoundary` hydrates existing queries in an effect, which never runs on the server.
-- `lib/recipes/duration-detect.ts` — parses durations out of step text (for inline timers).
+- `lib/recipes/get.ts` — `getRecipe(slug)`: null means no such recipe (404); a failed read throws, so a static page keeps its last good copy.
+- `lib/recipes/related.ts` — `relatedTo()`: Cook next and previous/next, worked out on the server.
+- `lib/seo.ts` — titles, descriptions and canonicals. A single `collection`, `country` (3+ dishes) or `diet` on `/recipes` is its own page in search and in the sitemap; any other query points back to `/recipes`. Tested in `tests/seo.test.ts`.
+- `lib/recipes/summary.ts` — `toSummary()`. `app/api/catalogue` serves the summaries (CDN, 300s) to `useRecipes` on pages that did not ship them.
+- `lib/recipes/catalogue.ts` — `getCatalogue()` (server-only): the catalogue for server rendering, via the cookieless anon client (`lib/supabase/public.ts`) in Next's data cache for `CATALOGUE_REVALIDATE` (300s). Returns null in mock mode, without Supabase keys (CI) or on error, and the page falls back to the browser fetch: right for `/recipes`, which is rendered per visit (`<CatalogueBoundary perRequest>`). Pages kept and refreshed (`/`, `/atlas`, the sitemap, `/api/catalogue`) use `loadCatalogue()`, which **throws** on a failed read so the last good copy stays up; never swallow that error there. Consumed by `components/CatalogueBoundary.tsx` (a Server Component) → `CatalogueSeed.tsx`, which fills the `useRecipes` cache during render. Not TanStack's `HydrationBoundary`: the Navbar (`useJournalPrefetch` → `useCookedStamps` → `useRecipes`) creates the query first, and `HydrationBoundary` hydrates existing queries in an effect, which never runs on the server.
+- `lib/recipes/duration-detect.ts` — parses durations out of step text (for inline timers and the step card's "Start" button); reads compound times like "1 hour 30 minutes" as one.
+- `lib/recipes/newest.ts` — `compareNewest`: "Newest first", with photographed recipes ahead of photo-less ones within the same week (audit 2026-11 S1). A recipe with no photo shows `components/recipe/PhotoPending.tsx` ("Photo on its way") instead of a blank box.
+- `lib/recipe-companions.ts` — `RECIPE_COMPANIONS`: sister recipes (e.g. the air-fryer and double-fried gochujang chicken) that point at each other in one line under the introduction (`components/recipe/CompanionLine.tsx`). Add each pair in both directions; `seed:recipes` aborts if either slug has no file in `data/recipes/`.
 - `lib/recipe-nav.ts` — `recipeNav()`: previous/next for the recipe footer (`components/recipe/RecipeNav.tsx`). Atlas order, same region, handing over to the next region at its end. In the overlay a step is `router.replace` (Back closes it); on the full page it is a plain `<a>` load, since a client navigation would be caught by the `@modal` intercept.
-- `lib/supabase/server.ts` — async `createClient()` for Server Components; cookies are written `httpOnly`, `sameSite: 'lax'`, `secure` in production.
+- `lib/supabase/public.ts` — `createPublicClient()`: server-only, cookieless, anon; null without keys.
 - `lib/supabase/client.ts` — `createClient()` for the browser (`import 'client-only'` guard).
 - `lib/supabase/anonymous.ts` — `ensureAnonymousSession(client, captchaToken?)`.
 - `lib/mock-recipes.ts` — two read-only fixtures (`mock-rich-fatayer`, `mock-tacos`), used when `NEXT_PUBLIC_USE_MOCK_DATA=true` and imported directly by the `/dev/cook-mode` harness. **It has no write path.** The old `scripts/seed-mock.ts`, which upserted 21 `mock-*` rows into whatever database `.env.local` pointed at, was deleted on 2026-09-03 — see the note under Security.
 - `lib/pantry/landed.ts` — `landedPantryEntries()` (server-only): the pantry entries whose ink art exists in `public/pantry/`, in shelf order. The single source of truth shared by `/pantry` and the home `PantryTeaser` so they can never disagree about which entries have shipped. No placeholder art ships; an entry surfaces only once its `<slug>.webp` lands.
-- `lib/collections.ts` — `COLLECTIONS` (the four editorial lenses, `sunnah` always last), `COLLECTION_ACCENTS`, `PROTEIN_CHIP_THRESHOLD`. Collections are URL presets (`?collection=` on `/recipes`; `travels` links to `/atlas`), not `Filters` state, so they never bump the FilterPanel badge.
+- `lib/collections.ts` — `COLLECTIONS` (the editorial lenses: `first-time` first, `sunnah` always last), `COLLECTION_ACCENTS`, `PROTEIN_CHIP_THRESHOLD`. Collections are URL presets (`?collection=` on `/recipes`; `travels` links to `/atlas`), not `Filters` state, so they never bump the FilterPanel badge.
 
 The **pantry content module** is `data/pantry/` (parallel to `data/recipes/`): `_types.ts` (`PantryEntry`, `PantryKind`, `KIND_ORDER`), one hand-authored file per entry, and `index.ts` exporting the ordered `PANTRY` + `pantryBySlug()`. Every `prophetic` entry requires a verified `citation` (same trust rule as `lib/halal.ts` — never fabricate a narration or reword it past its source). A recipe links to a pantry entry via `featuredIngredients: string[]` (pantry slugs); `scripts/seed-recipes.ts` validates every slug against `PANTRY` and aborts on an orphan. The `/dev/pantry` route is the design sandbox (all card/seal variants); production ships variant D "etched" cards + the rosette seal (`components/pantry/`).
 
 Hooks:
-- `hooks/queryKeys.ts` — centralised TanStack Query keys so producers and cache-peekers don't drift. `recipesQueryKey(source)` for the full recipe list; `recipeIndexQueryKey(source)` reserved for a slim index. `source` is `'mock' | 'live'` keyed off `NEXT_PUBLIC_USE_MOCK_DATA`. (A past bug where `useLogCook` read `['recipes']` but `useRecipes` wrote `['recipes','live']` silently broke region-tier unlocks — always use these helpers.)
-- `useRecipes` — TanStack Query over `fetchAllRecipes`, all recipes parsed via `DbRecipeSchema` then `dbToRecipe`; on `/`, `/recipes` and `/atlas` the cache is seeded server-side (`CatalogueBoundary`). `staleTime: 5min` (set on the QueryClient default in `Providers`).
+- `hooks/queryKeys.ts` — centralised TanStack Query keys so producers and cache-peekers don't drift. `recipesQueryKey(source)` for the recipe summaries. `source` is `'mock' | 'live'` keyed off `NEXT_PUBLIC_USE_MOCK_DATA`. (A past bug where `useLogCook` read `['recipes']` but `useRecipes` wrote `['recipes','live']` silently broke region-tier unlocks — always use these helpers.)
+- `useRecipes` — TanStack Query over `/api/catalogue` (`RecipeSummary[]`); on `/`, `/recipes` and `/atlas` the cache is seeded server-side (`CatalogueBoundary`). `staleTime: 5min` (set on the QueryClient default in `Providers`).
 - `useFavorites` — `localStorage`-backed `Set<string>` under `"nieves-favorites"` (the key predates the "Saved" rename; never change it, or everyone's saved recipes vanish).
 - `useCookedStamps` — fetches `passport_stamps`, builds a `PassportSummary` (gated on `useSessionReady`).
 - `useLogCook` / `useUndoCook` (both in `hooks/useLogCook.ts`) — mutations that insert/delete a stamp and compute the resulting `CookTier` (`new_country` | `new_recipe` | `repeat`) and any newly unlocked title; they peek at the cached recipe list (via `recipesQueryKey()`) to map country → region.
 - `useCookProgress` — derives progress against the next tier.
+- `useStepPointer` — cook mode's place in the method (current step, Done, Back, go to a step). Owned by `RecipeDetail` and shared by `StickyStepCard` and `InstructionGroupList` so the card and the list agree on the current step (audit 2026-11 C3).
 - `useJournalPrefetch` — returns `onPointerEnter`/`onFocus` handlers for a link to `/journal` and warms the cook's custom stamp WebPs on idle; used by the navbar's Journal link.
 - `useTheme` / `useIsSepia` / `setTheme` / `initTheme` (`hooks/useTheme.ts`) — `useSyncExternalStore`-backed theme store; `ThemeToggle` calls `setTheme`.
 - `useUnitPref` — metric/imperial unit toggle (localStorage).
@@ -160,7 +177,6 @@ When adding a recipe, insert a row into `public.recipes` and ensure `country` ma
 - **Response headers** are set in `next.config.ts#headers()` for all paths: `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, a restrictive `Permissions-Policy`, and HSTS (`max-age=63072000; includeSubDomains; preload`).
 - **CSP** is currently `Content-Security-Policy-Report-Only` (it reports violations but does not block). It allows `self`, Cloudflare Turnstile (`challenges.cloudflare.com`), Google Fonts, Unsplash images, and the Supabase project origin (https + wss). Before promoting it to an enforcing `Content-Security-Policy`, exercise the app and confirm the report log is clean — note `script-src` still includes `'unsafe-inline'`, which weakens it.
 - **Database:** RLS is enabled on both tables; `passport_stamps` writes are owner-scoped and rate-limited by the trigger in `scripts/migrations/2026-05-05-rate-limit-stamps.sql`. `recipes` has no write policy, so the app can only read it.
-- **Auth cookies** written by the server client are `httpOnly` + `sameSite: lax` + `secure` in production.
 
 ### Map (`components/WorldMap.tsx`)
 
@@ -194,7 +210,7 @@ Two warm modes, no true dark mode. State lives in `hooks/useTheme.ts` (a `useSyn
 
 Custom Tailwind v4 theme tokens defined in `app/globals.css` under `@theme`:
 - Colors: `parchment`, `parchment-dark`, `terracotta`, `terracotta-lit`, `turmeric`, `paprika`, `sage`, `teal`, `brown-dark/medium/light`, `surface`, `surface-alt`, `map-base`, `line`, `night`.
-- Fonts: `font-heading` (Newsreader, variable, `opsz` axis, normal + italic), `font-body` (Hanken Grotesk, full variable weight axis; the navbar links use 450), `font-stamp` (Cutive Mono, unchanged), injected as CSS variables via `next/font/google` in `app/layout.tsx`. A separate self-hosted `@font-face` ("Pbuh Naskh", `public/fonts/pbuh-naskh.woff2`) sits first in both the heading and body stacks and draws only the ﷺ glyph (U+FDFA via `unicode-range`), because neither Newsreader nor Hanken Grotesk contains it.
+- Fonts: `font-heading` (Newsreader, variable, `opsz` axis, normal + italic), `font-body` (Hanken Grotesk, full variable weight axis; the navbar links use 450), `font-stamp` (Cutive Mono, unchanged), self-hosted and cut to the letters and weights we use by `scripts/subset-fonts.py` (Newsreader is declared in `globals.css` so roman and italic share a family; the others use `next/font/local`). A separate self-hosted `@font-face` ("Pbuh Naskh", `public/fonts/pbuh-naskh.woff2`) sits first in both the heading and body stacks and draws only the ﷺ glyph (U+FDFA via `unicode-range`), because neither Newsreader nor Hanken Grotesk contains it.
 - Stamp ink CSS vars (`--stamp-ink-brown`, `-navy`, `-forest`, `-charcoal`, `-wine`, `-slate`, `-terracotta`) for procedurally-generated stamp art.
 - `--map-vignette` — warm shadow tint at viewport edges, deeper in sepia.
 
