@@ -24,7 +24,7 @@ export default function IngredientGroupList({
   const showHeadings = groups.length > 1 || !!groups[0]?.heading;
 
   return (
-    <div>
+    <div className="print:columns-2 print:gap-10">
       {groups.map((group, gIdx) => {
         const heading = group.heading?.trim();
         return (

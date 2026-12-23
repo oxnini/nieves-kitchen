@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import type { Ingredient, Recipe, RecipeImage } from '@/lib/types';
 import type { PantryPlate } from '@/data/pantry';
-import { Button, Eyebrow } from '@/components/courtyard';
+import { Eyebrow } from '@/components/courtyard';
 import { useFavorites } from '@/hooks/useFavorites';
 import { useCookProgress } from '@/hooks/useCookProgress';
 import { useUnitPref } from '@/hooks/useUnitPref';
@@ -32,8 +32,15 @@ import IngredientGroupList from './recipe/IngredientGroupList';
 import InstructionGroupList from './recipe/InstructionGroupList';
 import SupplementarySections from './recipe/SupplementarySections';
 import RecipeNotes from './recipe/RecipeNotes';
+import MyNotes from './recipe/MyNotes';
+import CookNext from './recipe/CookNext';
 import RecipeNav from './recipe/RecipeNav';
-import { Ribbon } from './NavIcons';
+import HeaderActions from './recipe/HeaderActions';
+import JumpBar, { type JumpTarget } from './recipe/JumpBar';
+import AddToShoppingList from './shopping/AddToShoppingList';
+import CopyFallback from './recipe/CopyFallback';
+import { useCopy } from './recipe/useCopy';
+import { useShortMethod } from './recipe/useShortMethod';
 import CookModeEntry from './recipe/CookModeEntry';
 import CookModeHero from './recipe/CookModeHero';
 import StickyStepCard from './recipe/StickyStepCard';
@@ -81,8 +88,7 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
   const [servings, setServings] = useState(() =>
     Math.min(MAX_SERVINGS, Math.max(MIN_SERVINGS, recipe.servings)),
   );
-  const [copiedIngredients, setCopiedIngredients] = useState(false);
-  const [copiedRecipe, setCopiedRecipe] = useState(false);
+  const ingredientsCopy = useCopy();
   const [favorites, toggleFavorite] = useFavorites();
   const [mode, setMode] = useState<'read' | 'cook'>(initialMode);
   const [expandedImage, setExpandedImage] = useState<RecipeImage | null>(null);
@@ -207,7 +213,7 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
     return amount ? `- ${amount} ${ing.name}${note}` : `- ${ing.name}${note}`;
   }
 
-  function copyIngredients() {
+  function ingredientsText(): string {
     const lines: string[] = [];
     const showHeadings = recipe.ingredients.length > 1 || !!recipe.ingredients[0]?.heading;
     recipe.ingredients.forEach((group, gIdx) => {
@@ -220,12 +226,10 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
         lines.push(ingredientLine(ing));
       }
     });
-    navigator.clipboard.writeText(lines.join('\n'));
-    setCopiedIngredients(true);
-    setTimeout(() => setCopiedIngredients(false), 2000);
+    return lines.join('\n');
   }
 
-  function copyFullRecipe() {
+  function fullRecipeText(): string {
     const { active, total, resting } = recipe.time;
     const timeLine = [
       `Active ${formatDuration(active)}`,
@@ -280,9 +284,7 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
         ? ['', '--- Notes ---', ...recipe.notes.map((note, i) => `${i + 1}. ${note}`)]
         : []),
     ];
-    navigator.clipboard.writeText(parts.join('\n'));
-    setCopiedRecipe(true);
-    setTimeout(() => setCopiedRecipe(false), 2000);
+    return parts.join('\n');
   }
 
   const hasTips = recipe.tips && recipe.tips.length > 0;
@@ -291,6 +293,11 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
   const hasStorage = !!recipe.storage;
 
   const isCook = mode === 'cook';
+
+  // Full or short steps, read mode only: cook mode always has the full ones.
+  const { short: shortSteps, length: methodLength, choose: chooseMethodLength } =
+    useShortMethod(recipe.id, recipe.instructions);
+  const steps = !isCook && methodLength === 'short' && shortSteps ? shortSteps : recipe.instructions;
 
   // Raised-page padding. The 880px modal sheet never gets lg room, so it
   // stops at sm:p-8; the full page opens up to the configurator's 56px at lg.
@@ -360,6 +367,20 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
     [],
   );
 
+  // Phones, read mode: the jump bar's stops (audit 2026-12 N6).
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const notesRef = useRef<HTMLDivElement>(null);
+  const hasNotes = !!recipe.notes && recipe.notes.length > 0;
+  const jumpTargets = useMemo<JumpTarget[]>(
+    () => [
+      { label: 'Ingredients', ref: ingredientsRef },
+      { label: 'Method', ref: instructionsRef },
+      ...(hasNotes ? [{ label: 'Notes', ref: notesRef }] : []),
+    ],
+    [hasNotes, ingredientsRef, instructionsRef],
+  );
+  const jumpTo = (el: HTMLElement | null) => scrollToSection(el, smooth());
+
   // One step pointer, shared by the card and the Method list.
   const pointer = useStepPointer(recipe.instructions, isChecked, toggle, scrollToStep);
 
@@ -367,12 +388,10 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
   // spread, so the page would land wherever the old scroll offset falls.
   // Land on the Ingredients heading both ways (audit C6). Entering waits out
   // the editorial chrome's 250ms fade, which holds its height until it goes.
-  const firstModeRef = useRef(true);
+  const lastModeRef = useRef(isCook);
   useEffect(() => {
-    if (firstModeRef.current) {
-      firstModeRef.current = false;
-      return;
-    }
+    if (lastModeRef.current === isCook) return;
+    lastModeRef.current = isCook;
     const delay = isCook ? 280 : 0;
     const t = window.setTimeout(() => {
       requestAnimationFrame(() => scrollToSection(ingredientsRef.current));
@@ -395,9 +414,26 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
   const marginImages = showExtras ? extraImages.slice(0, marginCount) : [];
   const bandImages = showExtras ? extraImages.slice(marginCount) : [];
 
+  const factsRow = (
+    <dl className="mt-6 flex flex-wrap border-t border-b border-t-teal border-b-line py-3">
+      {facts.map((f) => (
+        <div
+          key={f.label}
+          className="flex flex-col-reverse pr-4 mr-4 sm:pr-[22px] sm:mr-[22px] border-r border-line last:border-r-0 last:mr-0 last:pr-0"
+        >
+          <dt className="text-[13px] text-brown-medium">{f.label}</dt>
+          <dd className="font-heading font-normal text-[20px] leading-snug text-brown-dark">
+            {f.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+
   return (
     <PageTimerContext.Provider value={{ timer: pageTimer }}>
     <div
+      data-recipe-page
       data-cook-mode={isCook ? 'true' : undefined}
       data-cook-page={isCook && !inModal ? 'true' : undefined}
       className="min-h-screen"
@@ -405,9 +441,12 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
       {/* In the modal the read-mode header gets extra top room so the eyebrow
           clears the sheet's close/expand controls, which sit over the top edge. */}
       <div className={`max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 ${inModal && !isCook ? 'pt-14 pb-6' : 'py-6'}`}>
+        {!isCook && (
+          <JumpBar titleRef={titleRef} targets={jumpTargets} onJump={jumpTo} inModal={inModal} />
+        )}
         {/* ── Header bar ── */}
         {!inModal && !isCook && (
-          <div className="flex items-center mb-6">
+          <div className="flex items-center mb-6 print:hidden">
             <Link
               href="/recipes"
               className="flex items-center gap-2 text-brown-medium hover:text-brown-dark transition-colors text-sm font-medium rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
@@ -443,25 +482,13 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
                 >
                   <header className="min-w-0">
                     {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-                    <h1 className={`mt-2 font-heading font-normal text-brown-dark ${titleSize}`}>
+                    <h1 ref={titleRef} className={`mt-2 font-heading font-normal text-brown-dark ${titleSize}`}>
                       {recipe.name}
                     </h1>
                     <AttributionLine text={attributionText} />
 
                     {/* Facts row, ruled teal above and hairline below. */}
-                    <dl className="mt-6 flex flex-wrap border-t border-b border-t-teal border-b-line py-3">
-                      {facts.map((f) => (
-                        <div
-                          key={f.label}
-                          className="flex flex-col-reverse pr-4 mr-4 sm:pr-[22px] sm:mr-[22px] border-r border-line last:border-r-0 last:mr-0 last:pr-0"
-                        >
-                          <dt className="text-[13px] text-brown-medium">{f.label}</dt>
-                          <dd className="font-heading font-normal text-[20px] leading-snug text-brown-dark">
-                            {f.value}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
+                    {factsRow}
 
                     {/* Phone plate: the photo keeps its place right after the
                         facts row. From md it sits in the right column. */}
@@ -473,38 +500,21 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
                         spread (CookModeEntry), where a cook who has read the
                         ingredients is deciding to start. The one-line hint
                         about cook mode is said once, there (audit C9). */}
-                    <div className="mt-6 flex flex-wrap items-center gap-2">
-                      <Button variant="primary" onClick={() => setMode('cook')} className="mr-1">
-                        Start cooking
-                      </Button>
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        onClick={copyFullRecipe}
-                        iconLeft={copiedRecipe ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-                      >
-                        {copiedRecipe ? 'Copied!' : 'Copy recipe'}
-                      </Button>
-                      <button
-                        type="button"
-                        onClick={() => toggleFavorite(recipe.id)}
-                        className="inline-flex items-center justify-center w-8 h-8 rounded-sm text-brown-dark shadow-[inset_0_0_0_1px_var(--color-brown-dark)] hover:bg-brown-dark/[0.05] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
-                        aria-label={isFavorited ? 'Remove from saved' : 'Save this recipe'}
-                      >
-                        <Ribbon
-                          size={16}
-                          strokeWidth={2}
-                          aria-hidden="true"
-                          className={isFavorited ? 'text-terracotta fill-terracotta' : 'text-brown-dark'}
-                        />
-                      </button>
-                    </div>
+                    <HeaderActions
+                      recipe={recipe}
+                      isSaved={isFavorited}
+                      onToggleSaved={() => toggleFavorite(recipe.id)}
+                      onStart={() => setMode('cook')}
+                      onJumpIngredients={() => jumpTo(ingredientsRef.current)}
+                      recipeText={fullRecipeText}
+                      inModal={inModal}
+                    />
                   </header>
 
                   <HeroPlate recipe={recipe} className="hidden md:block" aspect="aspect-[4/3]" />
                 </div>
 
-                <div className="mt-8 md:mt-10">
+                <div className="mt-6 md:mt-10 print:hidden">
                   <DescriptionBlock
                     description={recipe.description}
                     dropcap={recipe.dropcap}
@@ -519,7 +529,7 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
                     so the plates fill the half it leaves empty. Either one
                     alone takes the full width; phones stack them. */}
                 {pantry.length > 0 && recipe.equipment && recipe.equipment.length > 0 ? (
-                  <div className="mb-10 grid gap-8 md:grid-cols-2 md:gap-12 [&>section]:mb-0">
+                  <div className="mb-10 print:hidden grid gap-8 md:grid-cols-2 md:gap-12 [&>section]:mb-0">
                     <EquipmentList items={recipe.equipment} />
                     <PantryLinks plates={pantry} />
                   </div>
@@ -527,7 +537,7 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
                   <>
                     <EquipmentList items={recipe.equipment} />
                     {pantry.length > 0 && (
-                      <div className="mb-10">
+                      <div className="mb-10 print:hidden">
                         <PantryLinks plates={pantry} />
                       </div>
                     )}
@@ -536,6 +546,14 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
               </motion.div>
             )}
           </AnimatePresence>
+
+          {/* Printing from cook mode: the header it does not show on screen. */}
+          {isCook && (
+            <div className="hidden print:block">
+              <p className="font-heading text-[2rem] text-brown-dark">{recipe.name}</p>
+              {factsRow}
+            </div>
+          )}
 
           {/* ── Cook-mode hero ribbon ── */}
           {isCook && (
@@ -613,49 +631,37 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
                     </div>
                     {/* Unit toggle: segmented Metric | US. "US" not "Imperial":
                         lib/units converts to US customary. */}
-                    <div role="group" aria-label="Units" className="inline-flex rounded-full ring-1 ring-inset ring-line p-0.5">
-                      {([['metric', 'Metric'], ['us', 'US']] as const).map(([value, label]) => {
-                        const selected = unit === value;
-                        return (
-                          <button
-                            key={value}
-                            type="button"
-                            aria-pressed={selected}
-                            onClick={() => { if (!selected) toggleUnit(); }}
-                            className={`rounded-full px-3 py-[5px] text-[13.5px] leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal ${
-                              selected
-                                ? 'bg-brown-dark text-parchment'
-                                : 'text-brown-medium hover:text-brown-dark'
-                            }`}
-                          >
-                            {label}
-                          </button>
-                        );
-                      })}
-                    </div>
+                    <Segmented
+                      label="Units"
+                      options={[['metric', 'Metric'], ['us', 'US']]}
+                      value={unit}
+                      onChange={toggleUnit}
+                    />
                   </div>
                 </div>
                 {/* Under the rule: the authored yield, raw ("Makes 5 lángos,
-                    one each"), with Copy ingredients at the right, at the top
-                    of the list where it can be found rather than at its foot. */}
-                {(recipe.yieldText?.trim() || !isCook) && (
-                  <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    {recipe.yieldText?.trim() ? (
-                      <p className="text-[13px] text-brown-medium">{recipe.yieldText.trim()}</p>
-                    ) : (
-                      <span aria-hidden="true" />
-                    )}
-                    {!isCook && (
-                      <button
-                        type="button"
-                        onClick={copyIngredients}
-                        className="ml-auto flex items-center gap-1.5 text-sm text-teal hover:text-teal/70 transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
-                      >
-                        {copiedIngredients ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-                        {copiedIngredients ? 'Copied!' : 'Copy ingredients'}
-                      </button>
-                    )}
+                    one each"), then what to do with the list, at its top where
+                    it can be found rather than at its foot. */}
+                {recipe.yieldText?.trim() && (
+                  <p className={`mt-2 text-[13px] text-brown-medium ${servings === recipe.servings ? '' : 'print:hidden'}`}>
+                    {recipe.yieldText.trim()}
+                  </p>
+                )}
+                {!isCook && (
+                  <div className="mt-1 flex flex-wrap items-center justify-between gap-x-2 sm:mt-2 print:hidden">
+                    <AddToShoppingList recipe={recipe} servings={servings} />
+                    <button
+                      type="button"
+                      onClick={() => ingredientsCopy.copy(ingredientsText())}
+                      className="inline-flex min-h-11 items-center gap-1.5 text-sm text-teal hover:text-teal/70 transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta sm:min-h-6"
+                    >
+                      {ingredientsCopy.copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+                      {ingredientsCopy.copied ? 'Copied!' : 'Copy ingredients'}
+                    </button>
                   </div>
+                )}
+                {ingredientsCopy.blocked && (
+                  <CopyFallback text={ingredientsCopy.blocked} onClose={ingredientsCopy.dismiss} />
                 )}
                 <IngredientGroupList
                   groups={recipe.ingredients}
@@ -695,11 +701,24 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
                   inModal ? 'scroll-mt-16' : 'scroll-mt-[calc(var(--nav-h)+4rem)]'
                 }`}
               >
-                <h2 className="font-heading text-[25px] font-normal text-brown-dark border-b border-brown-dark pb-2.5 mb-1">
-                  Method
-                </h2>
+                <div className="mb-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-brown-dark pb-2.5">
+                  <h2 className="font-heading text-[25px] font-normal text-brown-dark">
+                    Method
+                  </h2>
+                  {/* The same steps, told in full or in one line each. The
+                      gallery beside them re-measures by itself: it watches
+                      this column's height (useGalleryPlacement). */}
+                  {!isCook && shortSteps && (
+                    <Segmented
+                      label="Method length"
+                      options={[['full', 'Full'], ['short', 'Short']]}
+                      value={methodLength}
+                      onChange={chooseMethodLength}
+                    />
+                  )}
+                </div>
                 <InstructionGroupList
-                  groups={recipe.instructions}
+                  groups={steps}
                   isChecked={isChecked}
                   toggle={toggle}
                   cookMode={isCook}
@@ -712,11 +731,19 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
           </div>
 
           {/* ── Numbered notes (read and cook mode: ingredients and steps link here) ── */}
-          {recipe.notes && recipe.notes.length > 0 && (
-            <div className={`${pagePad} border-t border-line`}>
-              <RecipeNotes notes={recipe.notes} />
+          {hasNotes && (
+            <div
+              ref={notesRef}
+              className={`${pagePad} border-t border-line ${inModal ? 'scroll-mt-16' : 'scroll-mt-[calc(var(--nav-h)+4rem)]'}`}
+            >
+              <RecipeNotes notes={recipe.notes ?? []} />
             </div>
           )}
+
+          {/* ── The cook's own notes: editable in read mode, plain in cook mode ── */}
+          <div className={`px-5 pb-5 empty:hidden sm:px-8 sm:pb-8 ${inModal ? '' : 'lg:px-14 lg:pb-14'}`}>
+            <MyNotes slug={recipe.id} readOnly={isCook} />
+          </div>
 
           {/* ── Extra photos: band placement (whatever didn't fit the margin) ── */}
           {bandImages.length > 0 && (
@@ -732,7 +759,7 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.25 }}
-                className="mb-10"
+                className="mb-10 print:hidden"
               >
                 <SupplementarySections recipe={recipe} />
               </motion.div>
@@ -741,12 +768,13 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
 
           {/* ── I Cooked This (read-mode only) ── */}
           {!isCook && (
-            <div className="flex justify-center py-6">
+            <div className="flex justify-center py-6 print:hidden">
               <CookedButton recipe={recipe} />
             </div>
           )}
 
-          {/* ── Previous / next (read-mode only) ── */}
+          {/* ── Cook next, then previous / next (read-mode only) ── */}
+          {!isCook && <CookNext recipe={recipe} inModal={inModal} />}
           {!isCook && <RecipeNav recipe={recipe} inModal={inModal} />}
         </motion.div>
       </div>
@@ -776,6 +804,37 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
   );
 }
 
+/** A pill of two or more choices, one of them on. */
+function Segmented<T extends string>({ label, options, value, onChange }: {
+  label: string;
+  options: readonly (readonly [T, string])[];
+  value: T;
+  onChange: (next: T) => void;
+}) {
+  return (
+    <div role="group" aria-label={label} className="inline-flex rounded-full ring-1 ring-inset ring-line p-0.5 print:hidden">
+      {options.map(([option, text]) => {
+        const selected = value === option;
+        return (
+          <button
+            key={option}
+            type="button"
+            aria-pressed={selected}
+            onClick={() => { if (!selected) onChange(option); }}
+            className={`rounded-full px-3 py-[5px] text-[13.5px] leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal ${
+              selected
+                ? 'bg-brown-dark text-parchment'
+                : 'text-brown-medium hover:text-brown-dark'
+            }`}
+          >
+            {text}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 /**
  * The hero photo as a plate, the recipe's quote as an italic caption on the
  * paper below it. Rendered at two sites (phone after the facts row at 3:2,
@@ -785,7 +844,7 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
 function HeroPlate({ recipe, className = '', aspect }: { recipe: Recipe; className?: string; aspect: string }) {
   const caption = recipe.quote?.trim();
   return (
-    <figure className={className}>
+    <figure className={`${className} print:hidden`}>
       <div className={`relative ${aspect} rounded-[3px] overflow-hidden bg-parchment-dark`}>
         {recipe.image ? (
           <Image

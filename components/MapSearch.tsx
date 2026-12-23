@@ -3,9 +3,10 @@
 import { useState, useRef, useEffect, useMemo, useId } from 'react';
 import { Search, X } from 'lucide-react';
 import type { AtlasRecipe } from '@/lib/atlas';
+import { searchRecipes } from '@/lib/search/search';
 
 interface SearchResult {
-  type: 'country' | 'recipe' | 'ingredient';
+  type: 'country' | 'recipe';
   label: string;
   sublabel?: string;
   country: string;
@@ -107,58 +108,25 @@ export default function MapSearch({ recipes, onSelect, containerClassName, compa
         coordinates,
       }));
 
-    // --- Recipes ---
-    const recipeMatches: SearchResult[] = recipes
-      .filter(r => containsRe.test(r.name))
-      .sort((a, b) => {
-        const aStarts = startsWithRe.test(a.name) ? 0 : 1;
-        const bStarts = startsWithRe.test(b.name) ? 0 : 1;
-        return aStarts - bStarts || a.name.localeCompare(b.name);
-      })
-      .slice(0, 3)
-      .map(r => ({
-        type: 'recipe' as const,
-        label: r.name,
-        sublabel: r.country,
-        country: r.country,
-        coordinates: r.coordinates,
-        recipeId: r.id,
-      }));
-
-    // --- Ingredients --- (deduplicated against recipe matches, and within
-    // themselves: influence copies share an id, and the sublabel here is the
-    // ingredient name — duplicate rows would be indistinguishable)
-    const recipeIds = new Set(recipeMatches.map(r => r.recipeId));
-    const seenIngredientIds = new Set<string>();
-    const ingredientMatches: SearchResult[] = [];
-    for (const r of recipes) {
-      if (recipeIds.has(r.id) || seenIngredientIds.has(r.id)) continue;
-      let matchedIng: { name: string } | undefined;
-      for (const group of r.ingredients) {
-        matchedIng = group.items.find(ing => containsRe.test(ing.name));
-        if (matchedIng) break;
-      }
-      if (matchedIng) {
-        seenIngredientIds.add(r.id);
-        ingredientMatches.push({
-          type: 'ingredient' as const,
+    // --- Recipes --- the same search as /recipes. One row per dish: influence
+    // copies share an id.
+    const seen = new Set<string>();
+    const unique = recipes.filter(r => !seen.has(r.id) && seen.add(r.id));
+    const recipeMatches: SearchResult[] = searchRecipes(unique, query).hits
+      .slice(0, 6)
+      .map(({ recipe, why }) => {
+        const r = recipe as AtlasRecipe;
+        return {
+          type: 'recipe' as const,
           label: r.name,
-          sublabel: matchedIng.name,
+          sublabel: why ?? r.country,
           country: r.country,
           coordinates: r.coordinates,
           recipeId: r.id,
-        });
-        if (ingredientMatches.length >= 3) break;
-      }
-    }
-    // Sort ingredient matches: starts-with first
-    ingredientMatches.sort((a, b) => {
-      const aStarts = startsWithRe.test(a.sublabel!) ? 0 : 1;
-      const bStarts = startsWithRe.test(b.sublabel!) ? 0 : 1;
-      return aStarts - bStarts;
-    });
+        };
+      });
 
-    return [...countries, ...recipeMatches, ...ingredientMatches];
+    return [...countries, ...recipeMatches];
   }, [query, recipes]);
 
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -365,37 +333,6 @@ export default function MapSearch({ recipes, onSelect, containerClassName, compa
                     </>
                   )}
 
-                  {/* Ingredient matches group */}
-                  {results.some(r => r.type === 'ingredient') && (
-                    <>
-                      <p
-                        id={`${listboxId}-group-ingredients`}
-                        className="px-4 py-1.5 text-[11px] font-semibold text-brown-medium uppercase tracking-wider bg-parchment-dark"
-                      >
-                        Ingredient matches
-                      </p>
-                      <div role="group" aria-labelledby={`${listboxId}-group-ingredients`}>
-                        {results.filter(r => r.type === 'ingredient').map((result) => {
-                          const globalIndex = results.indexOf(result);
-                          const isActive = globalIndex === activeIndex;
-                          return (
-                            <button
-                              key={`ingredient-${result.recipeId}-${result.country}`}
-                              id={optionId(globalIndex)}
-                              role="option"
-                              aria-selected={isActive}
-                              onClick={() => handleSelect(result)}
-                              onMouseEnter={() => setActiveIndex(globalIndex)}
-                              className={`w-full text-left px-4 py-2 text-sm transition-colors ${isActive ? 'bg-terracotta/15 text-brown-dark' : 'text-brown-dark'}`}
-                            >
-                              <span className="font-medium">{result.label}</span>
-                              <span className="ml-2 text-xs text-brown-medium italic">{result.sublabel}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </>
-                  )}
                 </div>
               )}
             </div>

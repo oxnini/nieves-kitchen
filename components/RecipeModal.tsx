@@ -240,7 +240,7 @@ export default function RecipeModal({
               over the same `y`. */}
           <motion.div
             style={{ y: dragY }}
-            className="recipe-sheet relative bg-parchment border-t border-brown-light/20 rounded-t-2xl shadow-2xl overflow-hidden"
+            className="recipe-sheet group/sheet relative bg-parchment border-t border-brown-light/20 rounded-t-2xl shadow-2xl overflow-hidden"
           >
             <div
               ref={scrollContainerRef}
@@ -264,12 +264,14 @@ export default function RecipeModal({
                 The visible pill is 6px tall but the target is 144x44 — the whole
                 top-centre band of the sheet — because on a device people grab
                 near the line, not exactly on it. 144px keeps it clear of the
-                controls at the right edge. */}
+                controls at the right edge. While the recipe's jump bar is up
+                it shrinks to the strip above the bar's links, or it would
+                take their taps. */}
             <span
               {...dragHandlers}
               aria-hidden="true"
               style={{ touchAction: 'none' }}
-              className="recipe-sheet-chrome absolute top-0 left-1/2 -translate-x-1/2 z-20 w-36 h-11 flex items-start justify-center pt-2 pointer-events-auto cursor-grab active:cursor-grabbing"
+              className="recipe-sheet-chrome absolute top-0 left-1/2 -translate-x-1/2 z-20 w-36 h-11 group-has-[[data-jump-bar]]/sheet:h-4 flex items-start justify-center pt-2 pointer-events-auto cursor-grab active:cursor-grabbing"
             >
               <span className="block h-1.5 w-11 rounded-full bg-brown-light/60" />
             </span>

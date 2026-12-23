@@ -3,15 +3,14 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Map, BookOpen, NotebookPen, Info, Wheat } from 'lucide-react';
+import { BadgeCheck, Home, Map, BookOpen, NotebookPen, Info, ShoppingBasket, Wheat } from 'lucide-react';
 
 import { useFavorites } from '@/hooks/useFavorites';
 import { Ribbon } from './NavIcons';
 
 // Mirrors the navbar's set (spec §5), plus Home and Saved, which the lg+
 // bar carries as the wordmark and the ribbon icon. Journal is a notebook,
-// not a bookmark, so it can't be mistaken for the Saved ribbon. The halal promise lives in
-// the footer.
+// not a bookmark, so it can't be mistaken for the Saved ribbon.
 const LINKS = [
   { href: '/',          label: 'Home',      icon: Home       },
   { href: '/recipes',   label: 'Recipes',   icon: BookOpen   },
@@ -19,6 +18,8 @@ const LINKS = [
   { href: '/pantry',    label: 'Pantry',    icon: Wheat      },
   { href: '/journal',   label: 'Journal',   icon: NotebookPen },
   { href: '/saved',     label: 'Saved',     icon: Ribbon     },
+  { href: '/shopping',  label: 'Shopping list', icon: ShoppingBasket },
+  { href: '/promise',   label: 'The halal promise', icon: BadgeCheck },
   { href: '/about',     label: 'About',     icon: Info       },
 ] as const;
 

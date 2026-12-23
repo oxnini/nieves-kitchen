@@ -382,7 +382,7 @@ export default function WorldMapMobile({ recipes, allRecipes, isLoading, flyTo, 
   const sheetOpen = sheetScope !== null && sheetRecipes.length > 0;
 
   /* Dock footer counts — unique recipes and the countries they sit in,
-     unfiltered (mirrors desktop's "See all" count). */
+     unfiltered (dishes with a place; the full list has more). */
   const totalRecipeCount = useMemo(
     () => new Set(allRecipes.map(r => r.id)).size,
     [allRecipes],
@@ -494,6 +494,7 @@ export default function WorldMapMobile({ recipes, allRecipes, isLoading, flyTo, 
         filters={filters}
         onChange={onFiltersChange}
         activeFilterCount={activeFilterCount}
+        pool={allRecipes}
       />
 
       {/* Continent breadcrumb in top-left corner — orients the user as they pan.
@@ -567,7 +568,7 @@ export default function WorldMapMobile({ recipes, allRecipes, isLoading, flyTo, 
             <span className="font-body text-[13px] text-brown-medium">
               {totalRecipeCount} {totalRecipeCount === 1 ? 'recipe' : 'recipes'} from {totalCountryCount} {totalCountryCount === 1 ? 'country' : 'countries'}
             </span>
-            <Button href="/recipes" size="sm" aria-label={`See all ${totalRecipeCount} recipes`}>
+            <Button href="/recipes" size="sm" aria-label="See all recipes">
               See all
             </Button>
           </div>

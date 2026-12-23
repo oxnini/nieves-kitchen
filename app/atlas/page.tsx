@@ -1,16 +1,16 @@
 'use client';
 
-import { Suspense, useMemo, useState } from 'react';
+import { Suspense, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import WorldMap from '@/components/WorldMap';
 import { useRecipes } from '@/hooks/useRecipes';
 import { expandByInfluences, hasPlace } from '@/lib/atlas';
-import { applyFilters, countActiveFilters, DEFAULT_FILTERS } from '@/lib/filters';
-import type { Filters } from '@/lib/types';
+import { applyFilters, countActiveFilters } from '@/lib/filters';
+import { useUrlFilters } from '@/hooks/useUrlFilters';
 
 function AtlasContent() {
   const { data: recipes = [], isLoading } = useRecipes();
-  const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
+  const [filters, setFilters] = useUrlFilters('/atlas');
   const searchParams = useSearchParams();
 
   const lat = parseFloat(searchParams.get('lat') ?? '');
@@ -32,6 +32,7 @@ function AtlasContent() {
 
   return (
     <div className="relative sm:h-[100dvh] sm:-mt-[4.5rem]">
+      <h1 className="sr-only">The atlas</h1>
       <WorldMap
         recipes={filteredRecipes}
         allRecipes={atlasRecipes}

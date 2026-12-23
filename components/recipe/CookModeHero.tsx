@@ -45,7 +45,7 @@ export default function CookModeHero({
 
   return (
     <div
-      className={`sticky ${inModal ? 'top-0' : 'top-16'} z-30 -mx-4 sm:-mx-6 lg:-mx-8 mb-6 h-14 px-4 sm:px-6 lg:px-8 flex items-center gap-3 bg-parchment border-b border-line transition-transform duration-300 ${
+      className={`sticky ${inModal ? 'top-0' : 'top-16 sm:top-20'} z-30 print:hidden -mx-4 sm:-mx-6 lg:-mx-8 mb-6 h-14 px-4 sm:px-6 lg:px-8 flex items-center gap-3 bg-parchment border-b border-line transition-transform duration-300 ${
         hidden ? '-translate-y-[calc(100%+5rem)]' : 'translate-y-0'
       }`}
     >
@@ -53,10 +53,11 @@ export default function CookModeHero({
         {/* Inline line-height: the global `h1` rule (line-height: 1.15) is
             unlayered, so it beats a `leading-*` utility. `truncate` clips with
             overflow:hidden, and 1.15 is too tight to contain the serif's
-            descenders, so they get cut off (g, p). A looser line box fixes it. */}
+            descenders, so they get cut off (g, p). A looser line box fixes it.
+            The same rule's text-wrap would undo truncate's single line. */}
         <h1
           className="font-heading text-lg sm:text-xl font-normal text-brown-dark truncate"
-          style={{ lineHeight: 1.5 }}
+          style={{ lineHeight: 1.5, textWrap: 'nowrap' }}
         >
           {title}
         </h1>

@@ -8,8 +8,9 @@ type Listener = () => void;
 const listeners = new Set<Listener>();
 
 function readFromStorage(): Set<string> {
-  if (typeof localStorage === 'undefined') return new Set();
+  // Inside the try: with storage blocked, even naming localStorage throws.
   try {
+    if (typeof localStorage === 'undefined') return new Set();
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return new Set();
     const parsed: unknown = JSON.parse(raw);

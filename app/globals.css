@@ -971,3 +971,71 @@ nav[data-clear="true"] svg {
 .site-ground-tint { position: absolute; inset: 0; background-color: var(--color-parchment); }
 .site-ground-day .site-ground-tint { opacity: 0.8; }
 .site-ground-night .site-ground-tint { opacity: 0.65; }
+
+/* ── Print: a recipe page ─────────────────────────────────────────────────
+   Title, facts, ingredients at the servings showing, method and notes, ink on
+   white in both themes. What a component leaves out it hides itself with
+   `print:hidden`; this block strips the site around the recipe. Scoped to
+   pages holding a recipe ([data-recipe-page] is RecipeDetail's root). With the
+   overlay open, the recipe in it prints and the page behind does not. */
+@media print {
+  body:has([data-recipe-page]) {
+    display: block;
+    min-height: 0;
+    overflow: visible !important; /* beats the overlay's inline scroll lock */
+    padding: 0 !important;
+  }
+  body:has([data-recipe-page]) :is(.site-ground, nav, footer, .recipe-sheet-chrome, [role="group"]),
+  body:has(.recipe-sheet) > main,
+  body:has(.recipe-sheet) > [aria-hidden="true"] {
+    display: none !important;
+  }
+  body:has([data-recipe-page]) main { padding: 0; }
+
+  /* The overlay's fixed, scrolling, animated boxes become plain flow. */
+  [role="dialog"]:has(.recipe-sheet),
+  [role="dialog"]:has(.recipe-sheet) :is(.recipe-sheet, .recipe-sheet > div) {
+    position: static !important;
+    display: block;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    transform: none !important;
+  }
+
+  [data-recipe-page],
+  [data-recipe-page] * {
+    color: var(--color-print-ink) !important;
+    border-color: var(--color-print-line) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    text-decoration: none !important;
+  }
+  body:has([data-recipe-page]) { background: var(--color-print-paper) !important; }
+  :root { --color-print-ink: #1A2B2D; --color-print-paper: #FFFFFF; --color-print-line: #BFC8C7; }
+
+  [data-recipe-page] { min-height: 0; }
+  [data-recipe-page] > div { max-width: none; padding: 0; }
+  [data-recipe-page] :is(button, input, textarea) { display: none !important; }
+  /* Words that are buttons on screen are still words on paper. */
+  [data-recipe-page] :is(.glossary-term, .duration-token, li[data-step] button) { display: inline !important; }
+
+  /* A smaller, tighter setting, so most recipes fit two or three sheets. */
+  [data-recipe-page] section,
+  [data-recipe-page] div:has(> section) { padding: 0; }
+  [data-recipe-page] section { margin-top: 1.25rem; }
+  [data-recipe-page] :is(li, li p, label) { font-size: 10.5pt; line-height: 1.45; }
+  [data-recipe-page] li { padding-block: 0.35rem; }
+  [data-recipe-page] label { padding-block: 0.2rem; }
+  [data-recipe-page] li p { max-width: none; }
+  [data-recipe-page] ol { columns: 1; }
+  [data-recipe-page] section:has(> * li[data-step]) { border: 0; }
+  [data-recipe-page] .grid:has(li[data-step]) { display: block; }
+  [data-recipe-page] :is(li, label) { break-inside: avoid; }
+  [data-recipe-page] :is(h2, h3) { break-after: avoid; }
+}
+/* ── end print ── */
