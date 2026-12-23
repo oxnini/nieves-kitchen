@@ -9,9 +9,9 @@ import Providers from '@/components/Providers';
 import SiteGround from '@/components/SiteGround';
 
 // Served from app/fonts, cut to the letters and weights the site uses
-// (scripts/subset-fonts.py): a third of the weight of Google's files. (Only
-// the old labs in app/dev/redesign still fetch from Google at build time.) Only the two faces every page
-// opens with are preloaded.
+// (scripts/subset-fonts.py): a third of the weight of Google's files. Nothing is
+// fetched from Google at build time: that failed often enough to block updates.
+// Only the two faces every page opens with are preloaded.
 
 // Body / UI face, with the weight axis so in-between weights render true (the
 // navbar links are 450).

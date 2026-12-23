@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Fraunces } from 'next/font/google';
+import { serif as fraunces } from './fonts';
 import { SAMPLE_COLLECTIONS, SAMPLE_RECIPES } from './data';
 
 /**
@@ -14,11 +14,6 @@ import { SAMPLE_COLLECTIONS, SAMPLE_RECIPES } from './data';
  * All styling is scoped here; nothing touches global tokens.
  */
 
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  weight: ['500', '700', '900'],
-  style: ['normal', 'italic'],
-});
 
 const C = {
   turmeric: '#F2C14E',

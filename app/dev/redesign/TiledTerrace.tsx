@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Karla, Prata, Space_Mono } from 'next/font/google';
+import { serif as prata, sans as karla, mono } from './fonts';
 import { SAMPLE_COLLECTIONS, SAMPLE_RECIPES } from './data';
 
 /**
@@ -21,9 +21,6 @@ import { SAMPLE_COLLECTIONS, SAMPLE_RECIPES } from './data';
  * All styling is scoped here; nothing touches global tokens.
  */
 
-const prata = Prata({ weight: '400', subsets: ['latin'] });
-const karla = Karla({ subsets: ['latin'] });
-const mono = Space_Mono({ weight: ['400', '700'], subsets: ['latin'] });
 
 const C = {
   sea: '#0F4E77',

@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Caveat, Fraunces, Karla } from 'next/font/google';
+import { serif as display, sans as body, serif as hand } from '../fonts';
 import {
   INK_ART,
   SAMPLE_COLLECTIONS,
@@ -19,9 +19,6 @@ import { Filmstrip, NavFlash, NavText, useNavFlash } from './shared';
  * pantry art standing in for photography. Everything is scoped here.
  */
 
-const display = Fraunces({ subsets: ['latin'], weight: ['400', '500', '600'], style: ['normal', 'italic'] });
-const body = Karla({ subsets: ['latin'], weight: ['400', '500', '700'] });
-const hand = Caveat({ subsets: ['latin'], weight: ['400', '600'] });
 
 const C = {
   cream: '#F0EAD8',
