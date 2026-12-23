@@ -1,23 +1,25 @@
 'use client';
 
-import type { Recipe } from '@/lib/types';
+import Link from 'next/link';
+import { DIET_LABELS } from '@/lib/filters';
+import type { Diet, Recipe } from '@/lib/types';
 
 /**
  * Per-serving nutrition under the facts row, in the recipe header: a
  * semibold heading and the four figures in Newsreader, set apart from the
  * ruled facts row by space rather than more rules or boxes. The dietary line
- * follows. Picked in /dev/recipe-header (audit F2, spec 2026-09-25 §8).
+ * follows, each diet opening the recipes that fit it (audit 2026-12 N7). Picked in /dev/recipe-header (audit F2, spec 2026-09-25 §8).
  *
  * Nutrition is always per serving and never scales with the servings stepper:
  * the stepper scales ingredient amounts, but a portion's macros stay constant.
  */
 export default function ServingFacts({ recipe, inModal = false }: { recipe: Recipe; inModal?: boolean }) {
   // Vegan supersedes Vegetarian; render only the strictest applicable badge.
-  const dietary: string[] = [];
-  if (recipe.isVegan) dietary.push('Vegan');
-  else if (recipe.isVegetarian) dietary.push('Vegetarian');
-  if (recipe.isGlutenFree) dietary.push('Gluten-Free');
-  if (recipe.isDairyFree && !recipe.isVegan) dietary.push('Dairy-Free');
+  const dietary: Diet[] = [];
+  if (recipe.isVegan) dietary.push('vegan');
+  else if (recipe.isVegetarian) dietary.push('vegetarian');
+  if (recipe.isGlutenFree) dietary.push('gluten-free');
+  if (recipe.isDairyFree && !recipe.isVegan) dietary.push('dairy-free');
 
   const items = [
     { label: 'kcal', value: `${Math.round(recipe.nutrition.calories)}` },
@@ -27,7 +29,7 @@ export default function ServingFacts({ recipe, inModal = false }: { recipe: Reci
   ];
 
   return (
-    <section aria-labelledby="per-serving" className="mt-6">
+    <section aria-labelledby="per-serving" className="mt-6 print:hidden">
       {/* The h2 carries the semantics; the span carries the look (the global
           h2 rule is unlayered, so it would beat a font-body utility on the h2). */}
       <h2 id="per-serving" className="mb-1.5">
@@ -52,11 +54,16 @@ export default function ServingFacts({ recipe, inModal = false }: { recipe: Reci
         ))}
       </dl>
       {dietary.length > 0 && (
-        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
-          {dietary.map((label) => (
-            <li key={label} className="inline-flex items-center gap-1.5 text-[13px] text-brown-medium">
-              <span aria-hidden="true" className="w-2 h-2 rounded-full bg-sage shrink-0" />
-              {label}
+        <ul aria-label="Dietary" className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
+          {dietary.map((diet) => (
+            <li key={diet}>
+              <Link
+                href={`/recipes?diet=${diet}`}
+                className="inline-flex min-h-6 items-center gap-1.5 rounded-sm text-[13px] text-brown-medium underline decoration-line underline-offset-4 transition-colors hover:text-teal hover:decoration-teal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
+              >
+                <span aria-hidden="true" className="w-2 h-2 rounded-full bg-sage shrink-0" />
+                {DIET_LABELS[diet]}
+              </Link>
             </li>
           ))}
         </ul>

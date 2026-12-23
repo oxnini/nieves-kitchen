@@ -15,7 +15,7 @@ export default function EquipmentList({ items }: { items?: string[] }) {
   if (!items || items.length === 0) return null;
 
   return (
-    <section className="mb-10 max-w-prose">
+    <section className="mb-10 max-w-prose print:hidden">
       {/* The h2 carries the semantics; the Eyebrow span carries the look
           (the global h2 rule would otherwise force Newsreader onto it). */}
       <h2 className="flex items-center gap-2 mb-2">

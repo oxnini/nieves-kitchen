@@ -185,7 +185,9 @@ export default function Navbar() {
               }
               aria-current={pathname.startsWith('/saved') ? 'page' : undefined}
               title="Saved recipes"
-              className={ICON_BTN}
+              /* The narrowest phones have room for the name and four icons;
+                 Saved is in the menu there too, with its count. */
+              className={`${ICON_BTN} ${shoppingCount > 0 ? 'max-[389px]:hidden' : ''}`}
             >
               <Ribbon
                 {...ICON}

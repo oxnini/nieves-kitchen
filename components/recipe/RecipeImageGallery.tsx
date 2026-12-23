@@ -84,7 +84,7 @@ export function MarginGallery({
 }) {
   if (images.length === 0) return null;
   return (
-    <div className="mt-6 space-y-5">
+    <div className="mt-6 space-y-5 print:hidden">
       <Eyebrow />
       {images.map((img, i) => (
         <GalleryFigure
@@ -103,7 +103,7 @@ export function MarginGallery({
 export function BandGallery({ images, onOpen }: { images: RecipeImage[]; onOpen: OpenFn }) {
   if (images.length === 0) return null;
   return (
-    <section className="mb-10">
+    <section className="mb-10 print:hidden">
       <Eyebrow className="mb-4" />
       <div className="flex flex-col items-start gap-5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-center">
         {images.map((img, i) => (

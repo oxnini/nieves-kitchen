@@ -132,7 +132,7 @@ export default function StickyStepCard({
   return (
     <div
       ref={rootRef}
-      className={`${positionClass} z-30`}
+      className={`${positionClass} z-30 print:hidden`}
       style={inModal ? undefined : { paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       <div className={inModal ? 'px-4 sm:px-6 pb-3' : 'mx-auto max-w-3xl px-4 sm:px-6 lg:px-0 pb-3 lg:pb-0'}>
