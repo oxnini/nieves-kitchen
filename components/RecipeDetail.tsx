@@ -35,6 +35,8 @@ import SupplementarySections from './recipe/SupplementarySections';
 import RecipeNotes from './recipe/RecipeNotes';
 import MyNotes from './recipe/MyNotes';
 import CookNext from './recipe/CookNext';
+import CookComments, { RatingLine } from './recipe/CookComments';
+import type { RecipeRatings } from '@/lib/ratings';
 import RecipeNav from './recipe/RecipeNav';
 import { CardPhoto } from './recipe/OpeningSheet';
 import HeaderActions from './recipe/HeaderActions';
@@ -83,12 +85,14 @@ interface RecipeDetailProps {
   pantry?: PantryPlate[];
   /** Dishes to go to next, worked out on the server (`relatedTo`). */
   related?: Related;
+  /** What cooks thought of it, read on the server (`getRatings`). */
+  ratings?: RecipeRatings | null;
   inModal?: boolean;
   /** For dev routes: force a starting mode. Defaults to 'read'. */
   initialMode?: 'read' | 'cook';
 }
 
-export default function RecipeDetail({ recipe, pantry = [], related, inModal = false, initialMode = 'read' }: RecipeDetailProps) {
+export default function RecipeDetail({ recipe, pantry = [], related, ratings, inModal = false, initialMode = 'read' }: RecipeDetailProps) {
   const [servings, setServings] = useState(() =>
     Math.min(MAX_SERVINGS, Math.max(MIN_SERVINGS, recipe.servings)),
   );
@@ -483,6 +487,7 @@ export default function RecipeDetail({ recipe, pantry = [], related, inModal = f
                     <HeroPlate recipe={recipe} className="md:hidden mt-6" aspect="aspect-[3/2]" underlay={inModal} />
 
                     <ServingFacts recipe={recipe} inModal={inModal} />
+                    <RatingLine ratings={ratings} />
 
                     {/* Actions. Start cooking is here and again before the
                         spread (CookModeEntry), where a cook who has read the
@@ -760,6 +765,8 @@ export default function RecipeDetail({ recipe, pantry = [], related, inModal = f
               <CookedButton recipe={recipe} />
             </div>
           )}
+
+          {!isCook && <CookComments ratings={ratings} />}
 
           {/* ── Cook next, then previous / next (read-mode only) ── */}
           {!isCook && <CookNext id={recipe.id} related={related} inModal={inModal} />}
