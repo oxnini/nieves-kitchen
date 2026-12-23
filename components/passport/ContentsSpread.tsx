@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { CULINARY_REGION_ORDER, type CulinaryRegion, type Recipe } from '@/lib/types';
+import { CULINARY_REGION_ORDER, type CulinaryRegion, type RecipeSummary } from '@/lib/types';
 import type { PassportSummary } from '@/lib/passport';
 import {
   recommendNextRecipes,
@@ -18,7 +18,7 @@ const BLUR_PLACEHOLDER =
 interface Props {
   summary: PassportSummary;
   spreads: SpreadDescriptor[];
-  recipes: Recipe[];
+  recipes: RecipeSummary[];
   onJumpToSpread: (spreadIndex: number) => void;
 }
 

@@ -1,4 +1,4 @@
-import type { Recipe } from './types';
+import type { RecipeSummary } from './types';
 
 /* One dish a day, the same for everybody, changing at midnight in London.
 
@@ -37,21 +37,21 @@ function hash(text: string): number {
   return h >>> 0;
 }
 
-const shuffled = (recipes: Recipe[], salt: string) =>
+const shuffled = (recipes: RecipeSummary[], salt: string) =>
   recipes
     .map((r) => ({ r, h: hash(salt + r.id) }))
     .sort((a, b) => a.h - b.h || a.r.id.localeCompare(b.r.id))
     .map(({ r }) => r);
 
-const servable = (recipes: Recipe[]) => recipes.filter((r) => r.category === 'main' && r.image);
+const servable = (recipes: RecipeSummary[]) => recipes.filter((r) => r.category === 'main' && r.image);
 
-export function tonight(recipes: Recipe[], date: Date): Recipe | null {
+export function tonight(recipes: RecipeSummary[], date: Date): RecipeSummary | null {
   const today = londonDay(date);
   const dishes = shuffled(servable(recipes), 'tonight:');
   if (dishes.length === 0 || Number.isNaN(today)) return null;
 
-  const joins = new Map<number, Recipe[]>();
-  const queue: Recipe[] = [];
+  const joins = new Map<number, RecipeSummary[]>();
+  const queue: RecipeSummary[] = [];
   for (const r of dishes) {
     const created = londonDay(new Date(r.createdAt));
     if (created > EPOCH && created <= today) joins.set(created, [...(joins.get(created) ?? []), r]);
@@ -62,7 +62,7 @@ export function tonight(recipes: Recipe[], date: Date): Recipe | null {
 
   const days = today - EPOCH;
   if (days < 0) return queue[((days % queue.length) + queue.length) % queue.length];
-  let served: Recipe | null = null;
+  let served: RecipeSummary | null = null;
   for (let day = EPOCH; day <= today; day++) {
     queue.push(...(joins.get(day) ?? []));
     served = queue.shift() ?? null;
@@ -76,7 +76,7 @@ export function tonight(recipes: Recipe[], date: Date): Recipe | null {
  * have been seen. It runs in its own order, starting from the first one seen,
  * so it does not simply read out the coming days.
  */
-export function dealAnother(recipes: Recipe[], seen: string[]): Recipe | null {
+export function dealAnother(recipes: RecipeSummary[], seen: string[]): RecipeSummary | null {
   const dishes = shuffled(servable(recipes), 'deal:');
   const start = dishes.findIndex((r) => r.id === seen[0]) + 1;
   return [...dishes.slice(start), ...dishes.slice(0, start)].find((r) => !seen.includes(r.id)) ?? null;

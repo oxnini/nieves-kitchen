@@ -2,6 +2,7 @@ import PantryShelf from '@/components/pantry/PantryShelf';
 import { landedPantryEntries } from '@/lib/pantry/landed';
 
 export const metadata = {
+  alternates: { canonical: '/pantry' },
   title: "The pantry · Nieves's Kitchen",
   description:
     'The ingredients I cook with most. Pick one to see what it does and every recipe that uses it.',

@@ -1,10 +1,10 @@
 import { Fragment } from 'react';
-import type { Recipe } from '@/lib/types';
+import type { RecipeSummary } from '@/lib/types';
 import { formatMinutes } from '@/lib/recipes/format';
 
 /** Place, time and difficulty with the terracotta dots RecipeCard uses, for
     the home sections that are not cards. */
-export default function MetaLine({ recipe, className = '' }: { recipe: Recipe; className?: string }) {
+export default function MetaLine({ recipe, className = '' }: { recipe: RecipeSummary; className?: string }) {
   const place = recipe.country ?? recipe.region;
   const items = [place, formatMinutes(recipe.time.total), recipe.difficulty].filter(Boolean);
   return (

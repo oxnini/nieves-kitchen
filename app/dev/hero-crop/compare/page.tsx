@@ -11,10 +11,10 @@ import { useEffect, useState } from 'react';
 const VARIANTS = ['a', 'b', 'c'] as const;
 type Variant = (typeof VARIANTS)[number];
 import RecipeDetail from '@/components/RecipeDetail';
-import { useRecipes } from '@/hooks/useRecipes';
+import { useFullRecipes } from '@/app/dev/useFullRecipes';
 
 export default function HeroCropComparePage() {
-  const { data: recipes } = useRecipes();
+  const { data: recipes } = useFullRecipes();
   const [slug, setSlug] = useState('');
   const [variant, setVariant] = useState<Variant>('a');
   // `?bare=1` hides the toggle, for the side-by-side frames in ../trio.

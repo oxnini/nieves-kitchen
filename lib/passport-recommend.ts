@@ -1,13 +1,13 @@
-import type { CulinaryRegion, Recipe } from './types';
+import type { CulinaryRegion, RecipeSummary } from './types';
 import type { PassportSummary } from './passport';
 
 /** A recipe with a definite place — the only kind recommendations reason about. */
-type PlacedRecipe = Recipe & { country: string; region: CulinaryRegion };
+type PlacedRecipe = RecipeSummary & { country: string; region: CulinaryRegion };
 
 export type RecommendationReason = 'new-region' | 'new-country' | 'revisit';
 
 export interface Recommendation {
-  recipe: Recipe;
+  recipe: RecipeSummary;
   reason: RecommendationReason;
 }
 
@@ -22,7 +22,7 @@ export interface Recommendation {
  * Deterministic: sorted by region → country → recipe title so reloads don't reshuffle.
  */
 export function recommendNextRecipes(
-  recipes: Recipe[],
+  recipes: RecipeSummary[],
   summary: PassportSummary,
   limit = 3,
 ): Recommendation[] {

@@ -8,7 +8,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createClient } from '@supabase/supabase-js';
 import { config } from 'dotenv';
-import { DbRecipeSchema } from '../lib/types';
+import { DbRecipeSchema } from '../lib/recipe-schema';
 import { inputToRow, needsRealPhoto, type RecipeInput, type RecipeRow } from '../data/recipes/_types';
 import { stampStatusForCountry } from './lib/stamp-coverage';
 import { PANTRY } from '../data/pantry';

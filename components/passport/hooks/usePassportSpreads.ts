@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import { CULINARY_REGION_ORDER, type CulinaryRegion, type Recipe } from '@/lib/types';
+import { CULINARY_REGION_ORDER, type CulinaryRegion, type RecipeSummary } from '@/lib/types';
 import type { PassportSummary } from '@/lib/passport';
 import { packRegion, type RegionSpread } from '@/lib/passport-pack';
 
@@ -13,7 +13,7 @@ export type SpreadDescriptor =
   | { kind: 'back-cover' };
 
 interface Input {
-  recipes: Recipe[];
+  recipes: RecipeSummary[];
   summary: PassportSummary;
 }
 

@@ -12,7 +12,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Clock, X } from 'lucide-react';
 import { useRecipes } from '@/hooks/useRecipes';
-import type { Recipe } from '@/lib/types';
+import type { RecipeSummary } from '@/lib/types';
 import {
   DEV_PANTRY, KIND_ORDER, pantryArt, PropheticSeal,
   type DevPantryEntry, type SealVariant,
@@ -142,7 +142,7 @@ function EtchedCard({ entry, seal, onOpen }: { entry: DevPantryEntry; seal: Seal
 function EntryOverlay({ entry, seal, recipes, onClose }: {
   entry: DevPantryEntry;
   seal: SealVariant;
-  recipes: Recipe[];
+  recipes: RecipeSummary[];
   onClose: () => void;
 }) {
   useEffect(() => {

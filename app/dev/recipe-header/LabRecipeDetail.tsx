@@ -748,7 +748,7 @@ export default function RecipeDetail({ recipe, inModal = false, initialMode = 'r
           )}
 
           {/* ── Previous / next (read-mode only) ── */}
-          {!isCook && <RecipeNav recipe={recipe} inModal={inModal} />}
+          {!isCook && <RecipeNav id={recipe.id} inModal={inModal} />}
         </motion.div>
       </div>
 

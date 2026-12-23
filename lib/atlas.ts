@@ -1,13 +1,13 @@
-import type { CulinaryRegion, Recipe } from './types';
+import type { CulinaryRegion, RecipeSummary } from './types';
 
 /** Recipe narrowed to the fields the atlas requires. */
-export type AtlasRecipe = Recipe & {
+export type AtlasRecipe = RecipeSummary & {
   country: string;
   region: CulinaryRegion;
   coordinates: { lat: number; lng: number };
 };
 
-export function hasPlace(r: Recipe): r is AtlasRecipe {
+export function hasPlace(r: RecipeSummary): r is AtlasRecipe {
   return r.country !== null && r.region !== null && r.coordinates !== null;
 }
 

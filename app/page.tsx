@@ -5,8 +5,19 @@ import CookSomethingNew from '@/components/home/CookSomethingNew';
 import FirstTimeShelf from '@/components/home/FirstTimeShelf';
 import WaysIn from '@/components/home/WaysIn';
 import { RuleDiamond } from '@/components/courtyard';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 import CatalogueBoundary from '@/components/CatalogueBoundary';
 import { landedPantryEntries } from '@/lib/pantry/landed';
+
+/** Tells Google the site's name, so results say it instead of the address. */
+const SITE_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  alternateName: 'Nieves Kitchen',
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+};
 
 /**
  * Home (spec 2026-09-25 §6, order from spec 2026-12-23): painted hero, the
@@ -18,12 +29,14 @@ import { landedPantryEntries } from '@/lib/pantry/landed';
  * in the HTML (audit F5). `builtAt` lets the browser notice when that HTML is
  * from before midnight (useToday).
  */
+export const metadata = { alternates: { canonical: '/' } };
 export const revalidate = 300; // = CATALOGUE_REVALIDATE (segment config must be a literal)
 
 export default function HomePage() {
   const builtAt = Date.now();
   return (
     <div className="pb-12">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }} />
       <PaintedHero />
       <CatalogueBoundary>
         <SentenceFinder builtAt={builtAt} />

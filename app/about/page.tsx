@@ -3,6 +3,7 @@ import { Button } from '@/components/courtyard';
 import { FullStoryDropdown } from './FullStoryDropdown';
 
 export const metadata = {
+  alternates: { canonical: '/about' },
   title: "About · Nieves's Kitchen",
   description: "Learn about the story behind Nieves's Kitchen, halal recipes from around the world.",
 };

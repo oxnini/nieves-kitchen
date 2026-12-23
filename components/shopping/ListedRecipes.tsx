@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Minus, Plus, X } from 'lucide-react';
 import { MAX_SERVINGS, MIN_SERVINGS, shoppingStore } from '@/hooks/useShoppingList';
-import type { Recipe } from '@/lib/types';
+import type { RecipeSummary } from '@/lib/types';
 
 const ROUND =
   'flex h-11 w-11 sm:h-[30px] sm:w-[30px] items-center justify-center rounded-full text-brown-dark hover:bg-parchment-dark transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-transparent';
@@ -13,7 +13,7 @@ export default function ListedRecipes({
   listed,
   onRemove,
 }: {
-  listed: { recipe: Recipe; servings: number }[];
+  listed: { recipe: RecipeSummary; servings: number }[];
   onRemove: (slug: string) => void;
 }) {
   return (

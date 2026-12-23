@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import type { Ingredient, Recipe, RecipeImage } from '@/lib/types';
 import type { PantryPlate } from '@/data/pantry';
+import type { Related } from '@/lib/recipes/related';
 import { Eyebrow } from '@/components/courtyard';
 import { useFavorites } from '@/hooks/useFavorites';
 import { useCookProgress } from '@/hooks/useCookProgress';
@@ -79,12 +80,14 @@ interface RecipeDetailProps {
   /** The recipe's featured ingredients that have landed in the pantry,
       resolved on the server (`landedPantryPlates`). */
   pantry?: PantryPlate[];
+  /** Dishes to go to next, worked out on the server (`relatedTo`). */
+  related?: Related;
   inModal?: boolean;
   /** For dev routes: force a starting mode. Defaults to 'read'. */
   initialMode?: 'read' | 'cook';
 }
 
-export default function RecipeDetail({ recipe, pantry = [], inModal = false, initialMode = 'read' }: RecipeDetailProps) {
+export default function RecipeDetail({ recipe, pantry = [], related, inModal = false, initialMode = 'read' }: RecipeDetailProps) {
   const [servings, setServings] = useState(() =>
     Math.min(MAX_SERVINGS, Math.max(MIN_SERVINGS, recipe.servings)),
   );
@@ -457,8 +460,10 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
           </div>
         )}
 
+        {/* Only the overlay rises in. The full page arrives as HTML, and an
+            entrance would hide the dish until the code had loaded. */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={inModal ? { opacity: 0, y: 20 } : false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         >
@@ -774,8 +779,8 @@ export default function RecipeDetail({ recipe, pantry = [], inModal = false, ini
           )}
 
           {/* ── Cook next, then previous / next (read-mode only) ── */}
-          {!isCook && <CookNext recipe={recipe} inModal={inModal} />}
-          {!isCook && <RecipeNav recipe={recipe} inModal={inModal} />}
+          {!isCook && <CookNext id={recipe.id} related={related} inModal={inModal} />}
+          {!isCook && <RecipeNav id={recipe.id} related={related} inModal={inModal} />}
         </motion.div>
       </div>
 

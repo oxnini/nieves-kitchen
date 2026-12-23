@@ -11,7 +11,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import RecipeCard from '@/components/RecipeCard';
-import { useRecipes } from '@/hooks/useRecipes';
+import { useFullRecipes } from '@/app/dev/useFullRecipes';
 
 const VARIANTS = ['a', 'b', 'c'] as const;
 const DESKTOP = { w: 1280, h: 1000 };
@@ -71,7 +71,7 @@ function Row({
 }
 
 export default function HeroTrioPage() {
-  const { data: recipes } = useRecipes();
+  const { data: recipes } = useFullRecipes();
   const [slug, setSlug] = useState('');
   const [labels, setLabels] = useState<Record<string, string>>({});
   // Busts the dev image optimizer's cache, as in ../compare.

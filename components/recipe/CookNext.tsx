@@ -3,8 +3,8 @@
 import { useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import type { Recipe } from '@/lib/types';
 import { cookNext } from '@/lib/cook-next';
+import type { Related } from '@/lib/recipes/related';
 import { formatMinutes } from '@/lib/recipes/format';
 import { useRecipes } from '@/hooks/useRecipes';
 import PhotoPending from './PhotoPending';
@@ -15,10 +15,13 @@ import PhotoPending from './PhotoPending';
  * Link, and on the full page a client navigation to a recipe would be caught
  * by the @modal intercept (see RecipeNav), so there it is a plain <a>. Phones
  * get ruled rows, from md three cards.
+ *
+ * `related` comes from the server with the page. Without it (the labs, or a
+ * failed read) the picks are worked out here once the catalogue is in.
  */
-export default function CookNext({ recipe, inModal = false }: { recipe: Recipe; inModal?: boolean }) {
+export default function CookNext({ id, related, inModal = false }: { id: string; related?: Related; inModal?: boolean }) {
   const { data: recipes } = useRecipes();
-  const picks = useMemo(() => (recipes ? cookNext(recipes, recipe.id) : []), [recipes, recipe.id]);
+  const picks = useMemo(() => related?.cookNext ?? (recipes ? cookNext(recipes, id) : []), [related, recipes, id]);
   if (picks.length === 0) return null;
 
   const Tag = inModal ? Link : 'a';

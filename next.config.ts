@@ -69,6 +69,11 @@ const nextConfig: NextConfig = {
         source: '/:path*',
         headers: securityHeaders,
       },
+      // The display face: the folder name changes when the files do.
+      {
+        source: '/fonts/v1/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
       // Dev only: /dev/hero-crop/trio frames the real recipe page side by side,
       // which DENY forbids even from the same origin. The last match wins, and
       // /dev 404s in production anyway.

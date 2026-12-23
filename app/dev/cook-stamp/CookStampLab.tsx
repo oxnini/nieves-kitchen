@@ -6,7 +6,7 @@ import { X } from 'lucide-react';
 import PaperTexture from '@/components/passport/PaperTexture';
 import SupplementarySections from '@/components/recipe/SupplementarySections';
 import StampsUnavailable from '@/components/StampsUnavailable';
-import { useRecipes } from '@/hooks/useRecipes';
+import { useFullRecipes } from '@/app/dev/useFullRecipes';
 import { setTheme, useIsSepia } from '@/hooks/useTheme';
 import type { CookTier } from '@/hooks/useLogCook';
 import type { ExplorerTitle } from '@/lib/passport';
@@ -369,7 +369,7 @@ export default function CookStampLab() {
   const sepia = useIsSepia();
   const [s, setS] = useState<Settings>(DEFAULTS);
   const [open, setOpen] = useState(true);
-  const { data: live = [] } = useRecipes();
+  const { data: live = [] } = useFullRecipes();
 
   const [cooks, setCooks] = useState<Date[]>([]);
   const [pending, setPending] = useState(false);

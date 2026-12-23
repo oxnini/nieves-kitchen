@@ -1,19 +1,19 @@
 import { fitsDiet } from '@/lib/filters';
-import type { CulinaryRegion, Recipe } from '@/lib/types';
+import type { CulinaryRegion, RecipeSummary } from '@/lib/types';
 
 /* Words that describe a dish rather than name it: "quick", "no meat",
    "Italian", "30 minutes". Keys are already normalised (lib/search/text). */
 
 export interface Concept {
   /** Shown as the reason a dish matched. User-facing. */
-  label: (r: Recipe) => string;
-  test: (r: Recipe) => boolean;
+  label: (r: RecipeSummary) => string;
+  test: (r: RecipeSummary) => boolean;
   /** Set when a dish can also match on the plain word, e.g. "breakfast". */
   orText?: boolean;
 }
 
 const concept = (label: string, test: Concept['test'], orText = false): Concept => ({ label: () => label, test, orText });
-const tag = (t: string) => (r: Recipe) => r.tags.includes(t);
+const tag = (t: string) => (r: RecipeSummary) => r.tags.includes(t);
 
 /** No meal-time field in the data, so the morning dishes are named here. */
 export const BREAKFAST = ['halal-full-english', 'french-toast', 'shakshuka', 'turkish-eggs', 'congee', 'talbina'];
@@ -34,7 +34,7 @@ const breakfast = concept('Good for breakfast', (r) => BREAKFAST.includes(r.id),
 
 /** Dishes holding any of a food group; the reason names the ingredient. */
 const holds = (food: RegExp): Concept => {
-  const find = (r: Recipe) => r.ingredients.flatMap((g) => g.items).map((i) => food.exec(i.name)?.[0]).find(Boolean);
+  const find = (r: RecipeSummary) => r.ingredients.flatMap((g) => g.items).map((i) => food.exec(i.name)?.[0]).find(Boolean);
   return { label: (r) => `Has ${find(r)}`, test: (r) => find(r) !== undefined };
 };
 const FISH = 'salmon|tuna|cod|haddock|sea bass|mackerel|sardines?|anchov(?:y|ies)|trout';

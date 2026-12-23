@@ -22,7 +22,7 @@ import { searchRecipes } from '@/lib/search/search';
 import { COLLECTIONS, collectionBySlug, type Collection } from '@/lib/collections';
 import { compareNewest } from '@/lib/recipes/newest';
 import { Button, Chip, Eyebrow } from '@/components/courtyard';
-import type { MealFilter, Recipe } from '@/lib/types';
+import type { MealFilter, RecipeSummary } from '@/lib/types';
 
 type SortOption = 'best' | 'newest' | 'title' | 'protein-desc' | 'time-asc' | 'calories-asc' | 'region';
 
@@ -85,7 +85,7 @@ function FilterChip({ label, onClear }: { label: string; onClear: () => void }) 
   );
 }
 
-function sortRecipes(recipes: Recipe[], sort: SortOption): Recipe[] {
+function sortRecipes(recipes: RecipeSummary[], sort: SortOption): RecipeSummary[] {
   const sorted = [...recipes];
   switch (sort) {
     case 'newest':
@@ -492,7 +492,7 @@ function RecipesPageInner() {
         <section aria-label="Recipes">
         <h2 className="sr-only">Recipes</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-11 lg:grid-cols-3">
-            {filteredRecipes.map((recipe: Recipe, index: number) => (
+            {filteredRecipes.map((recipe: RecipeSummary, index: number) => (
               <RecipeCard
                 key={recipe.id}
                 recipe={recipe}
@@ -517,7 +517,7 @@ function NothingFound({ query, collection, narrowed, withoutFilters, closest, le
   narrowed: boolean;
   /** How many dishes the search finds before the filters. */
   withoutFilters: number;
-  closest: Recipe[];
+  closest: RecipeSummary[];
   leftOut: string | null;
   onWiden: () => void;
   onClearSearch: () => void;

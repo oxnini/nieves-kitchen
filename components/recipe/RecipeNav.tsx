@@ -4,8 +4,8 @@ import { useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import type { Recipe } from '@/lib/types';
 import { recipeNav, type RecipeNeighbour } from '@/lib/recipe-nav';
+import type { DishCard, Related } from '@/lib/recipes/related';
 import { useRecipes } from '@/hooks/useRecipes';
 import { Eyebrow } from '@/components/courtyard';
 import { useModalScrollRef } from './ModalScrollContext';
@@ -23,9 +23,10 @@ import { useModalScrollRef } from './ModalScrollContext';
  * which would open the overlay on top of the page (the overlay's own "Open
  * full recipe" link is a plain <a> for the same reason).
  */
-export default function RecipeNav({ recipe, inModal = false }: { recipe: Recipe; inModal?: boolean }) {
+export default function RecipeNav({ id, related, inModal = false }: { id: string; related?: Related; inModal?: boolean }) {
   const { data: recipes } = useRecipes();
-  const nav = useMemo(() => (recipes ? recipeNav(recipes, recipe.id) : null), [recipes, recipe.id]);
+  // From the server with the page, or worked out here (see CookNext).
+  const nav = useMemo(() => related?.nav ?? (recipes ? recipeNav(recipes, id) : null), [related, recipes, id]);
   const router = useRouter();
   const ref = useRef<HTMLElement>(null);
   const modalScroll = useModalScrollRef();
@@ -33,7 +34,7 @@ export default function RecipeNav({ recipe, inModal = false }: { recipe: Recipe;
   // A new recipe in the same overlay starts at its top, as a page would.
   useEffect(() => {
     modalScroll?.current?.scrollTo({ top: 0 });
-  }, [recipe.id, modalScroll]);
+  }, [id, modalScroll]);
 
   useEffect(() => {
     if (!nav) return;
@@ -58,7 +59,7 @@ export default function RecipeNav({ recipe, inModal = false }: { recipe: Recipe;
 
   if (!nav) return null;
 
-  const side = (n: RecipeNeighbour, dir: 'prev' | 'next') => {
+  const side = (n: RecipeNeighbour<DishCard>, dir: 'prev' | 'next') => {
     const Tag = inModal ? Link : 'a';
     return (
     <Tag

@@ -1,10 +1,10 @@
 import { tagLabel } from '@/lib/filters';
-import type { Recipe } from '@/lib/types';
+import type { RecipeSummary } from '@/lib/types';
 import { ALIASES, CONCEPTS, DIET_CONCEPTS, LEFT_OUT, NATIONALITIES, NEVER_HERE, type Concept } from './concepts';
 import { distance, words } from './text';
 
 export interface SearchHit {
-  recipe: Recipe;
+  recipe: RecipeSummary;
   /** Why it matched, when the title does not already say so. User-facing. */
   why: string | null;
 }
@@ -14,14 +14,14 @@ export interface SearchResult {
   /** The search as it was read after fixing a typo, or null. */
   corrected: string | null;
   /** Near misses, only when there are no hits. */
-  closest: Recipe[];
+  closest: RecipeSummary[];
   /** Set when the search asked to leave out something no diet flag covers. Then
       there are no hits and no near misses: someone may have an allergy. */
   leftOut: string | null;
 }
 
 interface Doc {
-  recipe: Recipe;
+  recipe: RecipeSummary;
   title: string[];
   place: string[];
   tags: string[];
@@ -33,8 +33,8 @@ const FILLER = new Set(['a', 'an', 'and', 'the', 'of', 'for', 'with', 'in', 'to'
   // Every recipe here is, so it narrows nothing.
   'halal']);
 
-const docs = new WeakMap<Recipe, Doc>();
-function docOf(r: Recipe): Doc {
+const docs = new WeakMap<RecipeSummary, Doc>();
+function docOf(r: RecipeSummary): Doc {
   let d = docs.get(r);
   if (!d) {
     d = {
@@ -253,7 +253,7 @@ function nearest(word: string, vocabulary: Set<string>): string | null {
   return best;
 }
 
-export function searchRecipes(recipes: Recipe[], query: string): SearchResult {
+export function searchRecipes(recipes: RecipeSummary[], query: string): SearchResult {
   // A comma lists things, which matters after a "no".
   const asked = words(query.replace(/,(?!\d)/g, ' or '));
   const { rest: tokens, leftOut, negated } = readNegations(asked);
