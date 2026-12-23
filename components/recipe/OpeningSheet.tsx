@@ -7,11 +7,37 @@ import { useLinkStatus } from 'next/link';
 import { Eyebrow } from '@/components/courtyard';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import type { RecipeSummary } from '@/lib/types';
-import { factsOf } from '@/lib/recipes/header';
+import { attributionOf, factsOf } from '@/lib/recipes/header';
+import AttributionLine from './AttributionLine';
 import PhotoPending from './PhotoPending';
 
-/** Set on the stand-in, so RecipeModal can carry on from where it has got to. */
-export const OPENING_ATTR = 'data-opening-sheet';
+interface Slide { frames: Keyframe[]; timing: EffectTiming; startTime: CSSNumberish | null }
+
+/** The stand-in's slide and fade, read while it is still on the page. */
+export function readOpening(): { sheet: Slide | null; backdrop: Slide | null } | null {
+  if (typeof document === 'undefined') return null;
+  const sheet = document.querySelector<HTMLElement>('.opening-sheet');
+  if (!sheet) return null;
+  const slideOf = (el: Element | null, frames: Keyframe[]): Slide | null => {
+    const running = el?.getAnimations?.()[0];
+    const timing = running?.effect?.getTiming();
+    if (!running || !timing) return null; // reduced motion: already in place
+    return { frames, startTime: running.startTime, timing: { duration: timing.duration, easing: getComputedStyle(el!).animationTimingFunction } };
+  };
+  return {
+    sheet: slideOf(sheet, [{ transform: `translateY(${sheet.offsetHeight}px)` }, { transform: 'none' }]),
+    backdrop: slideOf(document.querySelector('.opening-backdrop'), [{ opacity: 0 }, { opacity: 1 }]),
+  };
+}
+
+/** Run the same slide on the real sheet, by the same clock: both are at the same
+    height at any moment, so it does not matter when one replaces the other. */
+export function followOpening(el: HTMLElement | null, slide: Slide | null): Animation | null {
+  if (!el || !slide) return null;
+  const a = el.animate(slide.frames, slide.timing);
+  if (slide.startTime !== null) a.startTime = slide.startTime;
+  return a;
+}
 
 let warmed = false;
 /** Fetch the recipe page's code once the list is idle, so a tap waits only for
@@ -57,13 +83,12 @@ function Sheet({ recipe }: { recipe: RecipeSummary }): ReactNode {
       style={{ touchAction: 'none' }}
     >
       <div className="opening-backdrop fixed inset-0 z-[60] bg-brown-dark/55" />
-      <div {...{ [OPENING_ATTR]: '' }} className="opening-sheet fixed inset-x-0 bottom-0 z-[70] h-[92dvh] overflow-hidden rounded-t-2xl border-t border-brown-light/20 bg-parchment px-4 pt-14">
+      <div data-opening-sheet="" className="opening-sheet fixed inset-x-0 bottom-0 z-[70] h-[92dvh] overflow-hidden rounded-t-2xl border-t border-brown-light/20 bg-parchment px-4 pt-14">
         {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
         <p className={`mt-2 text-balance font-heading font-normal leading-[1.15] tracking-[-0.02em] text-brown-dark ${recipe.name.length > 22 ? 'text-[1.9rem]' : 'text-[2.2rem]'}`}>
           {recipe.name}
         </p>
-        {/* The attribution's line: the list does not carry its words. */}
-        <div className="mt-2.5 h-6" />
+        <AttributionLine text={attributionOf(recipe)} />
         <div className="mt-6 flex border-t border-b border-t-teal border-b-line py-3">
           {factsOf(recipe).map(({ label, value }) => (
             <div key={label} className="mr-4 flex flex-col-reverse border-r border-line pr-4 last:mr-0 last:border-r-0 last:pr-0">

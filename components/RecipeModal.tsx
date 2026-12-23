@@ -1,13 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { animate, motion, useMotionValue, AnimatePresence } from 'framer-motion';
 import { X, Maximize2 } from 'lucide-react';
 import { ModalScrollContext } from './recipe/ModalScrollContext';
 import { useScrollLock } from '@/hooks/useScrollLock';
 import { useIsMobile } from '@/hooks/useIsMobile';
-import { OPENING_ATTR } from './recipe/OpeningSheet';
+import { followOpening, readOpening } from './recipe/OpeningSheet';
 import { useFocusTrap } from './passport/hooks/useFocusTrap';
 
 const TRANSITION = {
@@ -56,13 +56,20 @@ export default function RecipeModal({
   const isMobile = useIsMobile();
 
   // A tap on a card has usually raised a stand-in already (OpeningSheet). It is
-  // still on the page during this first render, so start from its height
-  // instead of sliding up a second time.
-  const [openingAt] = useState<number | null>(() => {
-    if (typeof document === 'undefined') return null;
-    const el = document.querySelector<HTMLElement>(`[${OPENING_ATTR}]`);
-    return el ? new DOMMatrix(getComputedStyle(el).transform).m42 : null;
-  });
+  // still on the page during this first render, so join its slide instead of
+  // sliding up a second time. Join it by its clock, not its position: by the
+  // time this sheet is painted the stand-in has moved on, and starting from
+  // where it was made the sheet drop back and climb again.
+  const [opening] = useState(readOpening);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (!opening) return;
+    const joined = [
+      followOpening(dialogRef.current, opening.sheet),
+      followOpening(backdropRef.current, opening.backdrop),
+    ];
+    return () => joined.forEach((a) => a?.cancel());
+  }, [opening]);
 
   // Escape is handled below (it must close via the router), so the trap only
   // keeps Tab inside.
@@ -84,11 +91,13 @@ export default function RecipeModal({
   // Focus the close button on open.
   useEffect(() => {
     previousActiveRef.current = document.activeElement as HTMLElement | null;
-    closeButtonRef.current?.focus();
+    // preventScroll: the sheet may still be below the screen, and Safari would
+    // scroll to bring the button into view.
+    closeButtonRef.current?.focus({ preventScroll: true });
     return () => {
       const prev = previousActiveRef.current;
       if (prev && document.contains(prev)) {
-        prev.focus();
+        prev.focus({ preventScroll: true });
       } else {
         document.body.focus();
       }
@@ -182,7 +191,8 @@ export default function RecipeModal({
       <AnimatePresence>
         <motion.div
           key="backdrop"
-          initial={{ opacity: openingAt === null ? 0 : 1 }}
+          ref={backdropRef}
+          initial={{ opacity: opening ? 1 : 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={TRANSITION}
@@ -239,7 +249,7 @@ export default function RecipeModal({
           aria-modal="true"
           aria-label="Recipe detail"
           variants={MOBILE_VARIANTS}
-          initial={openingAt === null ? 'initial' : { y: openingAt }}
+          initial={opening ? 'animate' : 'initial'}
           animate="animate"
           exit="exit"
           transition={TRANSITION}
