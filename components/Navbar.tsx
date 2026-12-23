@@ -95,7 +95,7 @@ export default function Navbar() {
         onBlurCapture={() => setFocusWithin(false)}
         data-clear={clear ? 'true' : undefined}
         className={`fixed top-0 inset-x-0 z-50 transition-[transform,background-color,box-shadow] duration-300 ease-out motion-reduce:transition-none ${
-          clear ? 'bg-transparent' : 'bg-surface/95 backdrop-blur shadow-[0_1px_0_var(--color-line)]'
+          clear ? 'bg-transparent' : 'bg-surface shadow-[0_1px_0_var(--color-line)]'
         } ${hidden ? '-translate-y-full' : 'translate-y-0'}`}
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
@@ -253,12 +253,18 @@ function useOverHero(active: boolean) {
     update();
     // On a client navigation to '/', the hero can mount a frame after this.
     const raf = requestAnimationFrame(update);
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    // At most once a frame: phones send several scroll events in one.
+    let frame = 0;
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(() => { frame = 0; update(); });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
     };
   }, [active]);
   return over;

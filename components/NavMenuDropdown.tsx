@@ -123,6 +123,9 @@ export default function NavMenuDropdown({ open, onClose, triggerRef }: Props) {
               <Link
                 ref={i === 0 ? firstRowRef : undefined}
                 href={href}
+                // The closed menu is on screen (transparent), so without this
+                // every page on the site loads behind the one being read.
+                prefetch={open ? null : false}
                 onClick={onClose}
                 role="menuitem"
                 aria-current={isActive ? 'page' : undefined}

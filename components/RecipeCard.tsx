@@ -8,9 +8,7 @@ import { Ribbon } from './NavIcons';
 import type { RecipeSummary } from '@/lib/types';
 import { formatMinutes } from '@/lib/recipes/format';
 import PhotoPending from './recipe/PhotoPending';
-
-const BLUR_PLACEHOLDER =
-  'data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABwAQCdASoEAAMAA4BaJZgCdAFAAAD+4IMuyfRjna8O7m69a2dq2PrsAAA=';
+import OpeningSheet from './recipe/OpeningSheet';
 
 interface RecipeCardProps {
   recipe: RecipeSummary;
@@ -85,8 +83,6 @@ export default function RecipeCard({ recipe, isFavorited = false, isCooked = fal
             : `(max-width: 639px) ${row ? '120px' : '100vw'}, (max-width: 1023px) 50vw, 33vw`
           }
           priority={priority || featured}
-          placeholder="blur"
-          blurDataURL={BLUR_PLACEHOLDER}
           className="object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.03]"
         /> : <PhotoPending />}
         {isCooked && (
@@ -153,6 +149,7 @@ export default function RecipeCard({ recipe, isFavorited = false, isCooked = fal
           </p>
         )}
       </div>
+      <OpeningSheet recipe={recipe} />
     </Link>
   );
 }

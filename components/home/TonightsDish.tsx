@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/courtyard';
+import OpeningSheet from '@/components/recipe/OpeningSheet';
 import { useRecipes } from '@/hooks/useRecipes';
 import { dealAnother, londonWeekday, tonight } from '@/lib/tonight';
 import MetaLine from './MetaLine';
@@ -89,6 +90,7 @@ export default function TonightsDish({ builtAt }: { builtAt: number }) {
           {warm && next && next.id !== dish.id && (
             <Image src={next.image} alt="" fill sizes={SIZES} loading="eager" className="invisible" />
           )}
+          <OpeningSheet recipe={dish} />
         </Link>
 
         <div className="flex flex-col border-t border-brown-dark pt-3.5 md:col-span-6">
@@ -105,6 +107,7 @@ export default function TonightsDish({ builtAt }: { builtAt: number }) {
             <h3 className={`mt-2 line-clamp-3 font-heading font-normal ${dish.name.length > 48 ? 'text-[1.35rem]' : 'text-[1.65rem]'} leading-[1.12] tracking-[-0.01em] text-brown-dark text-balance md:text-[clamp(1.65rem,3.2vw,2.6rem)]`}>
               <Link href={href} className="transition-colors hover:text-teal focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal">
                 {dish.name}
+                <OpeningSheet recipe={dish} />
               </Link>
             </h3>
             <MetaLine recipe={dish} className="mt-3 text-[14px]" />
@@ -115,7 +118,7 @@ export default function TonightsDish({ builtAt }: { builtAt: number }) {
             )}
           </div>
           <div className="mt-5 flex flex-wrap gap-3 md:mt-auto md:pt-5">
-            <Button variant="primary" className="max-md:min-h-11" href={href} aria-label={`Cook this: ${dish.name}`}>Cook this</Button>
+            <Button variant="primary" className="max-md:min-h-11" href={href} aria-label={`Cook this: ${dish.name}`}>Cook this<OpeningSheet recipe={dish} /></Button>
             {next && next.id !== dish.id && (
               <span onPointerEnter={() => setWarm(true)} onFocus={() => setWarm(true)}>
                 <Button variant="secondary" className="max-md:min-h-11" onClick={deal}>Show me another</Button>

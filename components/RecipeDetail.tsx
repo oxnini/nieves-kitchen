@@ -36,6 +36,7 @@ import RecipeNotes from './recipe/RecipeNotes';
 import MyNotes from './recipe/MyNotes';
 import CookNext from './recipe/CookNext';
 import RecipeNav from './recipe/RecipeNav';
+import { CardPhoto } from './recipe/OpeningSheet';
 import HeaderActions from './recipe/HeaderActions';
 import JumpBar, { type JumpTarget } from './recipe/JumpBar';
 import AddToShoppingList from './shopping/AddToShoppingList';
@@ -51,7 +52,7 @@ import { MarginGallery, BandGallery } from './recipe/RecipeImageGallery';
 import RecipeImageLightbox from './recipe/RecipeImageLightbox';
 import PhotoPending from './recipe/PhotoPending';
 import { useGalleryPlacement } from './recipe/useGalleryPlacement';
-import { formatMinutes } from '@/lib/recipes/format';
+import { attributionOf, factsOf } from '@/lib/recipes/header';
 
 const MIN_SERVINGS = 1;
 const MAX_SERVINGS = 24;
@@ -111,14 +112,7 @@ export default function RecipeDetail({ recipe, pantry = [], related, inModal = f
 
   // Italic line under the title: the recipe's attribution, then what it riffs
   // on (e.g. "A Nieves's Kitchen take · Inspired by Turkey, Mexico").
-  const attributionText = [
-    recipe.attribution?.trim() || null,
-    recipe.inspiredBy && recipe.inspiredBy.length > 0
-      ? `Inspired by ${recipe.inspiredBy.join(', ')}`
-      : null,
-  ]
-    .filter(Boolean)
-    .join(' · ');
+  const attributionText = attributionOf(recipe);
 
   // The title shares the header with the plate from md, so it runs a step
   // smaller than a full-width title, and a step smaller again when long. The
@@ -128,14 +122,7 @@ export default function RecipeDetail({ recipe, pantry = [], related, inModal = f
     ? (inModal ? 'text-[clamp(1.9rem,2.8vw,2.2rem)]' : 'text-[clamp(2rem,3vw,2.6rem)]')
     : (inModal ? 'text-[clamp(2.2rem,3.4vw,2.7rem)]' : 'text-[clamp(2.4rem,4vw,3.4rem)]');
 
-  const facts: { label: string; value: string }[] = [
-    { label: 'Total', value: formatMinutes(recipe.time.total) },
-    { label: 'Active', value: formatMinutes(recipe.time.active) },
-    ...(recipe.time.resting && recipe.time.resting > 0
-      ? [{ label: 'Rest', value: formatMinutes(recipe.time.resting) }]
-      : []),
-    { label: 'Difficulty', value: recipe.difficulty },
-  ];
+  const facts = factsOf(recipe);
 
   // Step ticks are scoped to the mode: what you check off in cook mode stays
   // in cook mode, so closing it leaves the read-mode instruction list as you
@@ -460,13 +447,9 @@ export default function RecipeDetail({ recipe, pantry = [], related, inModal = f
           </div>
         )}
 
-        {/* Only the overlay rises in. The full page arrives as HTML, and an
-            entrance would hide the dish until the code had loaded. */}
-        <motion.div
-          initial={inModal ? { opacity: 0, y: 20 } : false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        >
+        {/* No entrance of its own: the overlay's sheet already slides in, and a
+            second one inside it made phones redraw the whole recipe. */}
+        <div>
           {/* ── Read-mode hero + editorial intro ── */}
           <AnimatePresence initial={false} mode="wait">
             {!isCook && (
@@ -497,7 +480,7 @@ export default function RecipeDetail({ recipe, pantry = [], related, inModal = f
 
                     {/* Phone plate: the photo keeps its place right after the
                         facts row. From md it sits in the right column. */}
-                    <HeroPlate recipe={recipe} className="md:hidden mt-6" aspect="aspect-[3/2]" />
+                    <HeroPlate recipe={recipe} className="md:hidden mt-6" aspect="aspect-[3/2]" underlay={inModal} />
 
                     <ServingFacts recipe={recipe} inModal={inModal} />
 
@@ -781,7 +764,7 @@ export default function RecipeDetail({ recipe, pantry = [], related, inModal = f
           {/* ── Cook next, then previous / next (read-mode only) ── */}
           {!isCook && <CookNext id={recipe.id} related={related} inModal={inModal} />}
           {!isCook && <RecipeNav id={recipe.id} related={related} inModal={inModal} />}
-        </motion.div>
+        </div>
       </div>
 
       {/* Overlay: the step card sticks to the foot of the sheet's scroll.
@@ -846,20 +829,23 @@ function Segmented<T extends string>({ label, options, value, onChange }: {
  * desktop in the header's right column at 4:3), each hidden at the other's
  * breakpoint; both carry `priority` and the same `sizes`, so one download.
  */
-function HeroPlate({ recipe, className = '', aspect }: { recipe: Recipe; className?: string; aspect: string }) {
+function HeroPlate({ recipe, className = '', aspect, underlay = false }: { recipe: Recipe; className?: string; aspect: string; underlay?: boolean }) {
   const caption = recipe.quote?.trim();
   return (
     <figure className={`${className} print:hidden`}>
       <div className={`relative ${aspect} rounded-[3px] overflow-hidden bg-parchment-dark`}>
         {recipe.image ? (
-          <Image
-            src={recipe.image}
-            alt={recipe.name}
-            fill
-            sizes={PLATE_SIZES}
-            priority
-            className="object-cover"
-          />
+          <>
+            {underlay && <CardPhoto src={recipe.image} />}
+            <Image
+              src={recipe.image}
+              alt={recipe.name}
+              fill
+              sizes={PLATE_SIZES}
+              priority
+              className="object-cover"
+            />
+          </>
         ) : (
           <PhotoPending size="hero" />
         )}

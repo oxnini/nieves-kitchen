@@ -943,14 +943,22 @@ time,
 [data-theme="sepia"] .hero-dusk { display: block; }
 [data-theme="sepia"] .hero-day { display: none; }
 
-/* The painting's bottom edge: a plain fade to transparent, so it melts into
-   the frosted ground below. 90px by day, 340px at night. */
-.hero-fade {
-  --fade: 90px;
-  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
+/* The painting's bottom edge melts into the frosted ground below: 90px by day,
+   340px at night. By day that ground is within a shade or two of the plain page
+   colour, so a page-colour gradient over the painting does it; a mask (night)
+   makes phones redraw the whole painting off screen on every scrolled frame. */
+.hero-fade::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 90px;
+  background: linear-gradient(to bottom, transparent, var(--color-parchment));
 }
-[data-theme="sepia"] .hero-fade { --fade: 340px; }
+[data-theme="sepia"] .hero-fade::after { content: none; }
+[data-theme="sepia"] .hero-fade {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 340px), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 340px), transparent);
+}
 
 /* A page-colour mist at the top of the hero, so the clear navbar reads over
    the painting. It eases out on smoothstep stops (1 - t^2(3 - 2t) at eighths)
@@ -988,7 +996,10 @@ nav[data-clear="true"] svg {
 /* The frosted site background (components/SiteGround.tsx, spec 2026-09-25
    §6.3): a tiny pre-blurred copy of the hero painting behind every page,
    stretched by the browser. Saturation and brightness are baked into the
-   files; only strength (opacity) and a page-colour tint stay here. By day
+   files; only strength (opacity) stays here. One layer on purpose: the page
+   colour that used to be laid over it is multiplied into the opacity (day
+   0.22 x 0.2, night 0.4 x 0.35), which looks the same and saves phones
+   blending a second page-sized layer. By day
    the day painting scrolls with the page, stretched down its whole height;
    at night the dusk painting stays still behind the content. */
 .site-ground { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
@@ -996,11 +1007,18 @@ nav[data-clear="true"] svg {
 [data-theme="sepia"] .site-ground-day { display: none; }
 [data-theme="sepia"] .site-ground-night { display: block; }
 .site-ground-paint { position: absolute; inset: 0; background-size: cover; background-position: center; background-repeat: no-repeat; }
-.site-ground-day .site-ground-paint { background-image: url(/home/frost/frost-day.webp); opacity: 0.22; }
-.site-ground-night .site-ground-paint { background-image: url(/home/frost/frost-dusk.webp); opacity: 0.4; }
-.site-ground-tint { position: absolute; inset: 0; background-color: var(--color-parchment); }
-.site-ground-day .site-ground-tint { opacity: 0.8; }
-.site-ground-night .site-ground-tint { opacity: 0.65; }
+.site-ground-day .site-ground-paint { background-image: url(/home/frost/frost-day.webp); opacity: 0.044; }
+.site-ground-night .site-ground-paint { background-image: url(/home/frost/frost-dusk.webp); opacity: 0.14; }
+
+/* Phones: the sheet that rises the moment a recipe is tapped
+   (components/recipe/OpeningSheet.tsx). Timing matches RecipeModal's. */
+.opening-backdrop { animation: opening-fade 250ms cubic-bezier(0.25, 0.1, 0.25, 1) both; }
+.opening-sheet { animation: opening-rise 250ms cubic-bezier(0.25, 0.1, 0.25, 1) both; }
+@keyframes opening-fade { from { opacity: 0; } }
+@keyframes opening-rise { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .opening-backdrop, .opening-sheet { animation: none; }
+}
 
 /* ── Print: a recipe page ─────────────────────────────────────────────────
    Title, facts, ingredients at the servings showing, method and notes, ink on
