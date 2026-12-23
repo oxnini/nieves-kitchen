@@ -23,6 +23,8 @@ interface RecipeCardProps {
       calories and protein, two lines about the dish) instead of a
       full-width card. Spec §7, audit F11. */
   listOnPhone?: boolean;
+  /** For a grid four across at `lg`: calories leave the meta line there. */
+  hideCalories?: boolean;
   /** Why a search found this dish, when the title does not say. */
   why?: string | null;
 }
@@ -33,7 +35,7 @@ function MetaDot() {
   return <span aria-hidden="true" className="inline-block h-1 w-1 shrink-0 rotate-45 bg-terracotta" />;
 }
 
-export default function RecipeCard({ recipe, isFavorited = false, isCooked = false, featured = false, priority = false, listOnPhone = false, why }: RecipeCardProps) {
+export default function RecipeCard({ recipe, isFavorited = false, isCooked = false, featured = false, priority = false, listOnPhone = false, hideCalories = false, why }: RecipeCardProps) {
   // The travel signal: the country that earns the stamp, or the culinary
   // region for origin-less dishes.
   const place = recipe.country ?? recipe.region;
@@ -112,7 +114,7 @@ export default function RecipeCard({ recipe, isFavorited = false, isCooked = fal
               </Fragment>
             ))}
           </span>
-          <span className={`nums-tabular shrink-0 text-brown-medium/90 ${row ? 'hidden sm:inline' : ''}`}>{recipe.nutrition.calories} cal</span>
+          <span className={`nums-tabular shrink-0 text-brown-medium/90 ${row ? 'hidden sm:inline' : ''} ${hideCalories ? 'lg:hidden' : ''}`}>{recipe.nutrition.calories} cal</span>
           {row && (isCooked || isFavorited) && (
             <span className="flex shrink-0 items-center gap-2 sm:hidden">
               {isCooked && (

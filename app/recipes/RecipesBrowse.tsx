@@ -53,6 +53,7 @@ type FilterChipData = { key: string; label: string; onClear: () => void };
    editorial titles stay in lib/collections for the shelf header. "Travels"
    is excluded below since it links out to /atlas, not a filter here. */
 const COLLECTION_CHIP_LABEL: Record<string, string> = {
+  'first-time': 'First time cooking',
   'high-protein': 'High protein',
   sides: 'Sides',
   sweets: 'Sweets & bakes',

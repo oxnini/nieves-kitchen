@@ -67,6 +67,7 @@ const CHIP_ACTIVE_TEAL =
    chip labels and the active fill live here; the long titles stay in
    lib/collections for the shelf headers. */
 const COLLECTION_CHIP_LABEL: Record<string, string> = {
+  'first-time': 'First time cooking',
   'high-protein': 'High protein',
   sides: 'Sides',
   sweets: 'Sweets & bakes',
@@ -74,6 +75,7 @@ const COLLECTION_CHIP_LABEL: Record<string, string> = {
   sunnah: 'From the Prophet’s ﷺ table',
 };
 const COLLECTION_CHIP_ACTIVE: Record<string, string> = {
+  'first-time': 'bg-teal text-parchment border border-teal',
   'high-protein': 'bg-terracotta text-parchment border border-terracotta',
   sides: 'bg-sage text-brown-dark border border-sage',
   // Ink fill, pale paper text: the palette has no third accent to spare.
