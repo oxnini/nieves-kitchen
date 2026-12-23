@@ -75,6 +75,7 @@ const Turnstile = dynamic(() => import('@marsidev/react-turnstile').then((m) => 
 
 /** The database client, fetched on demand: most visitors have no session and
     never need it (it is the largest library on the site). */
+const loadAnonymous = () => import('@/lib/supabase/anonymous');
 const loadClient = () => import('@/lib/supabase/client').then((m) => m.createClient());
 
 /** Whether this browser holds a Supabase session. @supabase/ssr keeps it in
@@ -166,6 +167,9 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     hostRef.current = el;
     setHost(el);
     startVerifying();
+    // Fetched while Cloudflare thinks, not after it. A failure is reported by
+    // the real call in handleCaptchaSuccess.
+    void Promise.all([loadClient(), loadAnonymous()]).catch(() => {});
   }, [status, startVerifying]);
 
   const release = useCallback((el: HTMLElement) => {
@@ -178,20 +182,30 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   }, []);
 
   const handleCaptchaSuccess = useCallback(async (token: string) => {
-    const session = await Promise.all([loadClient(), import('@/lib/supabase/anonymous')])
+    const signedIn = await Promise.all([loadClient(), loadAnonymous()])
       .then(([supabase, { ensureAnonymousSession }]) => ensureAnonymousSession(supabase, token))
       .catch((error: unknown) => {
         console.error('Anonymous sign-in failed:', error);
         return null;
       });
-    if (session) {
+    if (signedIn) {
+      // Seconds old, so their journal is empty: no need to ask.
+      if (signedIn.isNew) queryClient.setQueryData(['passport-stamps'], []);
+      // The widget is about to go. If the cook ticked its box, focus is inside
+      // its frame, so bring it back to the page before the frame disappears.
+      const slot = hostRef.current;
+      if (slot?.contains(document.activeElement)) {
+        slot.tabIndex = -1;
+        slot.focus({ preventScroll: true });
+        slot.blur();
+      }
       setStatus('ready');
       setFailure(null);
       setAwaitingHuman(false);
     } else {
       fail('sign-in-failed');
     }
-  }, [fail]);
+  }, [fail, queryClient]);
 
   // Surface captcha failures. Without these, a domain/hostname mismatch (e.g.
   // loading the dev server over a LAN IP that isn't in the Turnstile widget's
