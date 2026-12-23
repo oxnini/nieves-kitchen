@@ -33,7 +33,7 @@ const recipe: RecipeInput = {
     {
       heading: 'To finish',
       items: [
-        { name: 'green beans (up to 350g), trimmed if fresh; frozen also works', amount: 300, unit: 'g' },
+        { name: 'green beans, trimmed if fresh; frozen also works', amount: 200, unit: 'g' },
         { name: 'plain pitted green olives in brine, drained and halved if large', amount: 40, unit: 'g' },
         { name: 'fresh coriander leaves and tender stems, a small handful, chopped', amount: 0, unit: '' },
         { name: 'squeeze of fresh lemon juice (optional)', amount: 0, unit: '' },
@@ -67,7 +67,7 @@ const recipe: RecipeInput = {
     },
   ],
 
-  nutrition: { calories: 740, protein: 60, carbs: 20, fat: 45 },
+  nutrition: { calories: 725, protein: 59, carbs: 17, fat: 45 },
   flavorProfile: { sweet: 1, salty: 3, sour: 1, bitter: 0, umami: 3, spicy: 2 },
 
   isVegetarian: false,

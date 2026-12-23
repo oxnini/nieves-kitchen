@@ -19,7 +19,7 @@ const method: string[][] = [
     'Season the tops and do not press again.',
     'Char the spring onion strips in the beef fat alongside, turning once or twice.',
     'After 2 to 2 and a half minutes, when the edges are deep brown, scrape up, flip and season.',
-    'Top each with a mozzarella crisp, melty side down. Cook for one more minute. Lift the onions out.',
+    'Top each with a mozzarella crisp, melty side down. Cook for one more minute, until no pink is left. Lift the onions out.',
   ],
   [
     'Spread the sauce on both cut faces.',

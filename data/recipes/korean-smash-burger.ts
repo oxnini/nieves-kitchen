@@ -76,7 +76,7 @@ const recipe: RecipeInput = {
         'Season the tops with salt and pepper, and do not press again. A second smash later on is what dries a burger out.',
         'Lay the spring onion strips in the beef fat alongside and turn them once or twice as they soften and char in spots.',
         'After 2 to 2 and a half minutes the edges will be deep brown and frilly. Scrape underneath firmly with a stiff metal spatula, hard enough that the whole crust comes up with the patty, and flip. Season the seared side too.',
-        'Lay a mozzarella crisp on each patty, melty side down onto the beef, crisp side up. Give it one more minute: the hot patty softens the underside of the crisp while the top stays brittle, so you get melt and crunch in a single layer. Lift the spring onions out.',
+        'Lay a mozzarella crisp on each patty, melty side down onto the beef, crisp side up. Give it one more minute: the hot patty softens the underside of the crisp while the top stays brittle, so you get melt and crunch in a single layer. Cut into the thickest part of one patty to check: minced beef should have no pink left, so give both another 30 seconds if it does. Lift the spring onions out.',
       ],
     },
     {
