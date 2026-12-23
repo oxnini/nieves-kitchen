@@ -1,6 +1,6 @@
 import { tagLabel } from '@/lib/filters';
 import type { Recipe } from '@/lib/types';
-import { ALIASES, CONCEPTS, NATIONALITIES, type Concept } from './concepts';
+import { ALIASES, CONCEPTS, DIET_CONCEPTS, LEFT_OUT, NATIONALITIES, NEVER_HERE, type Concept } from './concepts';
 import { distance, words } from './text';
 
 export interface SearchHit {
@@ -15,6 +15,9 @@ export interface SearchResult {
   corrected: string | null;
   /** Near misses, only when there are no hits. */
   closest: Recipe[];
+  /** Set when the search asked to leave out something no diet flag covers. Then
+      there are no hits and no near misses: someone may have an allergy. */
+  leftOut: string | null;
 }
 
 interface Doc {
@@ -39,7 +42,11 @@ function docOf(r: Recipe): Doc {
       title: [...words(r.name), ...words(ALIASES[r.id] ?? '')],
       place: words([r.country, r.region, ...(r.influences ?? [])].filter(Boolean).join(' ')),
       tags: words(r.tags.map(tagLabel).join(' ')),
-      ingredients: r.ingredients.flatMap((g) => g.items.map((i) => ({ name: i.name, words: words(i.name) }))),
+      ingredients: r.ingredients.flatMap((g) => g.items.map((i) => ({
+        name: i.name,
+        // "garlic cloves, finely minced" is not mince.
+        words: words(i.name.replace(/,[^,(]*\bminced\b[^,(]*/gi, '')),
+      }))),
     };
     docs.set(r, d);
   }
@@ -48,11 +55,17 @@ function docOf(r: Recipe): Doc {
 
 /** One thing the cook asked for; `score` is 0 when the dish does not have it. */
 interface Term {
+  /** A diet: must hold, whatever else about the dish fits. */
+  strict?: boolean;
   match: (d: Doc) => { score: number; why: string | null };
 }
 
 // Short words must match whole, so "ham" cannot find "hamburger".
-const starts = (word: string, q: string) => word === q || (q.length >= 4 && word.startsWith(q));
+const starts = (word: string, q: string) => word === q || (q.length >= 4 && word.startsWith(q) && OTHER_FOOD[word] !== q);
+/** Words that begin with a different food. */
+const OTHER_FOOD: Record<string, string> = {
+  lemongrass: 'lemon', cornflour: 'corn', buttermilk: 'butter', butternut: 'butter', peppercorn: 'pepper', peppermint: 'pepper', breadcrumb: 'bread',
+};
 
 function textMatch(d: Doc, q: string): { score: number; why: string | null } {
   if (d.title.includes(q)) return { score: 100, why: null };
@@ -61,13 +74,18 @@ function textMatch(d: Doc, q: string): { score: number; why: string | null } {
   if (d.tags.some((w) => starts(w, q))) return { score: 40, why: d.recipe.tags.map(tagLabel).find((t) => words(t).some((w) => starts(w, q))) ?? null };
   const exact = d.ingredients.find((i) => i.words.includes(q));
   const hit = exact ?? d.ingredients.find((i) => i.words.some((w) => starts(w, q)));
-  return hit ? { score: exact ? 20 : 10, why: hasLine(hit.name) } : { score: 0, why: null };
+  return hit ? { score: exact ? 20 : 10, why: hasLine(hit.name, q) } : { score: 0, why: null };
 }
 
-/* Alternatives are written "or, for the air fryer: neutral oil": name the
-   ingredient, not the lead-in. */
-const hasLine = (ingredient: string) =>
-  `Has ${ingredient.replace(/^(?:or|and)\b(?:[^:]*:)?\s*/i, '').split(/[,(]/)[0].trim()}`;
+/* Names the ingredient up to its first comma or bracket, plus the part that was
+   searched for when that lies further on: "sugar (or honey)". Alternatives are
+   written "or, for the air fryer: neutral oil", so the lead-in goes. */
+function hasLine(ingredient: string, q: string): string {
+  const [first, ...rest] = ingredient.replace(/^(?:or|and)\b(?:[^:]*:)?\s*/i, '').split(/[,()]/).map((c) => c.trim()).filter(Boolean);
+  const holds = (c: string) => q.includes(' ') ? ` ${words(c).join(' ')} `.includes(` ${q} `) : words(c).some((w) => starts(w, q));
+  const later = holds(first) ? undefined : rest.find(holds);
+  return `Has ${first}${later ? ` (${later})` : ''}`;
+}
 
 /** The whole search as one run of words in the title or a single ingredient,
     so "sweet potato" is a potato and not a dessert with potato in it. */
@@ -75,13 +93,14 @@ function phraseMatch(d: Doc, phrase: string): { score: number; why: string | nul
   const within = (ws: string[]) => ` ${ws.join(' ')} `.includes(` ${phrase} `);
   if (within(d.title)) return { score: 300, why: null };
   const hit = d.ingredients.find((i) => within(i.words));
-  return hit ? { score: 150, why: hasLine(hit.name) } : null;
+  return hit ? { score: 150, why: hasLine(hit.name, phrase) } : null;
 }
 
 const textTerm = (q: string): Term => ({ match: (d) => textMatch(d, q) });
 
 function conceptTerm(c: Concept, q: string): Term {
   return {
+    strict: DIET_CONCEPTS.has(c),
     match: (d) => {
       // The word in the dish's own name counts only for loose concepts: a
       // "vegetarian" search must never trust a title over the diet flag.
@@ -108,6 +127,68 @@ function timeTerm(minutes: number): Term {
 
 const CONCEPT_KEYS = new Map<string, string>();
 for (const key of [...Object.keys(CONCEPTS), ...Object.keys(NATIONALITIES)]) CONCEPT_KEYS.set(words(key).join(' '), key);
+
+const NEGATION = new Set(['no', 'not', 'non', 'nothing', 'without', 'minus', 'except', 'excluding', 'exclude', 'avoid', 'avoiding', 'cant', 'cannot', 'dont', 'allergic', 'hate']);
+const AFTER = new Set(['free', 'allergy', 'allergic', 'intolerant', 'intolerance']);
+/** Between the "no" and the food: "can't have any", "allergic to". */
+const LINK = new Set(['to', 'from', 'with', 'have', 'eat', 'like', 'any', 'a', 'an', 'the', 'of', 'too', 'much', 'added', 'want', 'cook', 'contain', 'containing', 'i']);
+const LESS = /^(egg|nut|dairy|gluten|sugar|wheat|meat|milk|onion|garlic|flour)less$/;
+const isNegation = (w: string) => NEGATION.has(w) || (w.length >= 5 && w.startsWith('wit') && distance(w, 'without') <= 2);
+
+/**
+ * Takes "no X", "X free", "allergic to X" out of the search. What a diet flag
+ * covers becomes that diet; anything else is `leftOut`, and the search stops:
+ * matching ingredient names would miss the egg in the noodles.
+ */
+function readNegations(tokens: string[]): { rest: string[]; leftOut: string | null; negated: boolean } {
+  const rest: string[] = [];
+  let leftOut: string | null = null;
+  let negated = false;
+  const exclude = (x: string) => {
+    negated = true;
+    if (NEVER_HERE.has(x)) return;
+    if (x in LEFT_OUT) rest.push(...LEFT_OUT[x].split(' '));
+    else leftOut ??= x;
+  };
+  /** From the first food after a "no", and on through "or Y", "and Z". */
+  const excludeFrom = (start: number): number => {
+    let i = start;
+    while (LINK.has(tokens[i])) i++;
+    if (i >= tokens.length) return i;
+    exclude(tokens[i]);
+    i++;
+    while (/^(or|nor|and)$/.test(tokens[i] ?? '') && tokens[i + 1]) {
+      const next = tokens[i + 1];
+      // "no meat and quick": the second half asks for something.
+      if (isNegation(next) || AFTER.has(tokens[i + 2]) || (CONCEPT_KEYS.has(next) && !/^(nut|fish|shellfish|seafood)$/.test(next))) break;
+      exclude(next);
+      i += 2;
+    }
+    return i;
+  };
+
+  for (let i = 0; i < tokens.length; ) {
+    const [a, b] = [tokens[i], tokens[i + 1]];
+    if (isNegation(a)) i = excludeFrom(i + 1);
+    else if (a === 'free' && b === 'from') i = excludeFrom(i + 2);
+    else if (LESS.test(a)) {
+      exclude(LESS.exec(a)![1]);
+      i++;
+    } else if (AFTER.has(b) && !(b === 'free' && tokens[i + 2] === 'range')) {
+      if (b === 'free' && tokens[i + 2] === 'from') {
+        rest.push(a);
+        i++;
+      } else {
+        exclude(a);
+        i += 2;
+      }
+    } else {
+      if (a !== 'free') rest.push(a);
+      i++;
+    }
+  }
+  return { rest, leftOut, negated };
+}
 
 function read(tokens: string[], vocabulary: Set<string>): { terms: Term[]; fixes: Map<string, string> } {
   const terms: Term[] = [];
@@ -173,13 +254,16 @@ function nearest(word: string, vocabulary: Set<string>): string | null {
 }
 
 export function searchRecipes(recipes: Recipe[], query: string): SearchResult {
-  const tokens = words(query);
-  const everything = { hits: recipes.map((recipe) => ({ recipe, why: null })), corrected: null, closest: [] };
-  if (tokens.length === 0) return query.trim() ? { hits: [], corrected: null, closest: [] } : everything;
+  // A comma lists things, which matters after a "no".
+  const asked = words(query.replace(/,(?!\d)/g, ' or '));
+  const { rest: tokens, leftOut, negated } = readNegations(asked);
+  const everything = { hits: recipes.map((recipe) => ({ recipe, why: null })), corrected: null, closest: [], leftOut: null };
+  if (leftOut) return { hits: [], corrected: null, closest: [], leftOut };
+  if (tokens.length === 0) return query.trim() && !negated ? { hits: [], corrected: null, closest: [], leftOut: null } : everything;
 
   const all = recipes.map(docOf);
   const vocabulary = new Set<string>();
-  for (const d of all) for (const w of [...d.title, ...d.place, ...d.tags, ...d.ingredients.flatMap((i) => i.words)]) if (/^[a-z]{3,}$/.test(w)) vocabulary.add(w);
+  for (const d of all) for (const w of [...d.title, ...d.place, ...d.tags, ...d.ingredients.flatMap((i) => words(i.name.split(/[,(]/)[0]))]) if (/^[a-z]{3,}$/.test(w)) vocabulary.add(w);
   for (const key of CONCEPT_KEYS.keys()) if (!key.includes(' ')) vocabulary.add(key);
 
   const { terms, fixes } = read(tokens, vocabulary);
@@ -192,10 +276,12 @@ export function searchRecipes(recipes: Recipe[], query: string): SearchResult {
 
   const phrase = tokens.join(' ');
   const scored = all.map((d) => {
-    const whole = tokens.length > 1 ? phraseMatch(d, phrase) : null;
+    const fits = terms.every((t) => !t.strict || t.match(d).score > 0);
+    const whole = tokens.length > 1 && !negated && fits ? phraseMatch(d, phrase) : null;
     const matches = terms.map((t) => t.match(d)).filter((m) => m.score > 0);
     return {
       recipe: d.recipe,
+      fits,
       complete: whole !== null || matches.length === terms.length,
       matched: whole ? terms.length : matches.length,
       score: matches.reduce((n, m) => n + m.score, whole?.score ?? 0),
@@ -208,6 +294,7 @@ export function searchRecipes(recipes: Recipe[], query: string): SearchResult {
   return {
     hits: hits.map(({ recipe, why }) => ({ recipe, why })),
     corrected: null,
-    closest: hits.length ? [] : scored.filter((s) => s.matched > 0).slice(0, 6).map((s) => s.recipe),
+    closest: hits.length ? [] : scored.filter((s) => s.fits && s.matched > 0).slice(0, 6).map((s) => s.recipe),
+    leftOut: null,
   };
 }

@@ -297,9 +297,9 @@ interface Need extends Omit<Named, 'size' | 'counted'> {
   toServe: boolean;
 }
 
-function needsOf(name: string, amount: number, unit: string, scale: number): Need[] {
+function needsOf(name: string, amount: number, unit: string, scale: number, inOptionalGroup = false): Need[] {
   if (NOT_SHOPPING.some((p) => p.test(name))) return [];
-  const optional = /\boptional\b/i.test(name);
+  const optional = inOptionalGroup || /\boptional\b/i.test(name);
   const several = amount === 0 && SEVERAL.find(([p]) => p.test(name));
   if (several) {
     return several[1].flatMap((n) => needsOf(n, 0, '', scale).map((need) => ({ ...need, optional })));
@@ -403,7 +403,7 @@ function labelFor(needs: Need[], parts: AmountPart[]): string {
   const longest = labels.reduce((a, b) => (b.length > a.length ? b : a));
   const agree = labels.every((l) => singular(l) === singular(longest));
   const canonical = needs.find((n) => n.canonical)?.canonical;
-  let label = !agree && canonical ? canonical : longest;
+  let label = canonical && (!agree || /\bcubes?$/.test(longest)) ? canonical : longest;
   if (labels.some((l) => /\bhalal\b/i.test(l)) && !/\bhalal\b/i.test(label)) label = `halal ${label}`;
   const count = parts.reduce((n, p) => (['', 'large', 'medium', 'small'].includes(p.kind) ? n + p.amount : n), 0);
   if (count > 1 && PIECES.test(label)) label += /(chili|tomato|potato)$/.test(label) ? 'es' : 's';
@@ -426,8 +426,10 @@ export function buildShoppingList(entries: ShoppingEntry[], catalogue: Recipe[])
     if (!recipe) continue;
     const scale = servings / (recipe.servings || servings);
     for (const group of recipe.ingredients) {
+      // Not "To finish (protein optional)", which is only partly so.
+      const optionalGroup = /^optional\b|\(optional\)$/i.test(group.heading?.trim() ?? '');
       for (const ing of group.items) {
-        for (const need of needsOf(ing.name, ing.amount, ing.unit, scale)) {
+        for (const need of needsOf(ing.name, ing.amount, ing.unit, scale, optionalGroup)) {
           const line = wanted.get(need.key)
             ?? { needs: [] as Need[], parts: [] as AmountPart[], recipes: new Map<string, string>() };
           line.needs.push(need);

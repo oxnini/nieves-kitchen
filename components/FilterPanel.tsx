@@ -42,6 +42,8 @@ interface FilterPanelProps {
   /** The dishes these filters narrow (after any search or collection), so every
       count is the number the page would show. Defaults to the catalogue. */
   pool?: Recipe[];
+  /** The dishes before any collection narrows them, for the collection counts. */
+  searched?: Recipe[];
   /**
    * 'fab'    — floating action button (used in the mobile map chrome band).
    * 'chip'   — the last chip in the `/recipes` collection row: the same pill
@@ -98,7 +100,7 @@ const SCALE_LABEL =
 const SUBSECTION_LABEL =
   'text-[13px] font-medium text-brown-medium';
 
-export default function FilterPanel({ filters, onChange, activeFilterCount, pool, variant = 'fab' }: FilterPanelProps) {
+export default function FilterPanel({ filters, onChange, activeFilterCount, pool, searched, variant = 'fab' }: FilterPanelProps) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -136,7 +138,7 @@ export default function FilterPanel({ filters, onChange, activeFilterCount, pool
   const showing = applyFilters(dishes, filters).length;
   const onList = pathname === '/recipes';
   const collectionSize = (c: Collection) => {
-    const from = onList ? applyFilters(allRecipes, filters) : allRecipes;
+    const from = onList ? applyFilters(searched ?? allRecipes, filters) : allRecipes;
     return from.filter(c.includes ?? ((r) => r.country !== null)).length;
   };
 

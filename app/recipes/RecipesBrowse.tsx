@@ -139,6 +139,8 @@ function RecipesPageInner() {
   }, [focusParam]);
 
   const commitSearch = useCallback((value: string) => {
+    // A recipe opened over the list has its own address; leave that alone.
+    if (window.location.pathname !== '/recipes') return;
     replaceParams((p) => {
       if (value.trim()) p.set('q', value.trim());
       else p.delete('q');
@@ -151,8 +153,19 @@ function RecipesPageInner() {
   const handleSearchChange = useCallback((value: string) => {
     setSearchInput(value);
     if (debounceRef.current) clearTimeout(debounceRef.current);
-    debounceRef.current = setTimeout(() => commitSearch(value), 200);
+    debounceRef.current = setTimeout(() => {
+      debounceRef.current = null;
+      commitSearch(value);
+    }, 200);
   }, [commitSearch]);
+  /* A card clicked before the pause is up: write the search first, or the late
+     write lands in the middle of opening the recipe and cancels it. */
+  const flushSearch = () => {
+    if (!debounceRef.current) return;
+    clearTimeout(debounceRef.current);
+    debounceRef.current = null;
+    commitSearch(searchInput);
+  };
   useEffect(() => () => { if (debounceRef.current) clearTimeout(debounceRef.current); }, []);
 
   const clearSearch = useCallback(() => {
@@ -175,12 +188,14 @@ function RecipesPageInner() {
   /* ── Search → country → collection → filters → sort ── */
   const search = useMemo(() => searchRecipes(recipes, searchQuery), [recipes, searchQuery]);
   const why = useMemo(() => new Map(search.hits.map(h => [h.recipe.id, h.why])), [search]);
-  const pool = useMemo(() => {
-    let result = search.hits.map(h => h.recipe);
-    if (activeCountry) result = result.filter(r => r.country === activeCountry);
-    if (activeCollection?.includes) result = result.filter(activeCollection.includes);
-    return result;
-  }, [search, activeCountry, activeCollection]);
+  const searched = useMemo(() => {
+    const found = search.hits.map(h => h.recipe);
+    return activeCountry ? found.filter(r => r.country === activeCountry) : found;
+  }, [search, activeCountry]);
+  const pool = useMemo(
+    () => (activeCollection?.includes ? searched.filter(activeCollection.includes) : searched),
+    [searched, activeCollection],
+  );
   const filteredRecipes = useMemo(() => sortRecipes(applyFilters(pool, filters), sort), [pool, filters, sort]);
 
   const activeFilterCount = countActiveFilters(filters);
@@ -271,12 +286,13 @@ function RecipesPageInner() {
       onChange={setFilters}
       activeFilterCount={activeFilterCount}
       pool={pool}
+      searched={searched}
       variant="chip"
     />
   );
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-8 pt-5 pb-10 sm:pt-7 sm:pb-14">
+    <div onClickCapture={flushSearch} className="max-w-6xl mx-auto px-4 sm:px-8 pt-5 pb-10 sm:pt-7 sm:pb-14">
       {/* ── Editorial header ── */}
       <header className="max-w-3xl">
         <Eyebrow tone="terracotta">The Catalogue &middot; Nieves&#39;s Kitchen</Eyebrow>
@@ -466,6 +482,7 @@ function RecipesPageInner() {
           narrowed={activeFilterCount > 0 || activeCountry !== null}
           withoutFilters={search.hits.length}
           closest={search.closest}
+          leftOut={search.leftOut}
           onWiden={widen}
           onClearSearch={clearSearch}
         />
@@ -494,13 +511,14 @@ function RecipesPageInner() {
 }
 
 /** Nothing on the list: say why, and leave a way forward. */
-function NothingFound({ query, collection, narrowed, withoutFilters, closest, onWiden, onClearSearch }: {
+function NothingFound({ query, collection, narrowed, withoutFilters, closest, leftOut, onWiden, onClearSearch }: {
   query: string | null;
   collection: Collection | null;
   narrowed: boolean;
   /** How many dishes the search finds before the filters. */
   withoutFilters: number;
   closest: Recipe[];
+  leftOut: string | null;
   onWiden: () => void;
   onClearSearch: () => void;
 }) {
@@ -512,6 +530,9 @@ function NothingFound({ query, collection, narrowed, withoutFilters, closest, on
   if (emptyCollection) {
     title = collection.emptyCopy ?? 'Nothing here yet';
     note = collection.meanwhile?.emptyNote ?? null;
+  } else if (leftOut) {
+    title = `Search can’t leave out “${leftOut}” yet`;
+    note = 'It can find vegetarian, vegan, gluten-free and dairy-free dishes. For anything else, please check each recipe’s ingredients.';
   } else if (hiddenByFilters) {
     title = `No recipes for “${query}” with these filters`;
     note = `Without them there ${withoutFilters === 1 ? 'is 1' : `are ${withoutFilters}`}.`;

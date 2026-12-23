@@ -9,7 +9,7 @@ const method: string[][] = [
     'Slice the spring onions, whites and greens apart. Chop the garlic. Mix the cornflour with water, if using.',
   ],
   [
-    'Wok on high about 1 minute, 2 tablespoons of oil, then the eggs. Wait 5 seconds, then fold slowly.',
+    'Wok on high about 1 minute (never a non-stick pan empty), 2 tablespoons of oil, then the eggs. Wait 5 seconds, fold slowly.',
     'After about 30 seconds, about three-quarters cooked, tip back into the bowl.',
   ],
   [

@@ -32,10 +32,30 @@ const light = concept('Under 500 kcal', (r) => r.nutrition.calories <= 500 && r.
 const feast = concept('Weekend feast', tag('weekend feast'));
 const breakfast = concept('Good for breakfast', (r) => BREAKFAST.includes(r.id), true);
 
+/** Dishes holding any of a food group; the reason names the ingredient. */
+const holds = (food: RegExp): Concept => {
+  const find = (r: Recipe) => r.ingredients.flatMap((g) => g.items).map((i) => food.exec(i.name)?.[0]).find(Boolean);
+  return { label: (r) => `Has ${find(r)}`, test: (r) => find(r) !== undefined };
+};
+const FISH = 'salmon|tuna|cod|haddock|sea bass|mackerel|sardines?|anchov(?:y|ies)|trout';
+const SHELLFISH = 'prawns?|shrimps?|squid|crab|mussels?|clams?|lobster|scallops?';
+
 const region = (...regions: CulinaryRegion[]): Concept => ({
   label: (r) => r.region ?? '',
   test: (r) => r.region !== null && regions.includes(r.region),
 });
+
+/** Diets come from checked flags. Nothing may stand in for one of these. */
+export const DIET_CONCEPTS = new Set([vegetarian, vegan, glutenFree, dairyFree]);
+
+/** What "no X" may be read as. Anything missing here cannot be left out. */
+export const LEFT_OUT: Record<string, string> = {
+  meat: 'vegetarian',
+  dairy: 'dairy free', milk: 'dairy free', lactose: 'dairy free', cheese: 'dairy free', butter: 'dairy free', cream: 'dairy free', yogurt: 'dairy free',
+  gluten: 'gluten free', wheat: 'gluten free',
+};
+/** Never in any recipe here, so leaving them out changes nothing. */
+export const NEVER_HERE = new Set(['pork', 'ham', 'lard', 'alcohol', 'wine', 'beer']);
 
 export const CONCEPTS: Record<string, Concept> = {
   quick, fast: quick, speedy: quick, weeknight: quick,
@@ -57,6 +77,11 @@ export const CONCEPTS: Record<string, Concept> = {
   cheap, budget: cheap,
   healthy: light, light, 'low calorie': light,
   feast, weekend: feast,
+  // Coconut and chestnut mushrooms are not nuts.
+  nut: holds(/\b(?:peanuts?|pecans?|hazelnuts?|pistachios?|almonds?|cashews?|walnuts?)\b/i),
+  fish: holds(new RegExp(`\\b(?:${FISH}|fish sauce)\\b`, 'i')),
+  shellfish: holds(new RegExp(`\\b(?:${SHELLFISH}|oyster sauce)\\b`, 'i')),
+  seafood: holds(new RegExp(`\\b(?:${FISH}|${SHELLFISH})\\b`, 'i')),
   baking: concept('Baking', tag('baking')), bake: concept('Baking', tag('baking')),
   fusion: concept('Fusion', (r) => r.isFusion || r.tags.includes('fusion')),
   asian: region('East Asia', 'Southeast Asia', 'South Asia'),
@@ -79,7 +104,7 @@ export const NATIONALITIES: Record<string, string> = {
 
 /** Everyday names for a dish the title does not use. */
 export const ALIASES: Record<string, string> = {
-  'beef-doner': 'kebab shawarma',
+  'beef-doner': 'kebab shawarma', 'halal-full-english': 'bacon',
   'chicken-gyros': 'kebab shawarma wrap',
   'hainanese-chicken-rice': 'singapore',
   'golden-tofu-soba-bowl': 'buddha bowl',

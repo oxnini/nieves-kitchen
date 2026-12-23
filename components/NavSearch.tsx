@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -140,10 +141,10 @@ export default function NavSearch({ iconClass }: { iconClass: string }) {
         onClick={() => {
           if (open) close();
           else {
-            setOpen(true);
-            // iOS opens the keyboard only for a focus inside the tap itself,
-            // and the field is always mounted, just hidden.
-            requestAnimationFrame(() => phoneFieldRef.current?.focus());
+            // iOS opens the keyboard only for a focus inside the tap itself, so
+            // the field has to be on screen before this handler ends.
+            flushSync(() => setOpen(true));
+            phoneFieldRef.current?.focus();
           }
         }}
         className={`${iconClass} sm:hidden`}
@@ -169,7 +170,9 @@ export default function NavSearch({ iconClass }: { iconClass: string }) {
                 ? `${total} ${total === 1 ? 'recipe' : 'recipes'}`
                 : rows.length > 0
                   ? `Nothing for “${typed}” yet. These come closest.`
-                  : `Nothing for “${typed}” yet. Try an ingredient or a country.`}
+                  : result.leftOut
+                    ? `Search can’t leave out “${result.leftOut}” yet. Please check each recipe’s ingredients.`
+                    : `Nothing for “${typed}” yet. Try an ingredient or a country.`}
         </p>
 
         <ul id={listId} role="listbox" aria-label="Recipes" className="mt-1">

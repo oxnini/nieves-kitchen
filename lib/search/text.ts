@@ -29,8 +29,19 @@ function singular(w: string): string {
   return w.slice(0, -1);
 }
 
+/** "1.5 hours", "1½ hours", "1 hour 30 minutes" and "half an hour" as minutes,
+    while the punctuation that tells them apart is still there. */
+function readTimes(t: string): string {
+  return t
+    .replace(/(\d+)?\s*½/g, (_, n) => `${n ?? 0}.5`)
+    .replace(/\bhalf an hour\b/g, '30 min')
+    .replace(/\ban hour\b/g, '60 min')
+    .replace(/\b(\d+)[.,](\d+)\s*(?:h|hrs?|hours?)\b/g, (_, a, b) => `${Math.round(Number(`${a}.${b}`) * 60)} min`)
+    .replace(/\b(\d+)\s*(?:h|hrs?|hours?)\s*(?:and\s*)?(\d+)\s*(?:m|mins?|minutes?)\b/g, (_, h, m) => `${Number(h) * 60 + Number(m)} min`);
+}
+
 export function normalise(text: string): string {
-  let t = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  let t = readTimes(text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase())
     .replace(/ı/g, 'i').replace(/ł/g, 'l').replace(/ø/g, 'o').replace(/['’]/g, '')
     .replace(/[^a-z0-9]+/g, ' ').trim();
   for (const [re, to] of PHRASES) t = t.replace(re, to);

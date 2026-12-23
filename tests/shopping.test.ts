@@ -141,3 +141,16 @@ test('plain text to send holds groups and own items', () => {
   const groups = buildShoppingList([{ slug: 'a', servings: 2 }], [dish('a', [one('carrots', 2)])]);
   assert.equal(listAsText(groups, ['kitchen roll'], 'metric'), 'Vegetables, fruit and herbs\n- Carrots: 2\n\nYour own items\n- kitchen roll');
 });
+
+test('an ingredient under an optional heading is optional', () => {
+  const lines = (slug: string) => buildShoppingList([{ slug, servings: 2 }], catalogue()).flatMap((g) => g.lines);
+  const label = (slug: string, re: RegExp) => lines(slug).find((l) => re.test(l.label));
+  assert.ok(label('potato-corn-soup-grilled-cheese', /chorizo/i)?.optional);
+  assert.ok(label('thai-green-curry', /tofu/i)?.optional);
+  assert.ok(!label('spaghetti-aglio-e-olio', /garlic/i)?.optional);
+});
+
+test('stock is bought as stock, whatever it is made up from', () => {
+  const lines = buildShoppingList([{ slug: 'beef-cottage-pie', servings: 4 }], catalogue()).flatMap((g) => g.lines);
+  assert.ok(!lines.some((l) => /cube/i.test(l.label) && /ml/.test(JSON.stringify(l))));
+});

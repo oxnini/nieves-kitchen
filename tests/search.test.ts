@@ -100,3 +100,61 @@ test('the reason names the ingredient, never a stray "or" or "and"', () => {
     for (const h of searchRecipes(all, q).hits) assert.doesNotMatch(h.why ?? '', /Has (or|and)\b/, `${q}: ${h.why}`);
   }
 });
+
+/* Someone with an allergy may be reading, so a search that says "no X" either
+   follows a checked diet flag or admits it cannot do it. Never a dish. */
+test('leaving out something the diet flags do not cover finds nothing, and says so', () => {
+  for (const q of ['no sesame', 'no soy', 'no onion', 'no sugar', 'no avocado', 'not egg', 'not chicken', 'no egg', 'no eggs', 'without egg',
+    'egg free', 'egg-free', 'eggless', 'free from egg', 'peanut free', 'no peanuts', 'no nuts', 'nut free', 'nut allergy', 'allergic to nuts',
+    'no prawns', 'no fish', "can't have nuts", 'don’t like fish', 'nothing with sesame', 'withot egg', 'no dairy or egg', 'no dairy, egg', 'no meat and nuts',
+    'quick no egg', 'chicken without sesame', 'non spicy', 'minus the onion', 'sugar free']) {
+    const r = searchRecipes(all, q);
+    assert.deepEqual([r.hits.length, r.closest.length], [0, 0], `${q}: ${r.hits[0]?.recipe.id ?? r.closest[0]?.id}`);
+    assert.ok(r.leftOut, q);
+  }
+});
+
+test('leaving out meat, dairy or gluten follows the diet flags', () => {
+  const ok = { veg: (r: (typeof all)[number]) => r.isVegetarian || r.isVegan, gf: (r: (typeof all)[number]) => r.isGlutenFree, df: (r: (typeof all)[number]) => r.isDairyFree || r.isVegan };
+  const cases: [string, (keyof typeof ok)[]][] = [
+    ['no meat', ['veg']], ['meat-free', ['veg']], ['meatless', ['veg']], ['no dairy', ['df']], ['free from dairy', ['df']], ['lactose free', ['df']], ['no milk', ['df']],
+    ["can't have gluten", ['gf']], ['gluten intolerant', ['gf']], ['no gluten', ['gf']], ['no meat or dairy', ['veg', 'df']], ['quick no dairy', ['df']], ['gluten free sauce', ['gf']],
+  ];
+  for (const [q, flags] of cases) {
+    const r = searchRecipes(all, q);
+    assert.ok(r.hits.length > 0 || r.closest.length > 0, q);
+    for (const x of [...r.hits.map((h) => h.recipe), ...r.closest]) for (const f of flags) assert.ok(ok[f](x), `${q}: ${x.id}`);
+  }
+  assert.equal(searchRecipes(all, "can't have gluten").corrected, null);
+  assert.equal(find('no pork').length, all.length);
+  // Near misses keep to the diet too.
+  for (const r of searchRecipes(all, 'vegan xylofone').closest) assert.ok(r.isVegan, r.id);
+  assert.ok(searchRecipes(all, 'free range chicken').hits.length >= 0 && searchRecipes(all, 'free range chicken').leftOut === null);
+});
+
+test('food groups find the dishes that hold them', () => {
+  const nuts = find('nuts');
+  for (const id of ['congee', 'kung-pao-chicken', 'prawn-summer-rolls', 'banana-bread', 'french-toast', 'talbina']) assert.ok(nuts.includes(id), id);
+  assert.ok(!nuts.includes('thai-green-curry'), 'coconut is not a nut here');
+  assert.ok(find('shellfish').includes('gambas-al-ajillo') && find('seafood').includes('yam-talay'));
+  assert.ok(find('fish').includes('salmon-rice-bowl') && find('seafood').includes('salmon-rice-bowl'));
+});
+
+test('times are read whole', () => {
+  const longest = (q: string) => Math.max(...searchRecipes(all, q).hits.map((h) => h.recipe.time.total));
+  assert.ok(longest('1.5 hours') <= 90 && longest('1½ hours') <= 90 && longest('1 hour 30 minutes') <= 90 && longest('1 hour 30 minutes') > 60);
+  assert.ok(longest('2.5 hours') <= 150 && longest('half an hour') <= 30 && longest('an hour') <= 60);
+});
+
+test('the reason shows the word that was searched for', () => {
+  const why = (q: string, id: string) => searchRecipes(all, q).hits.find((h) => h.recipe.id === id)?.why;
+  assert.match(why('honey', 'shakshuka') ?? '', /honey/);
+  assert.match(why('banana', 'french-toast') ?? '', /banana/);
+});
+
+test('a word is not found inside a different food', () => {
+  assert.ok(find('bacon').includes('halal-full-english') && !find('bacon').includes('prawn-summer-rolls'));
+  assert.doesNotMatch(searchRecipes(all, 'lemon').hits.map((h) => h.why).join(), /lemongrass/);
+  assert.doesNotMatch(searchRecipes(all, 'mince').hits.map((h) => h.why).join(), /garlic/i);
+  assert.ok(find('lemongrass').length > 0);
+});

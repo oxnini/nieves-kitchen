@@ -10,7 +10,7 @@ const method: string[][] = [
     'Prep the aromatics, chilies and coriander. Mix the soys, sugar, pepper and MSG. Thaw and dry the peas.',
   ],
   [
-    'Heat the wok on high about 1 minute, add 2 tablespoons of oil until just smoking, then one egg.',
+    'Wok on high about 1 minute (never a non-stick pan empty), 2 tablespoons of oil until just smoking, then one egg.',
     'Baste the white for about 30 seconds, then leave until lacy, 1 to 2 minutes in all. Salt. Repeat.',
     'Keep the eggs uncovered. For set yolks, cover the wok for the last 30 seconds.',
   ],

@@ -103,3 +103,11 @@ test('food-safety instructions survive', () => {
     for (const rule of RULES) if (rule.test(full) && !rule.test(short)) bad.push(`${at}: lost ${rule}`);
   assert.deepEqual(bad, []);
 });
+
+test('a warning not to heat an empty non-stick pan is kept', () => {
+  for (const r of catalogue()) {
+    r.instructions.forEach((g, gi) => g.items.forEach((step, i) => {
+      if (/heat it empty/i.test(JSON.stringify(step))) assert.match(shortMethod(r.id)![gi][i], /non-stick/, `${r.id} ${gi + 1}.${i + 1}`);
+    }));
+  }
+});
