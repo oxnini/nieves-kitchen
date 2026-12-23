@@ -18,6 +18,9 @@ const tag = (t: string) => (r: RecipeSummary) => r.tags.includes(t);
 /** No meal-time field in the data, so the morning dishes are named here. */
 export const BREAKFAST = ['halal-full-english', 'french-toast', 'shakshuka', 'turkish-eggs', 'congee', 'talbina'];
 
+/** Dishes whose method gives an air fryer way to cook the main part. */
+export const AIR_FRYER = ['air-fryer-gochujang-chicken', 'harissa-chicken-cutlets-sweet-potatoes', 'chicken-katsu', 'crispy-chili-beef', 'golden-tofu-soba-bowl', 'honey-soy-salmon'];
+
 const quick = concept('Quick', (r) => r.time.total <= 30 || r.tags.includes('quick'));
 const vegetarian = concept('Vegetarian', (r) => fitsDiet(r, 'vegetarian'));
 const vegan = concept('Vegan', (r) => r.isVegan);
@@ -39,6 +42,8 @@ const holds = (food: RegExp): Concept => {
 };
 const FISH = 'salmon|tuna|cod|haddock|sea bass|mackerel|sardines?|anchov(?:y|ies)|trout';
 const SHELLFISH = 'prawns?|shrimps?|squid|crab|mussels?|clams?|lobster|scallops?';
+
+const CHEESE = /\b(?:cheese|mozzarella|cheddar|halloumi|parmesan|feta)\b/i;
 
 const region = (...regions: CulinaryRegion[]): Concept => ({
   label: (r) => r.region ?? '',
@@ -82,6 +87,8 @@ export const CONCEPTS: Record<string, Concept> = {
   fish: holds(new RegExp(`\\b(?:${FISH}|fish sauce)\\b`, 'i')),
   shellfish: holds(new RegExp(`\\b(?:${SHELLFISH}|oyster sauce)\\b`, 'i')),
   seafood: holds(new RegExp(`\\b(?:${FISH}|${SHELLFISH})\\b`, 'i')),
+  cheese: holds(CHEESE), cheesy: holds(CHEESE),
+  'air fryer': concept('Works in an air fryer', (r) => AIR_FRYER.includes(r.id)),
   baking: concept('Baking', tag('baking')), bake: concept('Baking', tag('baking')),
   fusion: concept('Fusion', (r) => r.isFusion || r.tags.includes('fusion')),
   asian: region('East Asia', 'Southeast Asia', 'South Asia'),
@@ -101,6 +108,10 @@ export const NATIONALITIES: Record<string, string> = {
   persian: 'Iran', iranian: 'Iran', egyptian: 'Egypt', somali: 'Somalia', ethiopian: 'Ethiopia', indonesian: 'Indonesia',
   pakistani: 'Pakistan', portuguese: 'Portugal', german: 'Germany', brazilian: 'Brazil', uk: 'United Kingdom',
 };
+
+/** Real foods no recipe here has yet, one or two letters from a word that is
+    here. Never "corrected": chickpeas are not a misspelt chicken, nor pears peas. */
+export const NOT_A_TYPO = new Set(['chickpea', 'pear']);
 
 /** Everyday names for a dish the title does not use. */
 export const ALIASES: Record<string, string> = {

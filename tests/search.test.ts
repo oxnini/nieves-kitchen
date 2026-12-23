@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { AIR_FRYER } from '../lib/search/concepts';
 import { searchRecipes } from '../lib/search/search';
 import { catalogue } from './catalogue';
 import type { RecipeSummary } from '../lib/types';
@@ -158,4 +159,37 @@ test('a word is not found inside a different food', () => {
   assert.doesNotMatch(searchRecipes(all, 'lemon').hits.map((h) => h.why).join(), /lemongrass/);
   assert.doesNotMatch(searchRecipes(all, 'mince').hits.map((h) => h.why).join(), /garlic/i);
   assert.ok(find('lemongrass').length > 0);
+});
+
+test('a food we do not have is not taken for a typo of one we do', () => {
+  for (const q of ['chickpeas', 'chickpea', 'garbanzo beans', 'pear']) {
+    const r = searchRecipes(all, q);
+    assert.equal(r.corrected, null, q);
+    assert.equal(r.hits.length, 0, q);
+  }
+  assert.equal(searchRecipes(all, 'chiken').corrected, 'chicken');
+});
+
+test('cheese finds every dish made with one', () => {
+  const hits = find('cheese');
+  for (const id of ['hot-honey-halloumi', 'classic-lasagna', 'smash-beef-tacos']) assert.ok(hits.includes(id), id);
+  assert.deepEqual(find('cheesy'), hits);
+  assert.ok(find('no cheese').every((id) => by.get(id)!.isDairyFree || by.get(id)!.isVegan));
+});
+
+test('calories are read as a limit per serving', () => {
+  const want = all.filter((r) => r.nutrition.calories <= 500).map((r) => r.id).sort();
+  for (const q of ['under 500 calories', '500 kcal', '500kcal', 'less than 500 cals']) assert.deepEqual(find(q).sort(), want, q);
+  assert.ok(find('under 1,000 calories').length > want.length);
+  assert.ok(find('quick under 500 calories').every((id) => want.includes(id)));
+});
+
+test('an air fryer search finds dishes whose method has one', () => {
+  const method = new Map(all.map((r) => [r.id, JSON.stringify(r)]));
+  for (const id of AIR_FRYER) assert.match(method.get(id) ?? '', /air.?fr/i, id);
+  for (const q of ['air fryer', 'airfryer', 'air-fryer']) {
+    const { hits } = searchRecipes(all, q);
+    assert.deepEqual(hits.map((h) => h.recipe.id).sort(), [...AIR_FRYER].sort(), q);
+    assert.ok(hits.every((h) => h.why === 'Works in an air fryer'), q);
+  }
 });

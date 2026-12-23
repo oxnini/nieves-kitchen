@@ -22,10 +22,11 @@ export const loadCatalogue = cache(async (): Promise<RecipeSummary[] | null> => 
 });
 
 /**
- * The catalogue for server rendering (audit F5): the browse pages put it in
- * their HTML instead of starting empty and fetching from the browser. Null
- * when there is nothing to hand over, a failed read included; the page then
- * renders without it and the browser asks /api/catalogue.
+ * The catalogue for pages rendered on each visit, and for extras a page can do
+ * without. Null when there is nothing to hand over, a failed read included; the
+ * page then renders without it and the browser asks /api/catalogue. A page that
+ * is kept and refreshed uses loadCatalogue, so a failed read cannot replace a
+ * good copy with an empty one.
  */
 export async function getCatalogue(): Promise<RecipeSummary[] | null> {
   try {

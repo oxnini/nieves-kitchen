@@ -20,7 +20,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 export default async function RecipesPage() {
   await connection();
   return (
-    <CatalogueBoundary>
+    <CatalogueBoundary perRequest>
       <RecipesBrowse />
     </CatalogueBoundary>
   );

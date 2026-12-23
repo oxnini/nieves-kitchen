@@ -36,7 +36,7 @@ export const COOK_NEXT: Record<string, { slug: string; reason: string }[]> = {
   'dumpling-lasagna': [{ slug: 'xinjiang-lamb-dumplings', reason: 'For a day you feel like folding them.' }],
   'xinjiang-lamb-dumplings': [{ slug: 'dumpling-lasagna', reason: 'Dumplings again, with no folding.' }],
   'cumin-lamb': [{ slug: 'uyghur-lamb-polo', reason: 'Lamb and cumin again, slow and in one pot.' }],
-  'uyghur-lamb-polo': [{ slug: 'cumin-lamb', reason: 'Lamb and cumin again, fast and in a wok.' }],
+  'uyghur-lamb-polo': [{ slug: 'cumin-lamb', reason: 'Lamb and cumin again, seared in a very hot pan.' }],
   shakshuka: [{ slug: 'turkish-eggs', reason: 'Eggs and tomatoes again, over cool yogurt.' }],
   'turkish-eggs': [{ slug: 'shakshuka', reason: 'Eggs and tomatoes again, all in one pan.' }],
   'kimchi-fried-rice': [{ slug: 'korean-smash-burger', reason: 'Another use for the jar of kimchi.' }],
