@@ -53,7 +53,8 @@ while IFS= read -r -d '' src; do
 
   rm "$src"
   converted=$((converted + 1))
-done < <(find "$PUBLIC_DIR" -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" \) -print0)
+# public/pins stays JPG: Pinterest's bulk upload asks for PNG or JPEG links.
+done < <(find "$PUBLIC_DIR" -path "$PUBLIC_DIR/pins" -prune -o -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" \) -print0)
 
 echo ""
 echo "Converted: $converted | Skipped: $skipped | Saved: $((saved_bytes / 1024)) KB"
