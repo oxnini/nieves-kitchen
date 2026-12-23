@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Karla, Space_Mono, Young_Serif } from 'next/font/google';
+import { serif as young, sans as karla, mono } from './fonts';
 import { SAMPLE_RECIPES } from './data';
 
 /**
@@ -18,9 +18,6 @@ import { SAMPLE_RECIPES } from './data';
  * All styling is scoped here; nothing touches global tokens.
  */
 
-const young = Young_Serif({ weight: '400', subsets: ['latin'] });
-const karla = Karla({ subsets: ['latin'] });
-const mono = Space_Mono({ weight: ['400', '700'], subsets: ['latin'] });
 
 const C = {
   grout: '#E9DCC2', // the wall behind the tiles

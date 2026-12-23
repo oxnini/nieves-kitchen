@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Anton, Figtree } from 'next/font/google';
+import { serif as display, sans as body } from '../fonts';
 import {
   INK_ART,
   SAMPLE_COLLECTIONS,
@@ -19,8 +19,6 @@ import { Filmstrip, NavFlash, NavText, useNavFlash } from './shared';
  * colour blocks, and a filled press seal. Bold, direct, big tap targets.
  */
 
-const display = Anton({ subsets: ['latin'], weight: '400' });
-const body = Figtree({ subsets: ['latin'], weight: ['400', '500', '700', '800'] });
 
 const C = {
   cream: '#F3ECDD',

@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Karla, Newsreader } from 'next/font/google';
+import { serif as news, sans as karla } from './fonts';
 import { SAMPLE_COLLECTIONS, SAMPLE_RECIPES } from './data';
 
 /**
@@ -19,8 +19,6 @@ import { SAMPLE_COLLECTIONS, SAMPLE_RECIPES } from './data';
  * All styling is scoped here; nothing touches global tokens.
  */
 
-const news = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'] });
-const karla = Karla({ subsets: ['latin'] });
 
 const C = {
   paper: '#F8F2E2',
