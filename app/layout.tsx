@@ -56,6 +56,8 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
   },
   twitter: { card: 'summary_large_image' },
+  // Proves to Pinterest that this site is ours. Keep it, or the claim lapses.
+  other: { 'p:domain_verify': '04e836c6733dd4c39393f13679dffa97' },
 };
 
 export default function RootLayout({
