@@ -6,7 +6,7 @@ const recipe: RecipeInput = {
   country: 'Slovakia',
   featuredIngredients: ['chicken'],
   category: 'main',
-  difficulty: 'Medium',
+  difficulty: 'Hard',
   servings: 4,
   time: { active: 65, total: 220, resting: 120 },
   yield: 'Serves 4, one large schnitzel each with potato salad',

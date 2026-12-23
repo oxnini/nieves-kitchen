@@ -5,7 +5,7 @@ const recipe: RecipeInput = {
   title: 'Korean Smash Burger',
   country: 'South Korea',
   category: 'main',
-  difficulty: 'Easy',
+  difficulty: 'Medium',
   servings: 2,
   time: { active: 20, total: 25 },
   yield: 'Makes 2 burgers, one each',

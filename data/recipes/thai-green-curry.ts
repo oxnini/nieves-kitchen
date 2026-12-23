@@ -5,7 +5,7 @@ const recipe: RecipeInput = {
   title: 'Thai Green Curry',
   country: 'Thailand',
   category: 'main',
-  difficulty: 'Easy',
+  difficulty: 'Medium',
   servings: 4,
   time: { active: 45, total: 55 },
   yield: 'Serves 4, with jasmine rice',

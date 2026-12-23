@@ -6,7 +6,7 @@ const recipe: RecipeInput = {
   country: 'China',
   featuredIngredients: ['beef'],
   category: 'main',
-  difficulty: 'Easy',
+  difficulty: 'Medium',
   servings: 3,
   time: { active: 25, total: 40 },
   yield: 'Serves 3, or 2 very hungry people',

@@ -6,7 +6,7 @@ const recipe: RecipeInput = {
   country: 'United Kingdom',
   featuredIngredients: ['beef'],
   category: 'main',
-  difficulty: 'Easy',
+  difficulty: 'Medium',
   servings: 3,
   time: { active: 45, total: 90, resting: 5 },
   yield: 'Serves 2 hungry people, or 3',

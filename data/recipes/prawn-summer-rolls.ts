@@ -5,7 +5,7 @@ const recipe: RecipeInput = {
   title: 'Prawn Summer Rolls',
   country: 'Vietnam',
   category: 'main',
-  difficulty: 'Easy',
+  difficulty: 'Medium',
   servings: 4,
   time: { active: 50, total: 60 },
   yield: '12 rolls, serves 4 as a light meal or 6 as a starter',

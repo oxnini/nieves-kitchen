@@ -6,7 +6,7 @@ const recipe: RecipeInput = {
   country: 'Japan',
   featuredIngredients: ['chicken'],
   category: 'main',
-  difficulty: 'Easy',
+  difficulty: 'Medium',
   servings: 2,
   time: { active: 50, total: 65 },
   yield: 'Serves 2, one cutlet each with curry and rice',

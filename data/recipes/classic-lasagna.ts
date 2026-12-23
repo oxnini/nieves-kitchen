@@ -5,7 +5,7 @@ const recipe: RecipeInput = {
   title: 'Tomato and Beef Lasagna',
   country: 'Italy',
   category: 'main',
-  difficulty: 'Medium',
+  difficulty: 'Easy',
   servings: 6,
   time: { active: 40, total: 75, resting: 10 },
   tags: ['comfort food', 'high-protein', 'meal-prep friendly', 'weekend feast', 'budget-friendly'],

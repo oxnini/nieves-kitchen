@@ -6,7 +6,7 @@ const recipe: RecipeInput = {
   country: 'China',
   featuredIngredients: ['lamb'],
   category: 'main',
-  difficulty: 'Easy',
+  difficulty: 'Medium',
   servings: 3,
   time: { active: 40, total: 55 },
   yield: 'About 25 dumplings',

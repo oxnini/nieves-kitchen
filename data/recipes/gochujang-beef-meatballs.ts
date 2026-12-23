@@ -5,7 +5,7 @@ const recipe: RecipeInput = {
   title: 'Gochujang Beef Meatballs',
   country: 'South Korea',
   category: 'main',
-  difficulty: 'Easy',
+  difficulty: 'Medium',
   servings: 4,
   time: { active: 35, total: 45 },
   yield: 'Serves 4, sixteen meatballs, four each',

@@ -48,7 +48,7 @@ const recipe: RecipeInput = {
       items: [
         'Heat the oven to 160°C (140°C fan). Pat the beef dry. Heat the oil in a flameproof casserole over a medium-high heat (see note 3) and brown the beef in two batches, taking each batch out once it has colour.',
         'Soften the onion in the same pot until lightly golden. Stir in the garlic, ginger, turmeric and the smaller amount of harissa for about 30 seconds.',
-        'Pour in the 400ml of stock or water and scrape up the browned bits so nothing is stuck to the bottom. Return the beef, add most of the fresh coriander and season lightly with salt and pepper. The beef should be mostly covered.',
+        'Pour in the 400ml of stock or water and scrape up the browned bits so nothing is stuck to the bottom. Return the beef, add most of the fresh coriander and season lightly with salt and pepper. The beef should be mostly covered. Bring it to a simmer.',
       ],
     },
     {
@@ -60,7 +60,7 @@ const recipe: RecipeInput = {
     {
       heading: 'Beans, olives and serve',
       items: [
-        'Set the casserole on the hob over a low heat and add the green beans. Simmer uncovered for 10 to 15 minutes, stirring occasionally, until the beans are tender.',
+        'Set the casserole on the hob over a medium-low heat and add the green beans. Simmer gently, uncovered, for about 12 minutes, stirring occasionally, until the beans are tender. Start checking at 10 minutes.',
         'If the sauce needs thickening, let it bubble uncovered until it lightly coats a spoon. Stir in the olives for the last 2 minutes.',
         'Taste after the olives go in, before adding more salt. Finish with the rest of the coriander and a squeeze of lemon if you like. Serve over jasmine rice or with couscous.',
       ],
@@ -102,7 +102,7 @@ const recipe: RecipeInput = {
   ],
 
   variations: [
-    'Electric pressure cooker, if you have one: use 250ml of stock instead of 400ml, because a sealed cooker loses very little. Brown and build the sauce with the lid open, and scrape the bottom well so nothing is stuck. Lock the lid and set to Stew or its manual high-pressure programme for 35 minutes, then let the pressure release naturally. Open only once the pressure is fully released, and never force the lid. If the beef is still tough, make sure there is at least 200ml of liquid, cook for another 10 minutes, release the pressure and check again. Always follow your own cooker\'s liquid minimum and release instructions. Then simmer the beans with the lid open for 10 to 15 minutes.',
+    'Electric pressure cooker, if you have one: use 250ml of stock instead of 400ml, because a sealed cooker loses very little. Brown and build the sauce with the lid open, and scrape the bottom well so nothing is stuck. Lock the lid and set to Stew or its manual high-pressure programme for 35 minutes, then let the pressure release naturally. Open only once the pressure is fully released, and never force the lid. If the beef is still tough, make sure there is at least 200ml of liquid, cook for another 10 minutes, release the pressure and check again. Always follow your own cooker\'s liquid minimum and release instructions. Then simmer the beans with the lid open for about 12 minutes, until tender.',
     'Clay tagine: use 250ml of stock, since the cone-shaped lid drips the steam back onto the food. Brown the beef and build the sauce in a pan, then spoon everything into the tagine with warm, never cold, stock. Set it on a heat diffuser over a low heat, which spreads the heat so the clay does not crack, cover and let it come slowly to a gentle simmer. Cook for 2½ to 3 hours, until fork-tender, lifting the lid only near the end to check the liquid and adding a splash of hot water if needed. Tuck in the beans, cover and cook for 15 to 20 minutes more, until tender, then stir in the olives for the last 2 minutes.',
     'Clay tagine in the oven: clay cracks with sudden changes of temperature, so put the cold tagine into a cold oven, then set it to 160°C. Never pour cold liquid into a hot tagine.',
   ],

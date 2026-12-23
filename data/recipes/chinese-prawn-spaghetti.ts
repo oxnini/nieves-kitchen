@@ -6,7 +6,7 @@ const recipe: RecipeInput = {
   country: 'Italy',
   featuredIngredients: ['garlic'],
   category: 'main',
-  difficulty: 'Medium',
+  difficulty: 'Easy',
   servings: 2,
   time: { active: 25, total: 30 },
   yield: '2 generous plates',

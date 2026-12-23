@@ -6,7 +6,7 @@ const recipe: RecipeInput = {
   country: 'Turkey',
   featuredIngredients: ['beef'],
   category: 'main',
-  difficulty: 'Easy',
+  difficulty: 'Medium',
   servings: 4,
   time: { active: 55, total: 75 },
   yield: 'Serves 4, one loaded flatbread each',

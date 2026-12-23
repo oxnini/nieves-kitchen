@@ -5,7 +5,7 @@ const recipe: RecipeInput = {
   title: 'Yam Talay',
   country: 'Thailand',
   category: 'main',
-  difficulty: 'Easy',
+  difficulty: 'Medium',
   servings: 2,
   time: { active: 40, total: 50 },
   yield: 'Serves 2 as a main with jasmine rice or glass noodles, or 4 to share as part of a Thai meal',

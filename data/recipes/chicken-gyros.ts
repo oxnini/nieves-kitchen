@@ -6,7 +6,7 @@ const recipe: RecipeInput = {
   country: 'Greece',
   featuredIngredients: ['chicken', 'yoghurt'],
   category: 'main',
-  difficulty: 'Easy',
+  difficulty: 'Medium',
   servings: 4,
   time: { active: 35, total: 75, resting: 30 },
   yield: 'Makes 4 wraps, dinner for two',

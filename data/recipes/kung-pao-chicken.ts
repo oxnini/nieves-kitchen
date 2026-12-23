@@ -6,7 +6,7 @@ const recipe: RecipeInput = {
   country: 'China',
   featuredIngredients: ['chicken'],
   category: 'main',
-  difficulty: 'Easy',
+  difficulty: 'Medium',
   servings: 2,
   time: { active: 25, total: 35 },
   yield: 'Serves 2 with rice, or 3 to 4 as one of several dishes',

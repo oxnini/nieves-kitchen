@@ -5,7 +5,7 @@ const recipe: RecipeInput = {
   title: 'Zemiakové Placky',
   country: 'Slovakia',
   category: 'side',
-  difficulty: 'Easy',
+  difficulty: 'Medium',
   servings: 4,
   time: { active: 45, total: 55 },
   yield: 'Makes 12 to 14 thin placky, 3 or so each',

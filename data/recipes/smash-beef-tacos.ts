@@ -5,7 +5,7 @@ const recipe: RecipeInput = {
   title: 'Smash Beef Tacos',
   country: 'Mexico',
   category: 'main',
-  difficulty: 'Easy',
+  difficulty: 'Medium',
   servings: 4,
   time: { active: 60, total: 65 },
   yield: 'Makes 12 small tacos, three each',
