@@ -74,7 +74,16 @@ export function useLogCook() {
         cookCount: recipeCount + 1,
       };
     },
-    onSuccess: () => {
+    onSuccess: ({ newStamp, cookCount }) => {
+      // Shown at once from what we just saved; the reloads only confirm it.
+      queryClient.setQueryData<Stamp[]>(['passport-stamps'], (old) =>
+        old && [...old.filter((s) => s.id !== newStamp.id), newStamp],
+      );
+      // A dish cooked for the first time cannot have a rating yet.
+      if (cookCount === 1) {
+        queryClient.setQueryData([...myRatingsKey, newStamp.recipe_slug], null);
+        queryClient.invalidateQueries({ queryKey: myRatingsKey });
+      }
       queryClient.invalidateQueries({ queryKey: ['passport-stamps'] });
     },
   });
