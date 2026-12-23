@@ -26,7 +26,9 @@ upload. Two of those wait for Nieves.
    for it. No em dashes, "yogurt", "chili", plain warm voice. Title up to 100
    characters, description up to 500. Use an existing board; a new board name creates a
    new public board, so ask first.
-3. **Draw.** `python3 scripts/pinterest/render_pins.py <empty scratch folder>` draws only
+3. **Draw.** If the hero photo is under 1000px on its shorter side, put a larger original in
+   `scripts/pinterest/photos/` and name it as the tenth value of the entry, or the pin looks
+   soft. `python3 scripts/pinterest/render_pins.py <empty scratch folder>` draws only
    what is missing. Open each new JPG and look: the dish must not be cut off (change focus
    x and y, delete the new JPG and draw again) and the words must fit.
 4. **Show Nieves.** One local HTML page in `.superpowers/reviews/`: picture, title,

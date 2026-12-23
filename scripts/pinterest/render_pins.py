@@ -19,7 +19,7 @@ h1{font:450 104px/1 N;letter-spacing:-.018em;margin:0;text-wrap:balance}.s{font:
 o=[f'<!doctype html><meta charset=utf-8><style>{css}</style>']
 for p in P:
     i=p['i']; bg,fg,ac=T[i%3]
-    o.append(f'''<div class="p {"flip" if i%4==3 else ""}" style="background:{bg};color:{fg}"><div class=im style="background-image:url(file://{R}/public{PH[p['slug']]});background-position:{p['x']}% {p['y']}%"></div><div class=t><h1>{html.escape(p['head']).replace("&#x27;","’")}</h1><div class=s style="color:{ac}">{html.escape(p['line'])}</div><div class=w><div>Nieves’s <i>Kitchen</i></div><span>nieveskitchen.com</span></div></div></div>''')
+    o.append(f'''<div class="p {"flip" if i%4==3 else ""}" style="background:{bg};color:{fg}"><div class=im style="background-image:url(file://{HERE+'/photos/'+p['own'] if p['own'] else R+'/public'+PH[p['slug']]});background-position:{p['x']}% {p['y']}%"></div><div class=t><h1>{html.escape(p['head']).replace("&#x27;","’")}</h1><div class=s style="color:{ac}">{html.escape(p['line'])}</div><div class=w><div>Nieves’s <i>Kitchen</i></div><span>nieveskitchen.com</span></div></div></div>''')
 open(f'{W}/pins.html','w').write('\n'.join(o))
 
 # Draw every pin on one big page, then cut it up: one browser start, not 30.

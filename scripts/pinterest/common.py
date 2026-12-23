@@ -2,7 +2,8 @@
 
 pins.py holds the words, one entry per pin, append only: the colour and layout of
 a pin come from its place in the list. The nth entry for a recipe is the file
-<slug>-<n>.jpg. schedule.csv records what each pin shows and when it goes out."""
+<slug>-<n>.jpg. A tenth value in an entry names a picture in photos/ to draw from
+instead of the site's hero, for a hero cropped too small to fill a pin. schedule.csv records what each pin shows and when it goes out."""
 import csv, os, re, glob
 from pins import P
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,7 +24,7 @@ def pins():
     seen = {}; out = []
     for i, p in enumerate(P):
         n = seen[p[0]] = seen.get(p[0], 0) + 1
-        out.append(dict(i=i, slug=p[0], board=p[1], head=p[2], line=p[3], title=p[4], text=p[5], keys=p[6], x=p[7], y=p[8], file=f'{p[0]}-{n}.jpg'))
+        out.append(dict(i=i, slug=p[0], board=p[1], head=p[2], line=p[3], title=p[4], text=p[5], keys=p[6], x=p[7], y=p[8], own=p[9] if len(p) > 9 else None, file=f'{p[0]}-{n}.jpg'))
     return out
 
 def ledger():
