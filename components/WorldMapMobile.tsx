@@ -15,6 +15,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Image from 'next/image';
+import OpeningSheet from '@/components/recipe/OpeningSheet';
 import PhotoPending from './recipe/PhotoPending';
 import { usePathname, useRouter } from 'next/navigation';
 import { ChevronRight, X } from 'lucide-react';
@@ -638,6 +639,7 @@ export default function WorldMapMobile({ recipes, allRecipes, isLoading, flyTo, 
                     <h4 className="font-heading text-sm font-semibold text-brown-dark leading-tight mb-1 line-clamp-2">{recipe.name}</h4>
                     <AtlasRecipeMeta recipe={recipe} showCountry={sheetScope.kind === 'region'} />
                   </div>
+                  <OpeningSheet recipe={recipe} />
                 </Link>
               ))}
               </div>
