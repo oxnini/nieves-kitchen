@@ -23,6 +23,8 @@ interface RecipeCardProps {
       calories and protein, two lines about the dish) instead of a
       full-width card. Spec §7, audit F11. */
   listOnPhone?: boolean;
+  /** Why a search found this dish, when the title does not say. */
+  why?: string | null;
 }
 
 /** The configurator's `.meta span + span::before` separator: a 4px rotated
@@ -31,7 +33,7 @@ function MetaDot() {
   return <span aria-hidden="true" className="inline-block h-1 w-1 shrink-0 rotate-45 bg-terracotta" />;
 }
 
-export default function RecipeCard({ recipe, isFavorited = false, isCooked = false, featured = false, priority = false, listOnPhone = false }: RecipeCardProps) {
+export default function RecipeCard({ recipe, isFavorited = false, isCooked = false, featured = false, priority = false, listOnPhone = false, why }: RecipeCardProps) {
   // The travel signal: the country that earns the stamp, or the culinary
   // region for origin-less dishes.
   const place = recipe.country ?? recipe.region;
@@ -50,6 +52,8 @@ export default function RecipeCard({ recipe, isFavorited = false, isCooked = fal
     key: 'time',
     node: <span className="nums-tabular shrink-0">{formatMinutes(recipe.time.total)}</span>,
   });
+
+  metaItems.push({ key: 'difficulty', node: <span className="shrink-0">{recipe.difficulty}</span> });
 
   // listOnPhone: one DOM for both shapes. Below sm the link is a flex row
   // with a 120px square photo and a hairline under it; from sm up every
@@ -133,6 +137,7 @@ export default function RecipeCard({ recipe, isFavorited = false, isCooked = fal
         >
           {recipe.name}
         </h3>
+        {why && <p className="mt-1 text-[14px] font-medium text-teal">{why}</p>}
         {row && (
           <p className="mt-1 nums-tabular text-[13px] text-brown-dark sm:hidden">
             {recipe.nutrition.calories} cal &middot; {recipe.nutrition.protein}g protein

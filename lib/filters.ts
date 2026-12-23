@@ -1,10 +1,10 @@
-import type { Filters, Recipe } from './types';
+import type { Diet, Filters, Recipe } from './types';
 
 export const TAG_GROUPS = [
   {
-    label: 'Dietary',
-    tags: ['vegetarian', 'high-protein', 'treat', 'low-carb', 'keto-friendly'],
-    visibleCount: 3,
+    label: 'Balance',
+    tags: ['high-protein', 'treat', 'low-carb', 'keto-friendly'],
+    visibleCount: 2,
   },
   {
     label: 'Style',
@@ -54,33 +54,71 @@ export function tagLabel(tag: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
+export const DIETS: readonly Diet[] = ['vegetarian', 'vegan', 'gluten-free', 'dairy-free'];
+
+/** User-facing. */
+export const DIET_LABELS: Record<Diet, string> = {
+  vegetarian: 'Vegetarian',
+  vegan: 'Vegan',
+  'gluten-free': 'Gluten-free',
+  'dairy-free': 'Dairy-free',
+};
+
+/** The recipe's own flags, not its tags. Vegan implies vegetarian and dairy-free. */
+export function fitsDiet(r: Pick<Recipe, 'isVegan' | 'isVegetarian' | 'isGlutenFree' | 'isDairyFree'>, diet: Diet): boolean {
+  switch (diet) {
+    case 'vegan': return r.isVegan;
+    case 'vegetarian': return r.isVegetarian || r.isVegan;
+    case 'dairy-free': return r.isDairyFree || r.isVegan;
+    case 'gluten-free': return r.isGlutenFree;
+  }
+}
+
+/** The calorie slider's ends. Its top stop means "Any" (`maxCalories: null`). */
+export const CALORIE_MIN = 100;
+export const CALORIE_MAX = 1200;
+
+/** Hides nothing: a recipe must never vanish because of a filter nobody set. */
 export const DEFAULT_FILTERS: Filters = {
   mealType: 'all',
   minProtein: 0,
-  maxCalories: 800,
+  maxCalories: null,
   maxTime: null,
   regions: [],
   tags: [],
+  diets: [],
+  easy: false,
 };
 
+/** Everything narrows: tags and diets combine as "and". Regions are "or",
+    since a dish has only one. */
 export function applyFilters<T extends Recipe>(allRecipes: T[], filters: Filters): T[] {
   return allRecipes.filter(r => {
     if (filters.mealType !== 'all' && r.category !== filters.mealType) return false;
     if (r.nutrition.protein < filters.minProtein) return false;
-    if (r.nutrition.calories > filters.maxCalories) return false;
+    if (filters.maxCalories !== null && r.nutrition.calories > filters.maxCalories) return false;
     if (filters.maxTime !== null && r.time.total > filters.maxTime) return false;
+    if (filters.easy && r.difficulty !== 'Easy') return false;
     if (filters.regions.length > 0 && (r.region === null || !filters.regions.includes(r.region))) return false;
-    if (filters.tags.length > 0 && !filters.tags.some(tag => r.tags.includes(tag))) return false;
+    if (!filters.diets.every(d => fitsDiet(r, d))) return false;
+    if (!filters.tags.every(tag => r.tags.includes(tag))) return false;
     return true;
   });
+}
+
+/** How many dishes would be left if `patch` were chosen on top of `filters`. */
+export function countWith(recipes: Recipe[], filters: Filters, patch: Partial<Filters>): number {
+  return applyFilters(recipes, { ...filters, ...patch }).length;
 }
 
 export function countActiveFilters(filters: Filters): number {
   let count = 0;
   if (filters.mealType !== 'all') count++;
   if (filters.minProtein > 0) count++;
-  if (filters.maxCalories < 800) count++;
+  if (filters.maxCalories !== null) count++;
   if (filters.maxTime !== null) count++;
+  if (filters.easy) count++;
+  count += filters.diets.length;
   count += filters.regions.length;
   count += filters.tags.length;
   return count;

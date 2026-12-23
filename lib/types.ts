@@ -188,13 +188,19 @@ export type SubCulinaryRegion =
 
 export type MealFilter = 'all' | 'main' | 'dessert' | 'drink' | 'side';
 
+export type Diet = 'vegetarian' | 'vegan' | 'gluten-free' | 'dairy-free';
+
 export interface Filters {
   mealType: MealFilter;
   minProtein: number;
-  maxCalories: number;
+  /** Null means any: nothing is hidden for its calories. */
+  maxCalories: number | null;
   maxTime: number | null;
   regions: CulinaryRegion[];
   tags: string[];
+  diets: Diet[];
+  /** Only dishes marked Easy. */
+  easy: boolean;
 }
 
 export interface DbRecipe {

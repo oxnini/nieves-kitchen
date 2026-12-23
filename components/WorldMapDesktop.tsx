@@ -985,6 +985,7 @@ export default function WorldMapDesktop({ recipes, allRecipes, isLoading = false
             filters={filters}
             onChange={onFiltersChange}
             activeFilterCount={activeFilterCount}
+            pool={allRecipes}
           />
         </div>
       </div>
@@ -1426,7 +1427,7 @@ export default function WorldMapDesktop({ recipes, allRecipes, isLoading = false
         href="/recipes"
         className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-10 flex items-center gap-1.5 bg-parchment/80 border border-brown-medium/20 rounded-full px-3.5 py-2 text-[13px] text-brown-medium hover:text-brown-dark hover:border-terracotta/35 hover:bg-terracotta/8 transition-colors shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
       >
-        See all {new Set(allRecipes.map(r => r.id)).size} recipes
+        See all recipes
       </Link>
 
       {/* ── Recipe sidebar ── */}
