@@ -21,7 +21,7 @@ export function useUnitPref() {
   const toggle = useCallback(() => {
     setUnit((prev) => {
       const next: UnitSystem = prev === 'us' ? 'metric' : 'us';
-      localStorage.setItem(STORAGE_KEY, next);
+      try { localStorage.setItem(STORAGE_KEY, next); } catch { /* storage blocked: keep it for this visit */ }
       return next;
     });
   }, []);

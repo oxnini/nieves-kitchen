@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { Menu, ShoppingBasket, X } from 'lucide-react';
 
 import { useFavorites } from '@/hooks/useFavorites';
 import { useHideOnScroll } from '@/hooks/useHideOnScroll';
@@ -11,6 +11,7 @@ import { useJournalPrefetch } from '@/hooks/useJournalPrefetch';
 import ThemeToggle from './ThemeToggle';
 import { Ribbon } from './NavIcons';
 import NavSearch from './NavSearch';
+import ShoppingCount, { useShoppingCount } from './shopping/ShoppingCount';
 import NavMenuDropdown from './NavMenuDropdown';
 
 /**
@@ -45,6 +46,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [favorites] = useFavorites();
   const favCount = favorites.size;
+  const shoppingCount = useShoppingCount();
   const [menuOpen, setMenuOpen] = useState(false);
   const [focusWithin, setFocusWithin] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -161,6 +163,19 @@ export default function Navbar() {
               at 390px. Left out where the page has its own search. */}
           <div className="ml-auto flex items-center gap-1">
             {!hasOwnSearch && <NavSearch iconClass={ICON_BTN} />}
+            {/* Only once something is on it: an empty list is not worth an icon. */}
+            {shoppingCount > 0 && (
+              <Link
+                href="/shopping"
+                aria-label={`Shopping list, ${shoppingCount} on it`}
+                aria-current={pathname === '/shopping' ? 'page' : undefined}
+                title="Shopping list"
+                className={ICON_BTN}
+              >
+                <ShoppingBasket {...ICON} aria-hidden="true" className={pathname === '/shopping' ? 'text-terracotta' : ''} />
+                <ShoppingCount />
+              </Link>
+            )}
             <Link
               href="/saved"
               aria-label={

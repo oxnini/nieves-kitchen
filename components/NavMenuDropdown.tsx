@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BadgeCheck, Home, Map, BookOpen, NotebookPen, Info, Wheat } from 'lucide-react';
+import { BadgeCheck, Home, Map, BookOpen, NotebookPen, Info, ShoppingBasket, Wheat } from 'lucide-react';
 
 import { useFavorites } from '@/hooks/useFavorites';
 import { Ribbon } from './NavIcons';
@@ -18,6 +18,7 @@ const LINKS = [
   { href: '/pantry',    label: 'Pantry',    icon: Wheat      },
   { href: '/journal',   label: 'Journal',   icon: NotebookPen },
   { href: '/saved',     label: 'Saved',     icon: Ribbon     },
+  { href: '/shopping',  label: 'Shopping list', icon: ShoppingBasket },
   { href: '/promise',   label: 'The halal promise', icon: BadgeCheck },
   { href: '/about',     label: 'About',     icon: Info       },
 ] as const;
