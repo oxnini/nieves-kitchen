@@ -1,4 +1,5 @@
 import type { Recipe } from '@/lib/types';
+import { shownAverage, type RecipeRatings } from '@/lib/ratings';
 import { formatAmount } from '@/lib/units';
 import { tagLabel } from '@/lib/filters';
 import { SITE_NAME, SITE_URL, absoluteUrl } from '@/lib/site';
@@ -28,7 +29,8 @@ const CATEGORY: Record<Recipe['category'], string> = {
   drink: 'Drink',
 };
 
-export function recipeJsonLd(recipe: Recipe, slug: string) {
+export function recipeJsonLd(recipe: Recipe, slug: string, ratings?: RecipeRatings | null) {
+  const rated = shownAverage(ratings);
   const diets = ['https://schema.org/HalalDiet'];
   if (recipe.isVegan) diets.push('https://schema.org/VeganDiet');
   if (recipe.isVegetarian) diets.push('https://schema.org/VegetarianDiet');
@@ -79,6 +81,10 @@ export function recipeJsonLd(recipe: Recipe, slug: string) {
           carbohydrateContent: `${carbs} g`,
           fatContent: `${fat} g`,
         }
+      : undefined,
+    // Only the average the page itself shows, from cooks who logged the dish.
+    aggregateRating: rated
+      ? { '@type': 'AggregateRating', ratingValue: rated.average, ratingCount: rated.count, bestRating: 5, worstRating: 1 }
       : undefined,
     recipeIngredient: ingredients,
     recipeInstructions: instructions,

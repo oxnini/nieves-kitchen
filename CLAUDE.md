@@ -107,15 +107,19 @@ Cooked stamps are scoped to a Supabase user, but there's no login UI. Supabase e
 
 ### Data layer
 
-Two Supabase tables. `scripts/schema.sql` is the current canonical schema (recipe-detail v2 shape: grouped `ingredients`/`steps` jsonb, split `time_active`/`time_total`/`time_resting`, dietary booleans, editorial fields). The `scripts/migrations/*.sql` files are the dated, idempotent steps that got an existing DB there — apply new schema changes as a new migration file, then fold the result into `schema.sql`:
+Three Supabase tables. `scripts/schema.sql` is the current canonical schema (recipe-detail v2 shape: grouped `ingredients`/`steps` jsonb, split `time_active`/`time_total`/`time_resting`, dietary booleans, editorial fields). The `scripts/migrations/*.sql` files are the dated, idempotent steps that got an existing DB there — apply new schema changes as a new migration file, then fold the result into `schema.sql`:
 
 - `2026-05-05-rate-limit-stamps.sql` — `before insert` trigger on `passport_stamps`: max 5 stamps per (user, recipe_slug) per 24h, 10k lifetime cap per user. Anti-spam.
 - `2026-05-22-recipe-detail-v2.sql` — migrates flat ingredients/steps → grouped shape, splits time fields, adds editorial columns.
+- `2026-12-23-recipe-ratings.sql` — `recipe_ratings`, its RLS, column grants, triggers and the public read function.
 - `2026-05-31-region-check-and-image-not-null.sql` — `CHECK` constraint pinning `recipes.region` to the 11 `CulinaryRegion` values, `image_url` NOT NULL default `''`, B-tree indexes on `region` and `country`. Has a preflight that aborts if any row's region is off-whitelist.
 
 Tables:
 - `public.recipes` — anon-readable SELECT policy (`to anon, authenticated using (true)`); no write policy, so writes only happen via the service role (`seed:recipes`).
 - `public.passport_stamps` — RLS scoped to `auth.uid()` for select/insert/delete, plus the rate-limit trigger above.
+- `public.recipe_ratings` — one row per cook per recipe, only for a recipe they have stamped (RLS), and deleted with their last stamp of it. Cooks have no right to write `comment_status`; the owner approves a comment by setting it to `approved` in the Table Editor. Visitors read only through `recipe_ratings_public(slug)`, which never returns user ids.
+
+**Ratings** (spec: `docs/superpowers/specs/2026-12-23-ratings-design.md`): `RateDish` sits in the cooked slip; `lib/recipes/ratings.ts` reads the totals on the server; `shownAverage()` in `lib/ratings.ts` holds the average back until 3 ratings and feeds both the page and the JSON-LD, so Google is never told something the page does not show. Sandbox: `/dev/ratings`.
 
 Rows from Supabase are **validated on the server** (`DbRecipeSchema`, zod, in `lib/recipe-schema.ts`): malformed rows are dropped with a console error. **Never import `lib/recipe-schema.ts`, zod or the Supabase client statically from client code**: they are large and load on every page. Client code reaches Supabase through `await import('@/lib/supabase/client')`, only when there is a session or a cook to log.
 
@@ -176,7 +180,7 @@ When adding a recipe, insert a row into `public.recipes` and ensure `country` ma
 - **Only one script may write to the recipe catalogue: `scripts/seed-recipes.ts`.** It seeds the hand-authored files in `data/recipes/` and nothing else. `scripts/seed-mock.ts` was deleted on 2026-09-03 because it upserted 21 fabricated `mock-*` recipes straight into whichever project `.env.local` named — production, in practice — with no environment guard or confirmation. The catalogue was purged of exactly that junk on 2026-09-02. **Do not reintroduce a seeding script that writes rows with no source file in `data/recipes/`.**
 - **Response headers** are set in `next.config.ts#headers()` for all paths: `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, a restrictive `Permissions-Policy`, and HSTS (`max-age=63072000; includeSubDomains; preload`).
 - **CSP** is currently `Content-Security-Policy-Report-Only` (it reports violations but does not block). It allows `self`, Cloudflare Turnstile (`challenges.cloudflare.com`), Google Fonts, Unsplash images, and the Supabase project origin (https + wss). Before promoting it to an enforcing `Content-Security-Policy`, exercise the app and confirm the report log is clean — note `script-src` still includes `'unsafe-inline'`, which weakens it.
-- **Database:** RLS is enabled on both tables; `passport_stamps` writes are owner-scoped and rate-limited by the trigger in `scripts/migrations/2026-05-05-rate-limit-stamps.sql`. `recipes` has no write policy, so the app can only read it.
+- **Database:** RLS is enabled on every table; `passport_stamps` writes are owner-scoped and rate-limited by the trigger in `scripts/migrations/2026-05-05-rate-limit-stamps.sql`. `recipes` has no write policy, so the app can only read it.
 
 ### Map (`components/WorldMap.tsx`)
 

@@ -1,5 +1,6 @@
 'use client';
 
+import RateDish from './recipe/RateDish';
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -335,6 +336,7 @@ export default function CookedButton({ recipe }: { recipe: Recipe }) {
                 </motion.div>
               )}
             </div>
+            {isCooked && <RateDish slug={recipe.id} enabled={sessionReady && !!latestStamp} />}
           </div>
         </div>
 

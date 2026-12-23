@@ -3,17 +3,19 @@ import { landedPantryPlates } from '@/lib/pantry/landed';
 import { dbToRecipe } from '@/lib/types';
 import { getCatalogue } from './catalogue';
 import { getRecipe } from './get';
+import { getRatings } from './ratings';
 import { relatedTo } from './related';
 
 /** Everything `RecipeDetail` needs, for the full page and the overlay alike.
     Null when there is no such recipe. */
 export async function recipePageData(slug: string) {
-  const [row, catalogue] = await Promise.all([getRecipe(slug), getCatalogue()]);
+  const [row, catalogue, ratings] = await Promise.all([getRecipe(slug), getCatalogue(), getRatings(slug)]);
   if (!row) return null;
   const recipe = dbToRecipe(row);
   return {
     recipe,
     pantry: landedPantryPlates(recipe.featuredIngredients),
+    ratings,
     related: catalogue ? relatedTo(catalogue, slug) : undefined,
   };
 }

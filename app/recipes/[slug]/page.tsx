@@ -56,7 +56,7 @@ export default async function RecipePage({ params }: Props) {
   if (!data) notFound();
 
   // `<` escaped so recipe text can never close the script element.
-  const jsonLd = JSON.stringify([recipeJsonLd(data.recipe, slug), breadcrumbJsonLd(data.recipe, slug)]).replace(/</g, '\\u003c');
+  const jsonLd = JSON.stringify([recipeJsonLd(data.recipe, slug, data.ratings), breadcrumbJsonLd(data.recipe, slug)]).replace(/</g, '\\u003c');
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
