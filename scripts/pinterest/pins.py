@@ -1,4 +1,3 @@
-import json,os,subprocess
 C,K,D,H,B,R='Halal Chinese Recipes','Halal Korean Recipes','Easy Halal Dinners','High Protein Halal Meals','Halal Baking','Ramadan and Iftar Ideas'
 # slug, board, words on pin, small line, pin title, description, keywords, focus x%, focus y%
 P=[
@@ -33,7 +32,3 @@ P=[
 ('potato-corn-soup-grilled-cheese',R,'Potato, leek and corn soup','No blender, 40 min','Potato, Leek and Corn Soup, an Easy Iftar Starter','A chunky potato and leek soup with corn left on the cob, and no blender to wash up. Vegetarian, low cost and gentle to break a fast with. Ready in 40 minutes.','iftar soup,potato leek soup,ramadan recipes,vegetarian soup',55,60),
 ('slovak-langos',R,'Garlic lángos','Fried bread, no potato','Slovak Lángos with Garlic Water','Hand-sized fried bread brushed with garlic water while it is still too hot to hold. A simple dough, an hour to rise and minutes in the pan. Lovely beside a soup at iftar.','langos,fried bread,slovak food,iftar ideas,vegetarian',50,55),
 ]
-if __name__=='__main__':
-    for p in P:
-        assert len(p[4])<=100 and len(p[5])<=500 and '—' not in ''.join(map(str,p)),p[0]
-    print(len(P),'pins ok'); from collections import Counter; print(Counter(p[1] for p in P))

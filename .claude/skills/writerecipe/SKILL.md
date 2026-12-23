@@ -145,6 +145,8 @@ this skill / comments / commits, never in recipe copy).
   old photo to visitors for up to a month. When swapping a photo, write it as a
   new file (`<slug>-hero-2.webp`, then `-3`, ...), point the recipe at the new
   path, `git rm` the old file, and reseed. Same for gallery `images[]`.
+- **Pinterest.** Once a new or replaced hero photo is live, offer to add it to
+  Pinterest with the `addpin` skill.
 - **Short method.** Write `data/short-method/<slug>.ts` (one tight line per step,
   same groups and count as `steps`; keep every time, temperature, doneness cue and
   safety step, change no number) and add its line to both index files there. Edited
