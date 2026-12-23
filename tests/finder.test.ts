@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { applyFilters, countWith, DEFAULT_FILTERS } from '../lib/filters';
 import { filtersFromParams } from '../lib/filters-url';
-import { defaultChoice, FINDER_MOODS, FINDER_TIMES, finderFilters, finderHref, finderMoods, finderTimes, nearestTime, pickDishes } from '../lib/finder';
+import { ANYTHING, bothMoods, defaultChoice, FINDER_MOODS, FINDER_TIMES, finderFilters, finderHref, finderMoods, finderTimes, nearestTime, pickDishes, secondMoods } from '../lib/finder';
 import { catalogue } from './catalogue';
 
 const all = catalogue();
-const pairs = FINDER_TIMES.flatMap((time) => FINDER_MOODS.map((mood) => ({ time, mood })));
+const twoWords = finderMoods(all).flatMap((a) => secondMoods(all, a).map((b) => bothMoods(a, b)));
+const pairs = FINDER_TIMES.flatMap((time) => [...FINDER_MOODS, ...twoWords].map((mood) => ({ time, mood })));
 
 test('the link opens a list of exactly the dishes that were counted, for every sentence', () => {
   for (const { time, mood } of pairs) {
@@ -16,18 +17,19 @@ test('the link opens a list of exactly the dishes that were counted, for every s
     const url = new URL(finderHref(f), 'http://x');
     assert.equal(url.pathname, '/recipes');
     const landed = filtersFromParams(url.searchParams);
-    assert.deepEqual(landed, f, `${time.id}/${mood.id}`);
+    const sorted = (x: typeof f) => ({ ...x, tags: [...x.tags].sort(), diets: [...x.diets].sort() });
+    assert.deepEqual(sorted(landed), sorted(f), `${time.id}/${mood.id}`);
     assert.deepEqual(applyFilters(all, landed).map((r) => r.id), counted);
   }
 });
 
 test('the plainest sentence links to the plain list', () => {
-  const f = finderFilters(FINDER_TIMES.at(-1)!, FINDER_MOODS.find((m) => m.id === 'good')!);
+  const f = finderFilters(FINDER_TIMES.at(-1)!, FINDER_MOODS.find((m) => m.id === ANYTHING)!);
   assert.equal(finderHref(f), '/recipes');
 });
 
 test('every sentence with no dishes has a longer time that does have some', () => {
-  for (const mood of finderMoods(all)) {
+  for (const mood of [...finderMoods(all), ...twoWords]) {
     for (const time of finderTimes(all)) {
       if (applyFilters(all, finderFilters(time, mood)).length > 0) continue;
       const near = nearestTime(all, time, mood);
@@ -70,4 +72,20 @@ test('photographed dishes come first, and tonight\'s dish only when there is roo
   const four = pickDishes(mixed, { tonight: photo[0].id, elsewhere: [photo[1].id] });
   assert.deepEqual(four.map((r) => r.id), [photo[2].id, photo[3].id, photo[4].id, photo[1].id]);
   assert.deepEqual(pickDishes([photo[0]], { tonight: photo[0].id }).map((r) => r.id), [photo[0].id]);
+});
+
+test('two words ask for a dish that is both', () => {
+  const mood = (id: string) => FINDER_MOODS.find((m) => m.id === id)!;
+  const ids = (m: (typeof FINDER_MOODS)[number]) => applyFilters(all, finderFilters(FINDER_TIMES.at(-1)!, m)).map((r) => r.id);
+  for (const a of finderMoods(all)) {
+    const offered = secondMoods(all, a);
+    assert.ok(!offered.some((b) => b.id === a.id || b.id === ANYTHING));
+    for (const b of offered) {
+      const both = ids(bothMoods(a, b));
+      assert.ok(both.length > 0, `${a.id}+${b.id}`);
+      assert.deepEqual(both, ids(a).filter((id) => ids(b).includes(id)), `${a.id}+${b.id}`);
+    }
+  }
+  assert.equal(bothMoods(mood('vegetarian'), mood('cheap')).label, 'vegetarian and cheap to make');
+  assert.deepEqual(secondMoods(all, mood(ANYTHING)), []);
 });

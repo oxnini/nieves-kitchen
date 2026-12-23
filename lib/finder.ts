@@ -30,8 +30,11 @@ export const FINDER_TIMES: readonly FinderTime[] = [
   { id: 'any', label: 'all afternoon', maxTime: null },
 ];
 
+/** The one mood that is not "something". */
+export const ANYTHING = 'anything';
+
 export const FINDER_MOODS: readonly FinderMood[] = [
-  { id: 'good', label: 'good', patch: {} },
+  { id: ANYTHING, label: 'anything', patch: {} },
   { id: 'comforting', label: 'comforting', patch: { tags: ['comfort food'] } },
   { id: 'easy', label: 'easy', patch: { easy: true } },
   { id: 'spicy', label: 'spicy', patch: { tags: ['spicy'] } },
@@ -44,6 +47,21 @@ export const FINDER_MOODS: readonly FinderMood[] = [
   { id: 'dairy-free', label: 'dairy-free', patch: { diets: ['dairy-free'] } },
   { id: 'gluten-free', label: 'gluten-free', patch: { diets: ['gluten-free'] } },
 ];
+
+/** Two moods as one: "vegetarian and cheap to make". A dish has to be both. */
+export function bothMoods(a: FinderMood, b: FinderMood): FinderMood {
+  const patch: Partial<Filters> = { ...a.patch, ...b.patch };
+  if (a.patch.tags && b.patch.tags) patch.tags = [...a.patch.tags, ...b.patch.tags];
+  if (a.patch.diets && b.patch.diets) patch.diets = [...a.patch.diets, ...b.patch.diets];
+  return { id: `${a.id}+${b.id}`, label: `${a.label} and ${b.label}`, patch };
+}
+
+/** What can follow "and": the moods some dish shares with the first. */
+export function secondMoods(recipes: Recipe[], first: FinderMood): FinderMood[] {
+  if (first.id === ANYTHING) return [];
+  return FINDER_MOODS.filter((m) =>
+    m.id !== ANYTHING && m.id !== first.id && countWith(recipes, DEFAULT_FILTERS, bothMoods(first, m).patch) > 0);
+}
 
 export function finderFilters(time: FinderTime, mood: FinderMood): Filters {
   return { ...DEFAULT_FILTERS, ...mood.patch, maxTime: time.maxTime };

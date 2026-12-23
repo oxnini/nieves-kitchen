@@ -9,7 +9,7 @@ import { useFavorites } from '@/hooks/useFavorites';
 import { useCookedRecipeSlugs } from '@/hooks/useCookedRecipeSlugs';
 import { applyFilters } from '@/lib/filters';
 import {
-  defaultChoice, finderFilters, finderHref, finderMoods, finderTimes, nearestTime, pickDishes,
+  ANYTHING, bothMoods, defaultChoice, finderFilters, finderHref, finderMoods, finderTimes, nearestTime, pickDishes, secondMoods,
 } from '@/lib/finder';
 import { compareNewest } from '@/lib/recipes/newest';
 import { FIRST_TIME } from '@/lib/first-time';
@@ -22,11 +22,15 @@ const SENTENCE =
 const GRID =
   "mt-2 grid sm:mt-6 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-9 lg:grid-cols-4";
 
+const NO_SECOND = 'none';
+
 /** One word of the sentence. The word you see is text, so it sits on the
     line, keeps its descenders and is exactly as wide as itself; the native
     select lies over it, invisible, so phones open their own picker. */
-function Blank({ label, value, options, onChange }: {
+function Blank({ label, value, options, onChange, shown }: {
   label: string;
+  /** Stands in for the chosen option's own label. */
+  shown?: string;
   value: string;
   options: readonly { id: string; label: string }[];
   onChange: (id: string) => void;
@@ -34,7 +38,7 @@ function Blank({ label, value, options, onChange }: {
   return (
     <span className="relative inline-block whitespace-nowrap rounded-sm italic text-terracotta transition-colors hover:text-paprika has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-teal">
       <span aria-hidden="true" className="underline decoration-[1.5px] underline-offset-[0.16em] [text-decoration-skip-ink:auto]">
-        {options.find((o) => o.id === value)?.label}
+        {shown ?? options.find((o) => o.id === value)?.label}
       </span>
       {/* Hangs from the underline, so it says "menu" without opening a gap
           before the full stop. */}
@@ -78,8 +82,8 @@ function useGlide(key: string) {
 }
 
 /**
- * "I have 30 minutes and I want something good." The first thing under the
- * hero (audit N5): two words to change, and the dishes that fit, with no
+ * "I have 30 minutes and I want something vegetarian and cheap to make." The first thing under the
+ * hero (audit N5): a few words to change, and the dishes that fit, with no
  * filter drawer. The counts and the link come from the same filters /recipes
  * uses (lib/finder.ts).
  */
@@ -90,12 +94,17 @@ export default function SentenceFinder({ builtAt }: { builtAt: number }) {
   const today = useToday(builtAt);
   const [timeId, setTimeId] = useState<string | null>(null);
   const [moodId, setMoodId] = useState<string | null>(null);
+  const [secondId, setSecondId] = useState<string>(NO_SECOND);
 
   const times = useMemo(() => finderTimes(recipes), [recipes]);
   const moods = useMemo(() => finderMoods(recipes), [recipes]);
   const opening = useMemo(() => defaultChoice(recipes), [recipes]);
   const time = times.find((t) => t.id === timeId) ?? opening?.time;
-  const mood = moods.find((m) => m.id === moodId) ?? opening?.mood;
+  const first = moods.find((m) => m.id === moodId) ?? opening?.mood;
+  const seconds = useMemo(() => (first ? secondMoods(recipes, first) : []), [recipes, first]);
+  // Falls away by itself when the first word changes to one it cannot join.
+  const second = seconds.find((m) => m.id === secondId);
+  const mood = first && second ? bothMoods(first, second) : first;
 
   const tonightId = tonight(recipes, today)?.id;
   // Shown further down the page, so other dishes go first here.
@@ -121,7 +130,7 @@ export default function SentenceFinder({ builtAt }: { builtAt: number }) {
       </section>
     );
   }
-  if (!time || !mood) return null;
+  if (!time || !first || !mood) return null;
 
   const filters = finderFilters(time, mood);
   const fits = applyFilters(recipes, filters);
@@ -134,10 +143,26 @@ export default function SentenceFinder({ builtAt }: { builtAt: number }) {
       <h2 id="finder-heading" className="sr-only">Find something to cook</h2>
       <p className={SENTENCE}>
         I have <Blank label="How long you have" value={time.id} options={times} onChange={setTimeId} /> and I want
-        something{' '}
+        {first.id === ANYTHING ? ' ' : ' something '}
         <span className="whitespace-nowrap">
-          <Blank label="What you want" value={mood.id} options={moods} onChange={setMoodId} />.
+          <Blank label="What you want" value={first.id} options={moods} onChange={setMoodId} />
+          {seconds.length === 0 && '.'}
         </span>
+        {seconds.length > 0 && (
+          <>
+            {second && ' and'}{' '}
+            <span className="whitespace-nowrap">
+              <Blank
+                label="And what else"
+                value={second?.id ?? NO_SECOND}
+                shown={second ? undefined : 'and…'}
+                options={[{ id: NO_SECOND, label: 'nothing else' }, ...seconds]}
+                onChange={setSecondId}
+              />
+              {second && '.'}
+            </span>
+          </>
+        )}
       </p>
 
       <div ref={answer}>
