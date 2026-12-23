@@ -94,3 +94,9 @@ test('halal describes everything here', () => {
   assert.equal(find('halal').length, all.length);
   assert.deepEqual(find('halal chicken').sort(), find('chicken').sort());
 });
+
+test('the reason names the ingredient, never a stray "or" or "and"', () => {
+  for (const q of ['oil', 'air fryer', 'sujuk', 'gyros seasoning', 'banana shallots', 'panko']) {
+    for (const h of searchRecipes(all, q).hits) assert.doesNotMatch(h.why ?? '', /Has (or|and)\b/, `${q}: ${h.why}`);
+  }
+});

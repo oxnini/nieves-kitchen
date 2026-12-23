@@ -335,7 +335,7 @@ export default function FilterPanel({ filters, onChange, activeFilterCount, pool
                   </div>
                 </fieldset>
 
-                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-5 mt-5">
+                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-0.5 mt-6">
                   <legend className={`${SECTION_LABEL} mb-2.5`}>Diet</legend>
                   <div className="flex flex-wrap gap-1.5">
                     {DIETS.map(diet => {
@@ -349,13 +349,13 @@ export default function FilterPanel({ filters, onChange, activeFilterCount, pool
                 </fieldset>
 
                 {(filters.easy || count({ easy: true }) > 0) && (
-                  <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-5 mt-5">
+                  <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-0.5 mt-6">
                     <legend className={`${SECTION_LABEL} mb-2.5`}>Difficulty</legend>
                     <Option on={filters.easy} n={count({ easy: true })} onClick={() => update({ easy: !filters.easy })}>Easy</Option>
                   </fieldset>
                 )}
 
-                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-5 mt-5">
+                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-0.5 mt-6">
                   <legend className={`${SECTION_LABEL} mb-2.5`}>Type of meal</legend>
                   <div className="flex flex-wrap gap-1.5">
                     {MEAL_OPTIONS.map(opt => {
@@ -371,7 +371,7 @@ export default function FilterPanel({ filters, onChange, activeFilterCount, pool
                   </div>
                 </fieldset>
 
-                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-5 mt-5">
+                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-0.5 mt-6">
                   <legend className={`${SECTION_LABEL} mb-2.5`}>Region</legend>
                   <div className="flex flex-wrap gap-1.5">
                     {REGIONS.map(region => {
@@ -384,7 +384,7 @@ export default function FilterPanel({ filters, onChange, activeFilterCount, pool
                 </fieldset>
 
                 {TAG_GROUPS.some(g => [...g.tags].some(offered)) && (
-                  <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-5 mt-5">
+                  <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-0.5 mt-6">
                     <legend className={`${SECTION_LABEL} mb-3`}>Tags</legend>
                     {TAG_GROUPS.map((group, gi) => {
                       const tags = [...group.tags].filter(offered);
@@ -415,7 +415,7 @@ export default function FilterPanel({ filters, onChange, activeFilterCount, pool
                   </fieldset>
                 )}
 
-                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-5 mt-5">
+                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-0.5 mt-6">
                   <legend className={`${SECTION_LABEL} mb-2.5`}>Collections</legend>
                   <div className="flex flex-wrap gap-1.5">
                     {COLLECTIONS.map(c => {
@@ -439,7 +439,7 @@ export default function FilterPanel({ filters, onChange, activeFilterCount, pool
                   </div>
                 </fieldset>
 
-                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-5 mt-5">
+                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-5 mt-6">
                   <legend className="contents">
                     <div className="flex items-baseline justify-between mb-2.5">
                       <span className={SECTION_LABEL}>Protein</span>
@@ -457,7 +457,7 @@ export default function FilterPanel({ filters, onChange, activeFilterCount, pool
                   </div>
                 </fieldset>
 
-                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-5 mt-5">
+                <fieldset className="border-0 p-0 m-0 border-t border-brown-light/15 pt-5 mt-6">
                   <legend className="contents">
                     <div className="flex items-baseline justify-between mb-2.5">
                       <span className={SECTION_LABEL}>Calories</span>

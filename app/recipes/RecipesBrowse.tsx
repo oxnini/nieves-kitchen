@@ -393,7 +393,7 @@ function RecipesPageInner() {
         </div>
       )}
 
-      {search.corrected && (
+      {search.corrected && search.hits.length > 0 && (
         <p className="mt-5 text-[15px] text-brown-dark" role="status">
           Showing results for <strong className="font-semibold">{search.corrected}</strong>.
         </p>
@@ -410,7 +410,7 @@ function RecipesPageInner() {
           {isLoading
             ? 'Gathering…'
             : isFiltered
-              ? `${showingCount} of ${totalCount} ${countNoun}`
+              ? <>{showingCount} of {totalCount}<span className="max-sm:sr-only"> {countNoun}</span></>
               : `${showingCount} ${countNoun}`}
         </span>
         <div className="flex items-center gap-3">

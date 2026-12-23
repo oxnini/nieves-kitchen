@@ -9,7 +9,8 @@ import { useFavorites } from '@/hooks/useFavorites';
 import { useHideOnScroll } from '@/hooks/useHideOnScroll';
 import { useJournalPrefetch } from '@/hooks/useJournalPrefetch';
 import ThemeToggle from './ThemeToggle';
-import { Ribbon, SearchLoupe } from './NavIcons';
+import { Ribbon } from './NavIcons';
+import NavSearch from './NavSearch';
 import NavMenuDropdown from './NavMenuDropdown';
 
 /**
@@ -159,25 +160,7 @@ export default function Navbar() {
               so all three still fit beside the wordmark and the menu toggle
               at 390px. Left out where the page has its own search. */}
           <div className="ml-auto flex items-center gap-1">
-            {!hasOwnSearch && (
-              <>
-                <Link
-                  href="/recipes?focus=search"
-                  className="mr-2 hidden sm:inline-flex h-9 w-[210px] items-center gap-2 rounded-full bg-surface/60 px-3.5 font-body text-[14px] text-brown-medium ring-1 ring-line transition-colors hover:ring-brown-light hover:text-brown-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
-                >
-                  <SearchLoupe size={17} strokeWidth={ICON.strokeWidth} />
-                  Search recipes
-                </Link>
-                <Link
-                  href="/recipes?focus=search"
-                  aria-label="Search recipes"
-                  title="Search recipes"
-                  className={`${ICON_BTN} sm:hidden`}
-                >
-                  <SearchLoupe {...ICON} />
-                </Link>
-              </>
-            )}
+            {!hasOwnSearch && <NavSearch iconClass={ICON_BTN} />}
             <Link
               href="/saved"
               aria-label={

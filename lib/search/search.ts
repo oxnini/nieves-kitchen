@@ -64,7 +64,10 @@ function textMatch(d: Doc, q: string): { score: number; why: string | null } {
   return hit ? { score: exact ? 20 : 10, why: hasLine(hit.name) } : { score: 0, why: null };
 }
 
-const hasLine = (ingredient: string) => `Has ${ingredient.split(/[,(]/)[0].trim()}`;
+/* Alternatives are written "or, for the air fryer: neutral oil": name the
+   ingredient, not the lead-in. */
+const hasLine = (ingredient: string) =>
+  `Has ${ingredient.replace(/^(?:or|and)\b(?:[^:]*:)?\s*/i, '').split(/[,(]/)[0].trim()}`;
 
 /** The whole search as one run of words in the title or a single ingredient,
     so "sweet potato" is a potato and not a dessert with potato in it. */
