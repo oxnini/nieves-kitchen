@@ -472,6 +472,8 @@ function RecipesPageInner() {
       ) : (
         /* Phones: a ruled contents list, one row per recipe (each row draws
            its own hairline). From sm up: the ruled card grid. Spec §7. */
+        <section aria-label="Recipes">
+        <h2 className="sr-only">Recipes</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-11 lg:grid-cols-3">
             {filteredRecipes.map((recipe: Recipe, index: number) => (
               <RecipeCard
@@ -485,6 +487,7 @@ function RecipesPageInner() {
               />
             ))}
         </div>
+        </section>
       )}
     </div>
   );

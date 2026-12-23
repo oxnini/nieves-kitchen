@@ -32,6 +32,7 @@ function AtlasContent() {
 
   return (
     <div className="relative sm:h-[100dvh] sm:-mt-[4.5rem]">
+      <h1 className="sr-only">The atlas</h1>
       <WorldMap
         recipes={filteredRecipes}
         allRecipes={atlasRecipes}
