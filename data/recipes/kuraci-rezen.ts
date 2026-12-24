@@ -9,7 +9,7 @@ const recipe: RecipeInput = {
   difficulty: 'Medium',
   servings: 4,
   time: { active: 65, total: 220, resting: 120 },
-  yield: 'Serves 4, one large schnitzel each with potato salad',
+  yield: 'Serves 4, one large schnitzel each with potato salad, and salad left over',
   tags: ['high-protein', 'comfort food', 'weekend feast'],
 
   region: 'Eastern Europe',
@@ -21,13 +21,14 @@ const recipe: RecipeInput = {
       heading: 'Slovak potato salad',
       items: [
         { name: 'waxy potatoes, scrubbed but not peeled', amount: 800, unit: 'g', note: 1 },
-        { name: 'carrots, peeled and left whole', amount: 2, unit: '' },
-        { name: 'frozen peas', amount: 100, unit: 'g' },
-        { name: 'small onion, very finely chopped', amount: 1, unit: '' },
+        { name: 'carrots, peeled, boiled whole, then diced small', amount: 2, unit: '', note: 2 },
+        { name: 'frozen peas', amount: 100, unit: 'g', note: 2 },
+        { name: 'small onions, very finely chopped', amount: 2, unit: '' },
         { name: 'sweet-sour pickled gherkins, about 120g, finely diced', amount: 4, unit: '' },
+        { name: 'eggs, hard-boiled, peeled and roughly chopped', amount: 4, unit: '' },
         { name: 'brine from the gherkin jar, plus a splash more to loosen', amount: 4, unit: 'tbsp' },
-        { name: 'mayonnaise', amount: 150, unit: 'g', note: 2 },
-        { name: 'mild mustard', amount: 2, unit: 'tsp', note: 3 },
+        { name: 'mayonnaise', amount: 150, unit: 'g', note: 3 },
+        { name: 'mild mustard', amount: 2, unit: 'tsp', note: 4 },
         { name: 'sugar', amount: 0.25, unit: 'tsp' },
         { name: 'salt and black pepper, to taste', amount: 0, unit: '' },
       ],
@@ -35,14 +36,14 @@ const recipe: RecipeInput = {
     {
       heading: 'Schnitzel',
       items: [
-        { name: 'small halal chicken breasts, about 600g in all', amount: 4, unit: '', note: 4 },
+        { name: 'small halal chicken breasts, about 600g in all', amount: 4, unit: '', note: 5 },
         { name: 'fine salt, plus a pinch for the cooked schnitzels', amount: 1, unit: 'tsp' },
         { name: 'black pepper', amount: 0.5, unit: 'tsp' },
-        { name: 'plain flour', amount: 60, unit: 'g', note: 5 },
+        { name: 'plain flour', amount: 60, unit: 'g', note: 6 },
         { name: 'eggs', amount: 2, unit: '' },
-        { name: 'water', amount: 1, unit: 'tbsp', note: 6 },
+        { name: 'water', amount: 1, unit: 'tbsp', note: 7 },
         { name: 'sunflower oil, for the egg', amount: 1, unit: 'tbsp' },
-        { name: 'fine dried breadcrumbs, not panko', amount: 150, unit: 'g', note: 5 },
+        { name: 'fine dried breadcrumbs, not panko', amount: 150, unit: 'g', note: 6 },
         { name: 'sunflower oil, for frying', amount: 600, unit: 'ml' },
         { name: 'lemon, cut into wedges', amount: 1, unit: '' },
       ],
@@ -54,9 +55,9 @@ const recipe: RecipeInput = {
       heading: 'The potato salad, ideally the day before',
       items: [
         'Put the whole unpeeled potatoes and the whole carrots in a large pan, cover with cold water by about 2cm and salt it well. Bring to the boil, then turn down to a steady simmer. Lift the carrots out after 15 to 20 minutes, once a knife slides in easily. Give the potatoes 20 to 25 minutes from when the water boils, until a knife meets just a little resistance at the very centre. They should hold their shape when sliced, not crumble. Drain and leave them to steam dry for 15 minutes, until you can handle them.',
-        'While they cook, put the chopped onion in a large bowl with 2 tablespoons of the gherkin brine, the sugar and a pinch of salt. Twenty minutes in the brine takes the harsh edge off raw onion. Put the frozen peas in a small bowl, cover them with boiling water from the kettle, leave for 2 minutes and drain.',
+        'While they cook, put the chopped onions in a large bowl with 2 tablespoons of the gherkin brine, the sugar and a pinch of salt. Twenty minutes in the brine takes the harsh edge off raw onion. Put the frozen peas in a small bowl, cover them with boiling water from the kettle, leave for 2 minutes and drain. Boil the 4 eggs for the salad for 10 minutes from when the water comes to the boil, cool them under cold running water, then peel and roughly chop them.',
         'Peel the potatoes while they are still warm, when the skins slip off easily, and slice them into 5mm half-moons. Dice the carrots small. Add both to the onion bowl, pour over the remaining 2 tablespoons of brine and toss gently. Warm potatoes drink up the brine, which seasons them all the way through. Leave them to cool completely, about 30 minutes. Mayonnaise turns oily on warm potatoes.',
-        'Add the gherkins, peas, mayonnaise and mustard and fold everything together gently, so the slices stay whole. Season with salt and pepper. It should be creamy and a little loose. If it looks stiff, add a splash more brine from the jar. Cover and chill for at least 2 hours, ideally overnight.',
+        'Add the gherkins, peas, chopped boiled eggs, mayonnaise and mustard and fold everything together gently, so the slices stay whole. Season with salt and pepper. It should be creamy and a little loose. If it looks stiff, add a splash more brine from the jar. Cover and chill for at least 2 hours, ideally overnight.',
       ],
     },
     {
@@ -79,12 +80,12 @@ const recipe: RecipeInput = {
     {
       heading: 'To the plate',
       items: [
-        'Taste the potato salad once more, since cold dulls the seasoning, and add a pinch of salt or a splash of brine if it needs it. Serve each schnitzel straight away with a wedge of lemon and a generous spoonful of the potato salad alongside. Squeeze the lemon over the schnitzel just before eating.',
+        'Taste the potato salad once more, since cold dulls the seasoning, and add a pinch of salt or a splash of brine if it needs it. Serve each schnitzel straight away with a wedge of lemon and about 190g of the potato salad each, roughly 4 heaped tablespoons. Squeeze the lemon over the schnitzel just before eating. That leaves about half the bowl for seconds or the next day.',
       ],
     },
   ],
 
-  nutrition: { calories: 870, protein: 47, carbs: 57, fat: 49 },
+  nutrition: { calories: 660, protein: 47, carbs: 36, fat: 35 },
   flavorProfile: { sweet: 1, salty: 3, sour: 3, bitter: 0, umami: 3, spicy: 0 },
 
   isVegetarian: false,
@@ -95,11 +96,11 @@ const recipe: RecipeInput = {
   quote:
     'Chicken beaten thin and fried in swirling oil until the crumb lifts away in golden waves, with lemon and a cold, tangy potato salad made the day before.',
   description:
-    'Kurací rezeň is a Slovak Sunday lunch: chicken breast beaten thin, coated in flour, egg and fine breadcrumbs, then fried, and served with lemon and a bowl of cold potato salad. It came over the border from Vienna, and this version borrows the Viennese technique for the crust. The crumbs are laid on loosely and never pressed, there is a spoonful of oil in the egg, and plenty of hot oil is swirled over the top as it fries, so the coating puffs away from the meat into a crisp, airy shell while the chicken inside stays juicy. The salad is the classic Slovak kind, the same one that sits beside fried carp on Christmas Eve, with carrots, peas, gherkins and mayonnaise, brightened with a little of the gherkin brine. It tastes best made the day before, which also leaves only the schnitzel to cook when everyone is hungry.',
+    'Kurací rezeň is a Slovak Sunday lunch: chicken breast beaten thin, coated in flour, egg and fine breadcrumbs, then fried, and served with lemon and a bowl of cold potato salad. It came over the border from Vienna, and this version borrows the Viennese technique for the crust. The crumbs are laid on loosely and never pressed, there is a spoonful of oil in the egg, and plenty of hot oil is swirled over the top as it fries, so the coating puffs away from the meat into a crisp, airy shell while the chicken inside stays juicy. The salad is the classic Slovak kind, the same one that sits beside fried carp on Christmas Eve, with carrots, peas, gherkins, boiled egg and mayonnaise, brightened with a little of the gherkin brine. It tastes best made the day before, which also leaves only the schnitzel to cook when everyone is hungry.',
   attribution: "A Nieves's Kitchen take on a Slovak classic",
 
   headnoteIngredients:
-    'Buy the chicken from a halal butcher. Use fine dried breadcrumbs, the plain sandy kind, not panko. Fine crumbs make a compact shell that traps steam and puffs, while panko gives a spikier, flatter crust. For the salad you want waxy potatoes, which hold a clean slice, and the sweet-sour gherkins sold in jars. Viennese kitchens traditionally fry in clarified butter, which you will find in the variations. Sunflower oil gives just as good a crust for far less. This is a generous Sunday plate, and most of the calories are in the mayonnaise. Light mayonnaise in the salad lowers the total a good deal.',
+    'Buy the chicken from a halal butcher. Use fine dried breadcrumbs, the plain sandy kind, not panko. Fine crumbs make a compact shell that traps steam and puffs, while panko gives a spikier, flatter crust. For the salad you want waxy potatoes, which hold a clean slice, and the sweet-sour gherkins sold in jars. Viennese kitchens traditionally fry in clarified butter, which you will find in the variations. Sunflower oil gives just as good a crust for far less. The potato salad makes a big family bowl, about twice what goes on the plates. The calories count one schnitzel and about 190g of salad each.',
   headnoteInstructions:
     'Make the potato salad first, ideally the day before. It needs at least 2 hours in the fridge, and it is better after a night. The schnitzel takes about 40 minutes: pound the chicken, set up the three plates, get the oil hot, then coat each cutlet only just before it goes into the pan. Breaded cutlets left waiting glue their crumbs down flat and will not puff.',
 
@@ -119,7 +120,8 @@ const recipe: RecipeInput = {
 
   notes: [
     'Potatoes: waxy ones of a similar size, such as Charlotte, cook evenly and hold a clean slice.',
-    'Lighter salad: light mayonnaise brings a plate down from about 870 to about 715 calories, and with the brine and mustard you hardly miss the difference.',
+    'Carrots and peas: tinned ones are fine too. Drain them well, skip the boiling, chop the carrots small and fold both in with the gherkins.',
+    'Lighter salad: light mayonnaise brings a plate down from about 660 to about 590 calories, and with the brine and mustard you hardly miss the difference.',
     'Mustard: check the label, and pick a mild one made with vinegar.',
     'Chicken: turkey breast steaks or halal veal escalopes work the same way; veal makes it a true Wiener schnitzel. Chicken thigh fillets, opened out and pounded, give a juicier schnitzel: allow about a minute longer on each side.',
     'Gluten-free: use a gluten-free plain flour and gluten-free breadcrumbs. The salad needs no change, but check the mustard and mayonnaise labels.',
@@ -139,8 +141,8 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '',
-  imageIsStock: true,
+  image: '/recipes/kuraci-rezen-hero.webp',
+  imageIsStock: false,
 };
 
 export default recipe;

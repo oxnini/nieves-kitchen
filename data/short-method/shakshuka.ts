@@ -20,7 +20,7 @@ const method: string[][] = [
     'Off the heat, uncover and leave for 2 minutes.',
   ],
   [
-    'Scatter with coriander, parsley and chili. Serve from the pan with the bread.',
+    'Scatter with coriander, parsley, spring onion and chili. Serve from the pan with the bread.',
   ],
 ];
 

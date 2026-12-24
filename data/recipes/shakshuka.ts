@@ -38,6 +38,7 @@ const recipe: RecipeInput = {
       items: [
         { name: 'eggs', amount: 4, unit: '' },
         { name: 'coriander and parsley, a small handful each, roughly chopped', amount: 0, unit: '' },
+        { name: 'spring onions, green parts, thinly sliced (optional)', amount: 2, unit: '' },
         { name: 'fresh green chili, thinly sliced (optional)', amount: 1, unit: '' },
         { name: 'khubz or other flatbread, or crusty bread, warmed, to serve', amount: 0, unit: '', note: 4 },
       ],
@@ -79,7 +80,7 @@ const recipe: RecipeInput = {
     {
       heading: 'To the table',
       items: [
-        'Pile the coriander, parsley and green chili over the top and take the pan straight to the table, with warm flatbread or bread for scooping up the sauce and breaking into the yolks.',
+        'Pile the coriander, parsley, spring onion and green chili over the top and take the pan straight to the table, with warm flatbread or bread for scooping up the sauce and breaking into the yolks.',
       ],
     },
   ],
@@ -95,7 +96,7 @@ const recipe: RecipeInput = {
   quote:
     'Red peppers and onion cooked down with harissa into a thick, brick-red sauce, four eggs set gently on top, and the yolks left to run into the bread.',
   description:
-    'Shakshuka is eggs cooked in a pan of peppers, onion and tomatoes, made right across North Africa and known in Tunisia as chakchouka. The name is usually taken to mean a mixture, and it is a forgiving one, but a few things make the difference between a good pan and a watery one. Here the peppers cook slowly until they are properly sweet, the harissa and spices go into hot oil before the tomatoes, and the sauce simmers until it is thick enough to hold the eggs in place. Then the eggs set gently under a lid and come off the heat while the yolks still run. It uses plain harissa from a jar, two teaspoons of it for a steady warmth, keeps feta out of the pan, and finishes with a pile of coriander, parsley and fresh green chili. Bring flatbread for scooping.',
+    'Shakshuka is eggs cooked in a pan of peppers, onion and tomatoes, made right across North Africa and known in Tunisia as chakchouka. The name is usually taken to mean a mixture, and it is a forgiving one, but a few things make the difference between a good pan and a watery one. Here the peppers cook slowly until they are properly sweet, the harissa and spices go into hot oil before the tomatoes, and the sauce simmers until it is thick enough to hold the eggs in place. Then the eggs set gently under a lid and come off the heat while the yolks still run. It uses plain harissa from a jar, two teaspoons of it for a steady warmth, keeps feta out of the pan, and finishes with a pile of coriander, parsley, spring onion and fresh green chili. Bring flatbread for scooping.',
   attribution: 'A Nieves\'s Kitchen take on a Tunisian classic',
 
   headnoteIngredients:
@@ -138,8 +139,8 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '',
-  imageIsStock: true,
+  image: '/recipes/shakshuka-hero.webp',
+  imageIsStock: false,
 };
 
 export default recipe;

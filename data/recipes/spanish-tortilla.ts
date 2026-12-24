@@ -134,8 +134,8 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '',
-  imageIsStock: true,
+  image: '/recipes/spanish-tortilla-hero.webp',
+  imageIsStock: false,
 };
 
 export default recipe;

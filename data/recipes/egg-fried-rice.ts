@@ -146,6 +146,7 @@ const recipe: RecipeInput = {
 
   variations: [
     'Keema masala fried rice. Once the garlic, ginger and spring onion whites have had their 20 seconds, turn the heat down to medium and add 1 tablespoon of keema masala (the Pakistani spice mix for minced meat, sold in packets) with an extra teaspoon of oil. Stir for 15 to 20 seconds, until it darkens a shade and smells toasty. Add the rice straight away so the spices do not scorch, turn the heat back up to high and carry on as above. The mix already carries salt and chili, so cut the light soy to 2 teaspoons, leave out the dark soy, and taste before adding any salt. Keep every bit of the green chili and coriander. They belong with it even more.',
+    'With beef mince: once the scrambled egg is out of the wok, brown 150g halal beef mince over high heat for 5 to 6 minutes, breaking it up, until there is no pink left and the edges are crisp. Lift it out, carry on with the garlic and ginger, and toss it back in with the rice. It works in the plain version and the keema masala one, but the dish is then no longer vegetarian.',
     'Crispy garlic: before the eggs, fry 4 thinly sliced garlic cloves in the 2 tablespoons of oil over medium-low heat, stirring, until pale gold, 3 to 4 minutes. Lift them onto kitchen paper, where they crisp as they cool, then fry the eggs in the garlic oil and scatter the crisp garlic over the bowls at the end.',
     'Special fried rice: toss in 150g small cooked prawns and 100g diced cooked chicken with the rice, until hot through. The halal take on the takeaway classic.',
     'Any vegetables you have: diced carrot, sweetcorn, chopped green beans or shredded cabbage. Give the harder ones a minute in the oil before the rice goes in, and keep it to a couple of handfuls so the rice still fries.',
@@ -157,8 +158,8 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '',
-  imageIsStock: true,
+  image: '/recipes/egg-fried-rice-hero.webp',
+  imageIsStock: false,
 };
 
 export default recipe;
