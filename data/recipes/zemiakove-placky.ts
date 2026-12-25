@@ -132,8 +132,22 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '',
-  imageIsStock: true,
+  image: '/recipes/zemiakove-placky-hero.webp',
+  imageIsStock: false,
+  images: [
+    {
+      url: '/recipes/zemiakove-placky-goulash.webp',
+      caption: 'With the goulash in a bowl alongside, here with potatoes and carrots in the stew',
+      width: 1600,
+      height: 1067,
+    },
+    {
+      url: '/recipes/zemiakove-placky-frying.webp',
+      caption: 'Just into the hot oil, spread thin with ragged edges',
+      width: 1600,
+      height: 1067,
+    },
+  ],
 };
 
 export default recipe;
