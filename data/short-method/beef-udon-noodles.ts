@@ -5,7 +5,8 @@ const method: string[][] = [
     'Loosen the frozen udon in boiling water for about 1 minute. Drain very well.',
   ],
   [
-    'High heat, 1 tablespoon of oil: broccoli and onion, 1 minute undisturbed, 1 minute tossing. Add 2 tablespoons of water, cover for 1 minute.',
+    'Very hot pan, 1 tablespoon of oil: broccoli and onion, 1 minute undisturbed, 1 minute tossing.',
+    'Add 2 tablespoons of water, cover for 1 minute, until bright green. Boil off the water.',
     'Push aside, add the last oil and brown the beef in one layer for 1 minute, undisturbed.',
     'Medium heat: turn the beef, add the garlic and chili, 30 seconds to 1 minute, until pale gold. Garlic burns fast.',
     'High heat: add the udon and sauce, toss for about 2 minutes, until glossy and the beef has lost its pink.',

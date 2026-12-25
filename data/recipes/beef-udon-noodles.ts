@@ -64,19 +64,20 @@ const recipe: RecipeInput = {
     {
       heading: 'Get everything ready',
       items: [
-        'Slice the steak across the grain, about 3mm thick, into bite-sized pieces. The grain is the lines of muscle running along the steak, and cutting across them is most of what makes the beef tender. Toss it with the teaspoon of light soy, the cornflour and the tablespoon of water, and leave it while you do the rest.',
-        'Stir all the sauce ingredients together in a small bowl until the sugar dissolves, and cut the vegetables.',
-        'Drop the frozen udon into a pan of boiling water for about 1 minute, just until it loosens into strands. Drain it and shake off as much water as you can, because wet noodles water down the sauce.',
+        'Slice the steak about 3mm thick, across the lines you can see running through it, so it stays tender. Toss with its light soy, cornflour and water, and leave it while you do the rest.',
+        'Stir the sauce ingredients together until the sugar dissolves. Cut the vegetables.',
+        'Boil the frozen udon for about 1 minute, just until the strands come loose. Drain really well, because wet noodles water down the sauce.',
       ],
     },
     {
       heading: 'All in one pan',
       items: [
-        'Heat 1 tablespoon of the oil in a wok or your widest frying pan over high heat. Add the broccoli and red onion and leave them alone for 1 minute so they char in places, then toss for 1 minute more. Add the 2 tablespoons of water, cover with a lid or a baking tray, and steam for 1 minute, until the broccoli is bright green with a little bite. Uncover and let the water boil away.',
-        'Push the vegetables to one side and add the last half tablespoon of oil to the empty space. Spread the beef out in it in one layer and leave it for 1 minute, until browned underneath.',
-        'Turn the heat down to medium before the garlic goes in. Garlic burns fast and turns bitter, so the oil should be gently sizzling, never smoking. Turn the beef over, add the sliced garlic and chili beside it, and stir them for 30 seconds to 1 minute, until the garlic is pale gold.',
-        'Turn the heat back up to high, add the udon straight away and pour over the sauce. Toss everything together for about 2 minutes, lifting the noodles from underneath with tongs so they do not break, until they are glossy and the beef has lost its pink.',
-        'Take the pan off the heat and toss through the spring onions, chili oil and sesame oil. Pile into two bowls and eat straight away, with more chili oil on the side if you like.',
+        'Get 1 tablespoon of the oil very hot in a wok or your widest frying pan. Add the broccoli and onion, leave them for 1 minute to char, then toss for 1 minute more.',
+        'Add the 2 tablespoons of water, cover and steam for 1 minute, until the broccoli is bright green with a little bite. Uncover and let the water boil away.',
+        'Push the vegetables aside and add the rest of the oil. Lay the beef in one layer and leave it alone for 1 minute, until browned underneath. Move it early and it steams.',
+        'Turn the heat down to medium, because garlic burns fast and turns bitter. Flip the beef, add the sliced garlic and chili beside it, and stir those for 30 seconds to 1 minute, until pale gold.',
+        'Turn the heat back up to high. Add the udon and sauce and toss for about 2 minutes, lifting from underneath with tongs so the noodles don\'t break, until glossy and the beef has lost its pink.',
+        'Off the heat, toss through the spring onions, chili oil and sesame oil. Eat it straight away.',
       ],
     },
   ],
@@ -90,44 +91,42 @@ const recipe: RecipeInput = {
   isDairyFree: true,
 
   quote:
-    'Fat, bouncy udon stained with soy and chili oil, tangled up with seared beef, charred broccoli and slices of golden garlic.',
+    'Fat, bouncy udon with seared beef, charred broccoli, golden garlic and as much chili oil as you like.',
   description:
-    'This is my version of yaki udon, the Japanese dish of chewy noodles fried hard with meat and vegetables, said to have started in Kitakyushu. It is an easy one: everything ends up in one pan, and nothing has to be lifted out along the way. The broccoli and onion go in first and char at the edges, the beef browns beside them, then the noodles and sauce go in and it all gets tossed together. The garlic goes in twice, sliced into the pan and grated or minced into the sauce. The sauce is mostly light soy and oyster sauce, with a tiny bit of dark soy because I like the deeper colour it gives the noodles. Any vegetables work here. Broccoli and red onion are just what I happened to have that time, and carrot and red pepper are very good too.',
+    'This is my version of yaki udon, the Japanese dish of chewy noodles fried hard with meat and vegetables. It all ends up in one pan, and nothing gets lifted out halfway. There\'s a little dark soy in the sauce because I like the colour it gives the noodles. The broccoli and red onion are just what I had that day, so use whatever you\'ve got.',
   attribution: 'A Nieves\'s Kitchen take on Japanese yaki udon',
 
   headnoteIngredients:
-    'Buy frozen udon if you can. It is cooked and then frozen fast, so it stays thick and bouncy, and it beats the vacuum-packed kind, though either works. The cheaper the steak, the thinner you should slice it. Use whatever vegetables you have, about 300g in all, and cut them small so they cook quickly.',
+    'Buy frozen udon if you can, because it stays thick and bouncy. The cheaper the steak, the thinner you should slice it.',
   headnoteInstructions:
-    'Do all the cutting and mixing first, because the cooking takes about 8 minutes and does not stop. It goes in this order: vegetables, beef, garlic, noodles, sauce.',
+    'Do all the cutting and mixing first. The cooking takes about 8 minutes and doesn\'t stop for anyone.',
 
   equipment: [
-    'A wok, or your widest frying pan (28cm or more), so the noodles fry rather than steam. If yours is smaller, tip the vegetables onto a plate while the beef browns, then put them back with the noodles.',
+    'A wok or a frying pan 28cm or wider. If yours is smaller, take the vegetables out while the beef browns.',
   ],
 
   tips: [
-    'Watch the garlic. It goes from golden to burnt in seconds, so turn the heat down first and have the noodles ready to go in as soon as it turns pale gold.',
-    'Leave the beef alone for its first minute. That is when it browns, and moving it about only makes it steam.',
-    'For easier slicing, put the steak in the freezer for 20 minutes first. Firm, half-frozen beef is much simpler to cut thinly.',
-    'Go easy on the dark soy. A teaspoon is enough to colour two bowls, and much more can take over the sauce.',
+    'Put the steak in the freezer for 20 minutes first. Firm beef is much easier to cut thinly.',
+    'Go easy on the dark soy. A teaspoon colours two bowls, and much more takes over.',
   ],
 
   notes: [
-    'Steak: for a cheaper, tougher cut, add a quarter teaspoon of bicarbonate of soda to the marinade. Use no more than that, or the beef tastes soapy.',
+    'Steak: for a cheaper, tougher cut, add a quarter teaspoon of bicarbonate of soda with the cornflour. Any more and it tastes soapy.',
     'Soy and oyster sauces: check the labels, since some contain alcohol. For gluten-free, use tamari, a gluten-free oyster sauce and thick rice noodles.',
-    'Dark soy: no bottle in the cupboard? Use an extra teaspoon of light soy. The noodles will be paler but still good.',
-    'Udon: vacuum-packed noodles need no boiling. Pour boiling water over them, loosen the strands with chopsticks for 30 seconds, then drain well.',
-    'Chili oil: a crisp one such as Lao Gan Ma is good here. Some chili oils contain meat, so check the label.',
-    'Vegetables: any kind works. Thinly sliced carrot and red pepper are very good, and so are cabbage and mushrooms. Harder ones go in with the broccoli, and soft ones such as beansprouts go in with the noodles.',
+    'Dark soy: if you have none, use an extra teaspoon of light soy. The noodles will be paler but still good.',
+    'Udon: vacuum-packed is fine too. Skip the boiling, pour boiling water over, loosen for 30 seconds and drain.',
+    'Chili oil: a crisp one such as Lao Gan Ma is good here. Some contain meat, so check the label.',
+    'Vegetables: about 300g in all. Hard ones, like carrot, go in with the broccoli. Soft ones, like beansprouts, go in with the noodles.',
   ],
 
   variations: [
-    'With ginger: grate a teaspoon of fresh ginger into the sauce.',
-    'Chicken in place of beef: slice boneless thighs thinly, marinate them the same way, and give them 3 to 4 minutes in the pan, until cooked right through with no pink, before the garlic goes in.',
-    'Top each bowl with a fried egg, so the runny yolk becomes a second sauce.',
+    'With ginger: grate a teaspoon into the sauce.',
+    'With chicken: slice boneless thighs thinly, marinate the same way and fry for 3 to 4 minutes, until cooked through with no pink, before adding the garlic.',
+    'With a fried egg on top, so the runny yolk becomes a second sauce.',
   ],
 
   storage:
-    'Best eaten straight away. Leftovers keep in a sealed container in the fridge for up to 2 days, and make a very good lunch. Reheat in a hot pan or the microwave with a splash of water, until steaming hot all the way through.',
+    'Keeps in the fridge for up to 2 days and makes a very good lunch. Reheat with a splash of water until steaming hot all the way through.',
 
   dropcap: true,
 
