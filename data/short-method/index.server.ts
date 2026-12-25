@@ -9,6 +9,7 @@ import beefAndBroccoli from './beef-and-broccoli';
 import beefChowMein from './beef-chow-mein';
 import beefCottagePie from './beef-cottage-pie';
 import beefDoner from './beef-doner';
+import beefUdonNoodles from './beef-udon-noodles';
 import brownButterBrownies from './brown-butter-brownies';
 import chewyChocolateChipCookies from './chewy-chocolate-chip-cookies';
 import chickenGyros from './chicken-gyros';
@@ -30,6 +31,7 @@ import hainaneseChickenRice from './hainanese-chicken-rice';
 import halalFullEnglish from './halal-full-english';
 import harissaBeefTagine from './harissa-beef-tagine';
 import harissaChickenCutletsSweetPotatoes from './harissa-chicken-cutlets-sweet-potatoes';
+import honeyGarlicChickenStirFry from './honey-garlic-chicken-stir-fry';
 import honeySoySalmon from './honey-soy-salmon';
 import hotHoneyHalloumi from './hot-honey-halloumi';
 import kimchiFriedRice from './kimchi-fried-rice';
@@ -63,6 +65,7 @@ const SHORT_METHODS: Record<string, string[][]> = {
   'beef-chow-mein': beefChowMein,
   'beef-cottage-pie': beefCottagePie,
   'beef-doner': beefDoner,
+  'beef-udon-noodles': beefUdonNoodles,
   'brown-butter-brownies': brownButterBrownies,
   'chewy-chocolate-chip-cookies': chewyChocolateChipCookies,
   'chicken-gyros': chickenGyros,
@@ -84,6 +87,7 @@ const SHORT_METHODS: Record<string, string[][]> = {
   'halal-full-english': halalFullEnglish,
   'harissa-beef-tagine': harissaBeefTagine,
   'harissa-chicken-cutlets-sweet-potatoes': harissaChickenCutletsSweetPotatoes,
+  'honey-garlic-chicken-stir-fry': honeyGarlicChickenStirFry,
   'honey-soy-salmon': honeySoySalmon,
   'hot-honey-halloumi': hotHoneyHalloumi,
   'kimchi-fried-rice': kimchiFriedRice,
