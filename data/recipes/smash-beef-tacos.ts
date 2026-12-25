@@ -166,8 +166,8 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '',
-  imageIsStock: true,
+  image: '/recipes/smash-beef-tacos-hero.webp',
+  imageIsStock: false,
 };
 
 export default recipe;
