@@ -12,6 +12,7 @@ npm run typecheck        # tsc --noEmit
 npm test                 # node:test over tests/*.test.ts, against the real data/recipes files
 npm run seed:recipes     # Upsert data/recipes/ into Supabase (needs SERVICE_ROLE_KEY)
 npm run recipes:check    # Offline report on data/recipes/ vs the live catalogue
+npm run recipes:copy -- <slug>  # Copy check: lengths, repeats, banned words (rules: .claude/skills/writerecipe/voice.md)
 npm run optimize-images  # Convert all PNG/JPG in public/ to WebP
 ```
 
