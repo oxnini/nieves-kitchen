@@ -2,11 +2,13 @@
 const method: string[][] = [
   [
     'Prep the carrot, onion, spring onions and coriander. Add to the lamb mince.',
-    'Add the seasonings and tablespoon of water. Mix firmly in one direction until slightly sticky.',
+    'Add all the seasonings and the tablespoon of water.',
+    'Mix firmly in one direction until slightly sticky and holding together.',
   ],
   [
-    'Place about a tablespoon of filling in the centre of each wrapper, clear of the edges.',
-    'Wet the rim, fold and seal, pleating if you like. Set on a floured tray.',
+    'Put about a tablespoon of filling in the centre of each wrapper, clear of the edges.',
+    'Wet the rim, fold and seal, pleating if you like.',
+    'Set on a lightly floured tray.',
   ],
   [
     'Line or oil the steamer basket. Space the dumplings out.',
@@ -15,7 +17,7 @@ const method: string[][] = [
   [
     'Or pan-fry: thin layer of oil, medium-high heat, flat side down, until golden and crisp.',
     'Add about 8 tablespoons of stock or water, cover at once and steam until evaporated.',
-    'Uncover and cook for another minute or two, until crisp again.',
+    'Uncover for another minute or two, until crisp again, with no pink inside.',
   ],
   [
     'Mix soy sauce, black vinegar, chili oil and coriander to taste. Serve hot, with the sauce.',

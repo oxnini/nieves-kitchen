@@ -140,7 +140,7 @@ const recipe: RecipeInput = {
   ],
 
   storage:
-    'Best on the day, which is usually how it goes anyway. Anything left over sets almost solid in the fridge, and that is normal rather than a sign something went wrong. It keeps covered for 3 days, and comes back with a splash of hot water over a low heat, stirred until it loosens.',
+    'Made with leftover rice, this is that rice\'s one reheat, so cook only what you\'ll eat today. Made from raw rice, it keeps for a day: chill it within an hour, then reheat once with a splash of hot water until steaming hot.',
 
   dropcap: true,
 

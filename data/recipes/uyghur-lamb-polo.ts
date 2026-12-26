@@ -50,41 +50,45 @@ const recipe: RecipeInput = {
     {
       heading: 'Before anything else',
       items: [
-        'Rinse the jasmine rice in a sieve until the water runs clear. Do not soak it. Leave it draining while everything else happens, which is the whole of its preparation.',
+        'Rinse the jasmine rice in a sieve until the water runs clear, then leave it to drain while you do everything else. Don\'t soak it.',
       ],
     },
     {
       heading: 'Build the broth',
       items: [
-        'Set a wide frying pan over medium-high heat with no oil at all. Lay the lamb in fat side down and let it render for a minute or two, then sear in batches until deeply coloured. Give the pieces room, because a crowded pan steams instead of browning. Move each finished batch into your heavy pot.',
-        'In the same pan, cook the onions in the rendered lamb fat until soft and properly golden. Four onions takes a while and it is worth every minute, because this is where all the sweetness in the finished dish comes from. Add the 2 tsp of cumin seeds and stir for 30 seconds until fragrant, then tip the lot into the pot.',
-        'Splash a little of the water into the hot frying pan and scrape up every brown bit stuck to the base. Pour that into the pot too.',
-        'Add the rest of the water, half the white pepper, all the black pepper, the salt and the half stock cube. Bring to a boil, then drop the heat until the surface is barely moving and put the lid on.',
-        'Braise for about 1 hour 45 minutes (see note 4), checking once or twice that it is still at a bare simmer and has not gone dry. A piece of lamb from the middle should give with almost no resistance. If it still resists, give it another 20 minutes.',
-        'With about 30 minutes left, stir in half the carrots. These are the ones that go soft and sweet and give themselves up to the broth, which is where a lot of the finished sweetness comes from.',
+        'Set a wide frying pan over medium-high heat with no oil at all. Lay the lamb in fat side down and let the fat melt for a minute or two.',
+        'Sear the lamb in batches until deeply browned, moving each one into your heavy pot. Give the pieces room, because a crowded pan steams them.',
+        'Cook the onions in the lamb fat left in the pan until soft and properly golden. Four onions take a while, and they\'re worth every minute: most of the sweetness comes from here.',
+        'Add the 2 tsp of cumin seeds and stir for 30 seconds, until fragrant. Tip it all into the pot. Splash a little of the water into the hot pan, scrape up every brown bit and pour that in too.',
+        'Add the rest of the water, half the white pepper, all the black pepper, the salt and the half stock cube. Bring to a boil, then turn down until the surface barely moves. Put the lid on.',
+        'Braise for about 1 hour 45 minutes (see note 4), checking once or twice that it\'s still barely simmering and hasn\'t gone dry. Stir in half the carrots when there are about 30 minutes left.',
+        'Test a piece of lamb from the middle. It should give with almost no resistance. If it doesn\'t, give it another 20 minutes.',
       ],
     },
     {
       heading: 'Skim, then measure',
       items: [
-        'Lift the lamb out and set it aside. Skim the fat off the surface of the broth first, then ladle the broth into a jug. Skimming before measuring is not fussiness: fat floating on top makes the volume read higher than the liquid the rice can actually absorb, and that is how polo turns out wet.',
-        'Keep 400ml. If you have more, reduce it down; if you have less, top up with water. Now taste it. It should be noticeably saltier than you would want to drink, because the rice is about to dilute it. This is your only chance to adjust the seasoning of the whole dish, so take it seriously.',
-        'Stir the remaining half of the white pepper into the measured broth. Its aroma is volatile and the long braise flattens it, so this late addition is what you will actually taste.',
+        'Lift the lamb out and set it aside. Skim the fat off the broth first, then ladle the broth into a jug.',
+        'Keep 400ml. If you have more, boil it down. If you have less, top it up with water.',
+        'Now taste it. It should be noticeably saltier than you\'d want to drink, because the rice will dilute it. This is your only chance to season the whole dish, so take it seriously.',
+        'Stir in the rest of the white pepper. The long braise dulls the first half, so this is the pepper you\'ll actually taste.',
       ],
     },
     {
       heading: 'Layer and steam',
       items: [
-        'Pour the broth back into the pot. Return the lamb, scatter the remaining raw carrots over it, and push the garlic bulb into the middle. Spread the drained rice evenly on top and press it level. Do not stir any of it together, the layers are the point.',
-        'Lid on, lowest heat your hob will hold, 12 minutes (see note 5).',
-        'Take the pot off the heat entirely and leave it, lid still on and undisturbed, for 10 minutes. The rice finishes in its own steam here. Lifting the lid early costs you the fluffiness you just spent three hours earning.',
+        'Pour the broth back into the pot and bring it back to a bubble. Return the lamb, scatter over the remaining raw carrots and push the garlic bulb into the middle.',
+        'Spread the drained rice evenly on top and press it level. Don\'t stir. The layers are the point.',
+        'Put the lid on and cook for 12 minutes on the lowest heat your hob will hold. For a pressure cooker (see note 5) or a rice cooker (see note 6), the timing changes.',
+        'Take the pot off the heat and leave it for 10 minutes with the lid on, so the rice finishes in its own steam. Peek early and you lose the fluffiness you just spent three hours earning.',
       ],
     },
     {
       heading: 'Serve',
       items: [
-        'While the rice rests, toast the remaining ½ tsp of cumin seeds dry in the frying pan for under a minute, until they smell nutty, then crush them roughly.',
-        'Lift out the garlic bulb. Fold the rice gently up through the carrots with a fork, pile it onto a platter, lamb on top, garlic in the middle for people to squeeze over their own plate. Scatter the toasted cumin across the lot.',
+        'While the rice rests, toast the remaining ½ tsp of cumin seeds in a dry frying pan for under a minute, until they smell nutty. Crush them roughly.',
+        'Lift out the garlic bulb. Fold the rice gently up through the carrots with a fork and pile it onto a platter, with the lamb on top.',
+        'Put the garlic in the middle for people to squeeze over their own plates, and scatter the toasted cumin across the lot.',
       ],
     },
   ],
@@ -98,47 +102,47 @@ const recipe: RecipeInput = {
   isDairyFree: true,
 
   quote:
-    'Lamb shoulder braised down into its own broth, then carrots and rice laid on top and left alone. The only step that decides whether this comes out fluffy or wet is measuring the broth.',
+    'Slow-braised lamb shoulder over cumin-scented rice and sweet carrots. Measure the broth properly and the rice stays fluffy, not wet.',
   description:
-    'Xinjiang style polo, the one-pot cousin of Uzbek plov, and the dish I reach for when I want the house to smell like cumin for the rest of the day. Bone-in lamb shoulder goes into a long slow braise until it gives up everything it has to the liquid around it, and that liquid is what cooks the rice. Whole cumin seeds and a heavy hand with white pepper do all the flavouring, no ground spice at all. The rice comes out fragrant and separate rather than sticky, because the broth is measured before it ever goes near it.',
+    'Xinjiang style polo is the one-pot cousin of Uzbek plov, and the dish I reach for when I want the house to smell like cumin for the rest of the day. Bone-in lamb gives everything it has to the broth, and the broth cooks the rice. The cumin is whole, never ground, and there\'s a heavy hand of white pepper. The rice comes out fragrant and separate, not sticky.',
   attribution: 'A Nieves\'s Kitchen original',
   headnoteIngredients:
-    'No oil anywhere in this recipe. A fatty shoulder renders more than enough to sear itself and to cook the onions afterwards, and that rendered fat is half the flavour.',
+    'There\'s no oil anywhere in this recipe. A fatty shoulder gives off more than enough to sear itself and cook the onions, and that fat is half the flavour.',
   headnoteInstructions:
-    'The frying pan gets the colour, the pot gets the tenderness. Searing in the pot you will braise in is tempting and it does not work: the sides are too tall, the surface too cool, and the lamb ends up grey.',
+    'The frying pan gets the colour, the pot gets the tenderness. Searing in the pot is tempting, but its sides are too tall and its surface too cool, and the lamb ends up grey.',
 
   equipment: [
-    'A heavy pot with a well-fitting lid, so the rice can steam without drying out (a casserole or any deep pan that seals properly)',
-    'A wide frying pan for searing, separate from the pot, because the colour comes from a hot open surface',
-    'A measuring jug, which sounds trivial until you read the broth step',
+    'A heavy pot with a well-fitting lid, or any deep pan that seals properly, so the rice doesn\'t dry out.',
+    'A measuring jug, which sounds trivial until you read the broth step.',
   ],
 
   tips: [
-    'Taste the broth before the rice goes on and make it saltier than you would want to drink. The rice dilutes it, and after this point there is nothing you can do.',
-    'Skim the fat before you measure, never after. Fat on the surface makes the volume read high and the rice comes out wet.',
-    'Give the lamb room in the pan and sear it in batches. A crowded pan steams, and steamed lamb has no colour to give the broth.',
-    'If the rice comes out a little dry for your taste, nudge up to 450ml of broth next time rather than jumping to a full 1:1 with the rice.',
-    'Splitting the carrots is worth the small extra step. The half that braises with the lamb goes soft and sweet and disappears into the broth, while the half laid under the rice at the end keeps a real bite against the soft grains. Two textures out of one ingredient.',
-    'Serve it with a sharp salad of tomato, raw red onion and green chili. The dish is rich and it wants something bright next to it.',
+    'Always skim before you measure. Floating fat makes the jug read high, and that\'s how polo turns out wet.',
+    'Rice a little dry for your taste? Go up to 450ml of broth next time, not all the way to 1:1 with the rice.',
+    'Splitting the carrots is worth it. The braised half goes soft and sweet, and the half under the rice keeps some bite.',
+    'Serve it with a sharp salad of tomato, raw red onion and green chili. The dish is rich and wants something bright beside it.',
+    'Leftover broth makes an excellent noodle soup, or your next pot of rice. Use it within 3 days or freeze it.',
+    'Save the skimmed fat for roast potatoes. Get the tray smoking hot before the parboiled potatoes go in. They\'ll taste of cumin too.',
   ],
 
   notes: [
-    'Lamb: boneless shoulder works; use 800g and braise for about 1 hour 20 minutes. Bone-in makes a noticeably better broth, which matters here because the broth becomes the rice.',
-    'Stock cube: the lamb broth stands up perfectly well without it, just salt a little harder and taste before the rice goes on. For gluten-free, check the label, as many cubes contain wheat, or leave it out.',
-    'Basmati instead of jasmine: give it 14 minutes rather than 12, and start with 450ml of broth.',
-    'Pressure cooker: braise for 45 minutes under pressure with a full natural release, starting with 500ml of water rather than 700ml. For the rice stage, use only 250ml of broth, 4 minutes under pressure, then a full natural release. Never fill the pot past half full once rice is involved.',
-    'Rice cooker: braise the lamb as written, then layer the broth, lamb, carrots, garlic and rinsed rice into a large rice cooker (1.8 litre or 10 cup) as you would the pot, run a standard white rice cycle and leave it on warm for 10 minutes before opening. Use the same 400ml of measured broth and ignore the fill markings, since the lamb and carrots add moisture of their own.',
+    'Lamb: boneless shoulder works too, in about 1 hour 20 minutes, using 800g. Bone-in makes a noticeably better broth, and the broth becomes the rice.',
+    'Stock cube: fine without it, just salt a little harder. For gluten-free, leave it out or check the label, as many cubes contain wheat.',
+    'Rice: for basmati, give it 14 minutes rather than 12, and start with 450ml of broth.',
+    'Pressure cooker, for the lamb: start with 500ml of water rather than 700ml. 45 minutes at pressure, and let it drop fully by itself.',
+    'Pressure cooker, for the rice: only 250ml of broth, 4 minutes under pressure, then a full natural release. Never fill it past half full once rice is in.',
+    'Rice cooker: layer in a big one (1.8 litre or 10 cup) with the same 400ml broth. Ignore the fill lines. Standard white rice cycle, 10 minutes on warm, unopened.',
   ],
 
   variations: [
-    'Faster, in a rice cooker: swap the bone-in shoulder for 500g of boneless leg or shoulder steak cut into 2cm pieces. Sear them hard, cook the onions golden in the same pan as usual, then layer everything into the rice cooker with 400ml of well seasoned chicken or lamb stock in place of the braising broth and run a standard cycle. About 50 minutes start to finish. It is a genuinely good weeknight pilaf, though the full version carries a richness that comes from shoulder collagen breaking down over the long braise.',
-    'Yellow carrots if you can find them, which is what both Xinjiang and Uzbek cooks traditionally use. They are less sweet than orange ones and hold their shape better through the steam.',
-    'Raisins or drained chickpeas scattered in with the carrots, both traditional and both good.',
-    'Toasted flaked almonds over the top at the end, for something to bite against the soft rice.',
+    'Weeknight version: sear 500g boneless leg or shoulder steak, in 2cm pieces, turn the onions golden, then use a rice cooker (note 6) and 400ml well-seasoned chicken or lamb stock.',
+    'The weeknight one skips the braise, takes about 50 minutes and is a genuinely good pilaf. The full version is richer, because the shoulder has hours to break down.',
+    'Yellow carrots, if you can find them, are what Xinjiang and Uzbek cooks traditionally use. They\'re less sweet than orange and hold their shape better.',
+    'Raisins or drained chickpeas with the carrots, both traditional and both good. Toasted flaked almonds over the top add crunch.',
   ],
 
   storage:
-    'Keeps 3 days in the fridge, and it is genuinely excellent reheated, which is not something you can say about most rice dishes. Tip it into a hot frying pan and leave it alone for a few minutes: the bottom catches and crisps, the lamb browns at its edges, and you get something closer to a fried rice than to leftovers. If you would rather keep it soft, reheat it covered on the hob with a splash of water over low heat so the rice steams back to life instead. Any leftover broth is worth keeping too: refrigerate and use within 3 days or freeze it, and it makes an excellent base for a noodle soup or for the next batch of rice you cook. The skimmed lamb fat deserves a jar as well. Its best use is roast potatoes, the tray smoking hot before the parboiled potatoes go in. It carries the cumin with it, so save it for something that wants to taste of this.',
+    'Chill within an hour and eat within a day. Reheat once, until steaming hot: uncovered in a frying pan to crisp it, or covered with a splash of water for soft rice.',
 
   dropcap: true,
 

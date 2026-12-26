@@ -164,7 +164,7 @@ const recipe: RecipeInput = {
   ],
 
   storage:
-    'Keeps 3 days in the fridge. Reheat the meatballs and rice in a covered pan over a low heat, with a splash of water to loosen the glaze. The meatballs freeze well, glazed or unglazed.',
+    'Meatballs keep 3 days in the fridge. Chill the rice within an hour and eat within a day. Reheat once, with a splash of water, until steaming hot. The meatballs freeze well, glazed or unglazed.',
 
   dropcap: true,
 

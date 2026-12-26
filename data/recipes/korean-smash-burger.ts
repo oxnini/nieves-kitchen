@@ -52,39 +52,40 @@ const recipe: RecipeInput = {
     {
       heading: 'Prep everything first',
       items: [
-        'Chop the kimchi small enough to sit flat on a patty, then squeeze it firmly over a small bowl and keep the juice. Squeezing is what stops the bun going soft, and the juice you press out is the acid in your sauce.',
-        'Taste your gochujang on its own before you mix anything. Brands vary enormously in heat and salt, so the amounts below are a starting point rather than a rule.',
-        'Stir the mayonnaise, gochujang, reserved kimchi juice, rice vinegar, honey and sesame oil together until smooth, then leave it for ten minutes. Gochujang straight from the tub is sharp and pasty, and a short rest lets it loosen into the mayo. Taste again and adjust: more gochujang for heat, more mayo to mellow it, a few more drops of vinegar to wake it up.',
+        'Chop the kimchi small enough to sit flat on a patty, then squeeze it firmly over a small bowl. Keep the juice for the sauce. Wet kimchi makes a soggy bun.',
+        'Taste your gochujang on its own. Two brands can be a whole chili apart, and the salt varies too, so treat the amount here as a starting point.',
+        'Stir all the sauce ingredients together until smooth, then leave for 10 minutes to mellow. Taste again: more gochujang for heat, more mayo to soften it, a few drops of vinegar to wake it up.',
         'Cut the spring onions into 5cm lengths, then split each length into 4 long strips.',
-        'Roll the beef into 2 loose balls without packing them, and put them back in the fridge. Do not salt them yet. Salt worked into raw mince turns a patty bouncy, so it goes on the outside only, once the beef is in the pan.',
-        'Tear off two squares of baking parchment, a little larger than a bun. This is what you smash through.',
+        'Roll the beef into 2 loose balls and put them back in the fridge. Don\'t salt them yet: salt mixed into raw mince makes a bouncy patty.',
+        'Tear off two squares of baking parchment, a little larger than a bun, to smash through.',
       ],
     },
     {
       heading: 'Two pans, two temperatures',
       items: [
-        'Put your heaviest pan, cast iron or stainless, over the highest heat and leave it there for a good 3 to 4 minutes, until it is faintly smoking. Open a window or turn the extractor on now rather than later. This has to be properly, uncomfortably hot.',
-        'While that heats, melt the butter in a second pan over medium heat and toast the buns cut side down until golden, 1 to 2 minutes. Set them aside.',
-        'Keep that second pan on medium, no oil, and scatter 30g of grated mozzarella per burger into a flat round roughly the size of a bun. Leave them completely alone for 2 to 3 minutes, until the undersides are lacy and gold and the tops have just melted. Slide them out onto a plate. The cheese wants steady medium heat, not the fierce heat the beef needs, which is exactly why it lives in its own pan.',
+        'Put your heaviest cast iron or stainless pan, never non-stick, over the highest heat for a good 3 to 4 minutes, until it\'s faintly smoking. Open a window or turn the extractor on now, not later.',
+        'Meanwhile, melt the butter in a second pan over medium heat. Toast the buns cut side down for 1 to 2 minutes, until golden, then set them aside.',
+        'Keep the second pan on medium, with no oil. Scatter in the mozzarella as two flat, bun-sized rounds, 30g each. Leave for 2 to 3 minutes, until lacy and gold underneath and just melted on top. Slide onto a plate.',
       ],
     },
     {
       heading: 'Smash the patties',
       items: [
-        'Take the beef straight from the fridge into the dry, screaming pan, well apart. Lay a square of parchment over each ball and smash it flat and hard within the first twenty seconds, leaning your weight on a second spatula or the base of a small saucepan, and holding the press for a slow count of ten so it does not spring back. Peel the parchment off.',
-        'Smashing while the beef is still cold is the whole trick. There are no rendered juices to squeeze out yet, and every bit of the patty lands flat against the hot metal. Thinner means more crust, thicker means more juice, so smash to whatever side of that trade you like.',
-        'Season the tops with salt and pepper, and do not press again. A second smash later on is what dries a burger out.',
-        'Lay the spring onion strips in the beef fat alongside and turn them once or twice as they soften and char in spots.',
-        'After 2 to 2 and a half minutes the edges will be deep brown and frilly. Scrape underneath firmly with a stiff metal spatula, hard enough that the whole crust comes up with the patty, and flip. Season the seared side too.',
-        'Lay a mozzarella crisp on each patty, melty side down onto the beef, crisp side up. Give it one more minute: the hot patty softens the underside of the crisp while the top stays brittle, so you get melt and crunch in a single layer. Cut into the thickest part of one patty to check: minced beef should have no pink left, so give both another 30 seconds if it does. Lift the spring onions out.',
+        'Take the beef straight from the fridge and set the balls well apart in the dry, smoking pan. Lay a square of parchment over each.',
+        'Within the first 20 seconds, smash them flat with a spatula or the base of a small saucepan. Lean on each for a slow count of ten so it doesn\'t spring back, then peel off the parchment. Thinner means more crust, thicker means more juice.',
+        'Season the tops with salt and pepper, and don\'t press again.',
+        'Lay the spring onion strips in the beef fat alongside. Turn them once or twice as they soften and char in spots.',
+        'After 2 to 2 and a half minutes, the patty edges will be deep brown and frilly. Scrape hard underneath with a stiff metal spatula so the whole crust comes up, then flip. Season the seared side too.',
+        'Lay a mozzarella crisp on each patty, melty side down. Give it 1 more minute, so the underside softens while the top stays brittle.',
+        'Cut into the thickest part of one patty to check there\'s no pink left. If there is, give both another 30 seconds. Lift the spring onions out.',
       ],
     },
     {
       heading: 'Build and eat',
       items: [
-        'Spread the sauce on both cut faces, the bottom bun included. The sauce on the bottom is not just for flavour, it is the layer that keeps the kimchi from soaking through.',
-        'Bottom bun, patty with its crisp, kimchi, spring onion strips, top bun.',
-        'Eat it straight away, standing at the hob if that is what it takes. Nothing about this burger improves with waiting.',
+        'Spread the sauce on both cut sides of the buns. The bottom layer keeps the kimchi from soaking through.',
+        'Stack it up: bottom bun, patty with its crisp, kimchi, spring onions, top bun.',
+        'Eat it straight away, standing at the hob if that\'s what it takes. The crisp softens as it waits, and a thin patty dries out if you reheat it.',
       ],
     },
   ],
@@ -98,52 +99,47 @@ const recipe: RecipeInput = {
   isDairyFree: false,
 
   quote:
-    'A smash burger given a Korean accent, where the cheese never touches the patty until it has already turned into a crisp.',
+    'A smash burger with a Korean accent, where the cheese turns into a crisp before it ever touches the patty.',
   description:
-    'The bones of this are an American smash burger, cold beef flattened into a screaming pan so the whole underside turns to crust. Everything on top of it is Korean. The onions are spring onions, cut into long strips and charred in the beef fat. The sauce is gochujang loosened with mayo and the juice squeezed out of the kimchi, and the chopped kimchi itself goes on for sourness and crunch. The mozzarella is the part I am proudest of: it is crisped separately into a lacy round, then laid on the patty melty side down, so one layer gives you both the pull of melted cheese and a shatter on top. It is a twenty minute burger that eats like something ordered at a counter.',
+    'This is an American smash burger with Korean toppings: charred spring onions, chopped kimchi, and a gochujang mayo sharpened with the kimchi\'s own juice. The mozzarella is the part I\'m proudest of. It\'s crisped separately into a lacy round, so one layer gives you both the pull of melted cheese and a proper crunch. It takes twenty minutes and tastes like something you ordered at a counter.',
   attribution: 'A Nieves\'s Kitchen original',
 
   headnoteIngredients:
-    'Use mince with a real fat content, around 20%. Fat is what renders into the pan and fries the crust, and lean beef will give you a grey, sad patty however hot the pan is. Grate the mozzarella from a block: the pre-shredded bags are dusted with anti-caking starch that stops it flowing into a proper lace.',
+    'Buy mince with around 20% fat. The fat fries the crust, and lean beef gives you a grey, sad patty however hot the pan is. Grate the mozzarella from a block: the starch on pre-shredded cheese stops it going lacy.',
   headnoteInstructions:
-    'The actual cooking takes about four minutes, so have the sauce mixed, the onions cut and the kimchi squeezed before any beef goes near the heat. The one thing worth waiting for is the pan. If it is not faintly smoking, it is not ready.',
+    'The patties take about four minutes, so have everything prepped first. The one thing worth waiting for is the pan. If it isn\'t faintly smoking, it isn\'t ready.',
 
   equipment: [
-    'Two pans, because the beef and the cheese want completely different heats. The patties need your heaviest cast iron or stainless pan, and anything else will do for the buns and the cheese crisps.',
-    'Nothing non-stick for the patties. The coating will not take this heat, and a patty that grips the pan is exactly how the crust forms in the first place.',
-    'A stiff metal spatula for the flip, plus a second spatula or the base of a small saucepan to lean on when you smash.',
-    'Baking parchment to smash through, so the patty releases cleanly instead of tearing in half on the spatula.',
+    'Your heaviest cast iron or stainless pan for the beef. Any second pan will do for the buns and cheese, which need a gentler heat.',
+    'A stiff metal spatula for the flip, plus a second spatula or a small saucepan to lean on when you smash.',
   ],
 
   tips: [
-    'Cold beef, hot pan. Both halves matter. Beef from the fridge into a faintly smoking pan is the only route to a proper crust.',
-    'Smash within the first twenty seconds and hold the press for a count of ten. After that, hands off. Pressing a second time later just squeezes the juice out onto the pan.',
-    'Do not use a non-stick pan. High heat wrecks the coating, and sticking is not the enemy here, it is the mechanism. Stainless actually grips better than cast iron.',
-    'Give each patty real space. Crowding drops the pan temperature and you end up steaming the beef instead of searing it.',
-    'Salt on the outside only, and on both faces. Season the top after the smash and the seared side after the flip.',
-    'Grate the mozzarella yourself. Bagged pre-shredded cheese is coated in starch and will not lace properly.',
-    'Do not touch the cheese while it sets. Nudging it before the underside crisps tears the round apart.',
-    'Sauce the bottom bun as well as the top. It is the waterproof layer between the bun and the kimchi.',
-    'Taste your gochujang before you build the sauce. Two brands can be a whole chili apart.',
+    'I like my kimchi a tiny bit sour for this. It cuts through the richness.',
+    'High heat wrecks a non-stick coating, and the beef needs to grip the pan to form its crust. Stainless actually grips better than cast iron.',
+    'Smash while the beef is cold, before there are any juices to squeeze out. A second press later is what dries a burger out.',
+    'Give each patty real space. Crowd the pan and it cools down, so the beef steams instead of searing.',
+    'Don\'t touch the cheese while it sets. Nudge it before the underside crisps and the round tears apart.',
+    'Trying the pajeori below? Dress it at the last second: salt wilts it fast. It\'s sharper than charred onions, and cuts the fat beautifully.',
   ],
 
   notes: [
-    'Mince: leaner mince will cook fine, it just browns less. Add a teaspoon of neutral oil to the pan to make up for the missing fat.',
-    'Buns: a brioche bun works if you cannot find sesame, though you lose a little of the toast.',
+    'Mince: leaner mince cooks fine, it just browns less. Add a teaspoon of neutral oil to the pan to make up for the missing fat.',
+    'Buns: brioche works if you can\'t find sesame, though you lose a little of the toast.',
     'Mozzarella: check the label for microbial or vegetarian rennet, or buy halal-certified. Fresh mozzarella balls hold far too much water to crisp.',
-    'Gochujang: check the label.',
+    'Gochujang: some brands add alcohol, so check the label.',
     'Rice vinegar: apple cider vinegar or a squeeze of lemon works too.',
   ],
 
   variations: [
-    'Swap the charred spring onions for pajeori, the raw scallion salad Korean grills serve alongside rich beef. Sit the cut strips in ice water for a few minutes so they curl and lose their bite, drain them well, then toss with a pinch of gochugaru, a splash of rice vinegar, a little sesame oil and sesame seeds. Dress it at the last second, because the salt wilts it fast. Charring makes the onions sweeter, this makes them sharper, and against a fatty patty the sharper version cuts beautifully.',
-    'Caramelise the kimchi instead of using it raw. Fry the chopped kimchi in the beef fat for 2 to 3 minutes until the edges catch and crisp. It goes deeper and sweeter, and cooking off the water is one more thing keeping the bun intact.',
-    'Double smash: two thinner 80g patties per burger instead of one, with the mozzarella crisp on the top patty. More crust per bite, which is the whole argument for smashing in the first place.',
+    'Pajeori (raw spring onion salad): ice the strips a few minutes to curl, drain, toss with sesame oil, sesame seeds, a pinch of gochugaru and a splash of rice vinegar.',
+    'Caramelised kimchi: fry it in the beef fat for 2 to 3 minutes, until the edges catch and crisp. It goes deeper and sweeter, and makes the bun less wet.',
+    'Double smash: two thin 80g patties in each burger, crisp on the top one. For this version only, buy 320g of mince. More crust per bite.',
     'Add a fried egg with a runny yolk on top of the spring onions.',
   ],
 
   storage:
-    'This is a cook-to-order burger. The crisp softens and the thin patty dries out on reheating, so there is no good way to keep a built one. The sauce is the exception and keeps in a sealed jar in the fridge for 3 to 4 days, getting slightly better on day two. Cut spring onions keep a day or two wrapped in damp kitchen paper.',
+    'Built burgers don\'t keep. The sauce lasts 3 to 4 days in a sealed jar in the fridge, slightly better on day two. Cut spring onions last a day or two in damp kitchen paper.',
 
   dropcap: true,
 

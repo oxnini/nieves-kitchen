@@ -1,29 +1,33 @@
 // data/short-method/uyghur-lamb-polo.ts
 const method: string[][] = [
   [
-    'Rinse the rice until clear and leave to drain. Do not soak.',
+    'Rinse the rice until the water runs clear, then leave to drain. Don\'t soak.',
   ],
   [
-    'Medium-high, dry pan: lamb fat side down, sear in batches until deeply coloured. Move to a heavy pot.',
-    'Cook the onions in the fat until golden. Add the 2 tsp of cumin seeds, 30 seconds. Into the pot.',
-    'Deglaze the pan with a little of the water and add to the pot.',
-    'Add the remaining water, half the white pepper, black pepper, salt and stock cube. Boil, then barely simmer, covered.',
-    'Braise for about 1 hour 45 minutes, until the lamb gives easily. If not, another 20 minutes.',
-    'With about 30 minutes left, stir in half the carrots.',
+    'Medium-high heat, dry frying pan: lamb in fat side down for a minute or two.',
+    'Sear in batches, with room, until deeply browned. Move to a heavy pot.',
+    'Cook the onions in the lamb fat until soft and properly golden.',
+    'Add the 2 tsp of cumin seeds for 30 seconds. Into the pot, then scrape up the brown bits with a little water.',
+    'Add the remaining water, half the white pepper, the black pepper, salt and stock cube. Boil, then barely simmer, covered.',
+    'Braise for about 1 hour 45 minutes. Stir in half the carrots with about 30 minutes left.',
+    'The lamb should give with almost no resistance. If not, another 20 minutes.',
   ],
   [
     'Lift out the lamb. Skim the fat first, then ladle the broth into a jug.',
-    'Keep 400ml, reducing or topping up with water. Season until noticeably too salty.',
-    'Stir in the remaining white pepper.',
+    'Keep 400ml, boiling it down or topping up with water.',
+    'Taste and season until noticeably too salty to drink.',
+    'Stir in the rest of the white pepper.',
   ],
   [
-    'Layer in the pot, without stirring: broth, lamb, raw carrots, garlic bulb, then the rice, pressed level.',
+    'Broth back in the pot and bubbling, then lamb, raw carrots, garlic bulb in the middle.',
+    'Spread the rice on top and press level. Don\'t stir.',
     'Lid on, lowest heat, 12 minutes.',
-    'Off the heat, lid still on, for 10 minutes.',
+    'Off the heat for 10 minutes, lid still on.',
   ],
   [
     'Toast the remaining ½ tsp of cumin seeds in a dry pan for under a minute. Crush roughly.',
-    'Lift out the garlic. Fork the rice through the carrots and plate with the lamb, garlic and cumin.',
+    'Lift out the garlic. Fork the rice up through the carrots and pile onto a platter, lamb on top.',
+    'Garlic in the middle for squeezing, toasted cumin over everything.',
   ],
 ];
 

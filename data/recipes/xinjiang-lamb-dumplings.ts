@@ -59,36 +59,38 @@ const recipe: RecipeInput = {
     {
       heading: 'Make the filling',
       items: [
-        'Grate the carrot, finely mince the onion, chop the spring onions, and roughly chop the coriander. Add them to a large bowl with the lamb mince.',
-        'Add the soy sauce, dark soy, sesame oil, cumin, white pepper, salt, grated ginger, the chili flakes if using, and the tablespoon of water. Mix firmly in one direction until the filling turns slightly sticky and holds together. That stickiness is what keeps it juicy and stops it falling apart in the wrapper.',
+        'Grate the carrot, finely mince the onion, and chop the spring onions and coriander. Put them in a large bowl with the lamb mince.',
+        'Add the soy sauce, dark soy, sesame oil, cumin, white pepper, salt, ginger, the tablespoon of water, and the chili flakes if using.',
+        'Mix firmly in one direction until it turns slightly sticky and holds together. That\'s what keeps it juicy, and stops it falling apart in the wrapper.',
       ],
     },
     {
       heading: 'Wrap',
       items: [
-        'Set out a small bowl of water. Place about a tablespoon of filling in the centre of a wrapper, keeping it clear of the edges. Try not to overpack it, a fuller wrapper is much harder to seal and more likely to split.',
-        'Run a wet finger around the rim of the wrapper, fold it over the filling, and press the edges to seal, pleating along the top if you like. Any fold works as long as it is sealed shut. Set each finished dumpling on a lightly floured tray so they do not stick.',
+        'Set out a small bowl of water. Put about a tablespoon of filling in the centre of a wrapper, clear of the edges.',
+        'Run a wet finger around the rim, fold the wrapper over and press the edges to seal. Pleat the top if you like. Any fold works as long as it\'s sealed shut.',
+        'Set each one on a lightly floured tray so they don\'t stick.',
       ],
     },
     {
       heading: 'To steam (my preference)',
       items: [
-        'Use a steamer basket with holes and either lay down a liner or brush the base with a little oil, so the dumplings do not stick. Arrange them with a little space between each one.',
+        'Line a steamer basket, or brush the base with a little oil. Arrange the dumplings with a little space between them.',
         'Steam over boiling water for about 12 minutes, until cooked through.',
       ],
     },
     {
       heading: 'To pan-fry',
       items: [
-        'Heat a thin layer of oil in a pan over medium-high heat and set the dumplings in flat side down. Cook until the bottoms are golden and crisp.',
-        'Pour in about 8 tablespoons of chicken stock or water, enough to steam them but not drown them, and cover with a lid straight away. Let them steam until the liquid has evaporated.',
-        'Lift the lid and cook for another minute or two so the bottoms crisp back up, then lift them out.',
+        'Heat a thin layer of oil in a pan over medium-high heat. Set the dumplings in flat side down and cook until golden and crisp underneath.',
+        'Pour in about 8 tablespoons of chicken stock or water, enough to steam them but not drown them. Cover straight away and leave until the liquid has evaporated.',
+        'Lift the lid and give them another minute or two so the bottoms crisp back up. Cut one open to check there\'s no pink inside.',
       ],
     },
     {
       heading: 'To serve',
       items: [
-        'Stir together a dipping sauce of soy sauce, black vinegar, chili oil, and a little chopped coriander, adjusting each to taste. Serve the dumplings hot with the sauce alongside.',
+        'Stir together soy sauce, black vinegar, chili oil and a little chopped coriander, adjusting each to taste. Serve the dumplings hot, with the sauce alongside.',
       ],
     },
   ],
@@ -102,28 +104,29 @@ const recipe: RecipeInput = {
   isDairyFree: true,
 
   quote:
-    'Shop-bought wrappers and a cumin-heavy lamb filling: this is my easy weeknight way into Xinjiang dumplings, steamed if I want them light or pan-fried for a crisp base.',
+    'My easy weeknight way into Xinjiang dumplings: a cumin-heavy lamb filling, steamed if I want them light or pan-fried for a crisp base.',
   description:
-    'These are my Xinjiang style lamb dumplings, built around cumin, ginger, and plenty of spring onion and coriander. I keep them easy by using shop-bought wrappers from the Chinese supermarket, which are cheap and come in generous packs, so the only real work is the filling and the folding. One filling, two ways to finish: steam them for something lighter, or pan-fry them for a golden, crisp base. Either way they freeze well, so I usually make a big batch.',
+    'I once posted these lamb dumplings on Reddit and ended up typing out the full recipe for every stranger who asked. They\'re full of cumin, ginger, spring onion and coriander. I like them steamed: that\'s how I first had them, and I just love the texture of the wrapper. They freeze well, so I usually make a big batch.',
   attribution: 'A Nieves\'s Kitchen original',
   headnoteInstructions:
-    'The filling and folding are the same either way. When it comes to cooking, pick one method: steaming keeps them lighter, pan-frying gives you a crisp base.',
+    'The filling and folding are the same however you cook them. After that, pick one method: steam or pan-fry.',
 
   equipment: [
-    'Something to steam in (a basket, a colander or sieve over a pot, or a heatproof plate on a trivet)',
-    'A lidded frying pan, if you want to crisp the bottoms',
+    'Something to steam in: a basket, a colander or sieve over a pot, or a heatproof plate on a trivet.',
+    'A lidded frying pan, if you want to crisp the bottoms.',
   ],
 
   tips: [
-    'Use lamb mince that is not too lean. A little fat keeps the filling juicy, though leaner mince still tastes good.',
-    'Mix the filling until it feels slightly sticky and tacky. That is the sign it will hold together and stay juicy.',
-    'Do not overfill. A heaped tablespoon is plenty, and a fuller wrapper is much harder to seal cleanly.',
-    'For steaming, either line the basket or brush it with a little oil. Skipping this is how dumplings weld themselves to the steamer.',
+    'Cook or freeze them within about 30 minutes of folding, so the wrappers don\'t go soggy.',
+    'Buy the wrappers from a Chinese supermarket. They\'re cheap and come in generous packs, so the only real work is the filling and the folding.',
+    'Use lamb mince that isn\'t too lean. A little fat keeps the filling juicy, though leaner mince still tastes good.',
+    'Don\'t overfill. A heaped tablespoon is the most they\'ll take. Any fuller and they\'re harder to seal and more likely to split.',
+    'Don\'t skip the liner or the oil when steaming. That\'s how dumplings weld themselves to the basket.',
   ],
 
   notes: [
-    'Soy sauce: check the labels.',
-    'White pepper: no white pepper? Black pepper works in its place.',
+    'Soy sauce: check the labels, light and dark.',
+    'White pepper: black pepper works in its place.',
     'Chicken stock: water works just as well. If you use stock, check the label or buy halal-certified.',
   ],
 
@@ -133,7 +136,7 @@ const recipe: RecipeInput = {
   ],
 
   storage:
-    'These freeze beautifully, so it is worth making a big batch. Freeze the raw dumplings in a single layer on a tray until solid, then tip them into a bag. Cook them straight from frozen, adding a couple of extra minutes. Cooked dumplings keep in the fridge for 2 to 3 days.',
+    'Freeze raw in a single layer on a tray, then bag them once solid. Cook from frozen, adding a couple of extra minutes. Cooked dumplings keep 2 to 3 days in the fridge.',
 
   dropcap: true,
 

@@ -3,11 +3,13 @@ const method: string[][] = [
   [
     'Rinse the rice until clear. Cook your usual way, with the salt and oil.',
     'Pull the tendon from each chicken fillet. Cut each into three strips.',
-    'Rub with the bicarbonate for exactly 15 minutes. Rinse very well and pat dry.',
+    'Rub with the bicarbonate and leave for exactly 15 minutes. Start the shallots.',
+    'Rinse the chicken very well and pat dry.',
   ],
   [
     'Slice the shallots very thinly, separate into rings and toss with the oil and salt.',
-    'Air-fry at 120°C for about 25 minutes, shaking every 5. Halfway, drop to 115°C, or 110°C if colouring quickly.',
+    'Spray lightly with oil. Air fry at 120°C for about 25 minutes, shaking every 5.',
+    'Halfway, drop to 115°C, or 110°C if colouring quickly. Watch closely.',
     'When deep golden, drain on kitchen paper to crisp.',
   ],
   [
@@ -15,8 +17,10 @@ const method: string[][] = [
     'Fry in the oil over medium-high heat for about 8 minutes, until crisp all over. Lift out, keep the oil.',
   ],
   [
-    'Medium heat: bubble a quarter of the can, the thick cream, for 3 to 5 minutes, until it splits.',
-    'Low heat: fry the curry paste for 4 to 5 minutes, stirring constantly, until darker and fragrant.',
+    'Spoon the thick cream, about a quarter of the can, into a wide pan over medium heat.',
+    'Bubble for 3 to 5 minutes, until it splits and smells nutty. Not splitting? Move on.',
+    'Turn the heat to low and add the curry paste. Mind the fumes.',
+    'Fry for 4 to 5 minutes, stirring constantly, until darker and fragrant.',
   ],
   [
     'Stir in the remaining coconut milk, stock, lime leaves, fish sauce and both sugars.',
