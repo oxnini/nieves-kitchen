@@ -70,30 +70,35 @@ const recipe: RecipeInput = {
     {
       heading: 'Before you start',
       items: [
-        'Toss the beef with the bicarbonate of soda and the tablespoon of water, massaging it until the water has been absorbed. Mix in the teaspoon of light soy, the cornflour and the teaspoon of oil, and leave it for 20 minutes. This velveting is what keeps the beef silky through a fierce sear.',
-        'Bring a large pan of water to the boil. Cook fresh noodles for 1 minute, stirring to loosen them, or dried noodles for 1 minute less than the packet says. Drain, rinse under cold water and drain again really well, shaking the colander hard. Spread them out on a tray or a clean tea towel for a few minutes so the surface water steams off, then toss them with the teaspoon of oil. Dry noodles crisp; wet ones only steam.',
-        'Stir the oyster sauce, dark soy, sugar, white pepper and water together in a small bowl. Keep the tablespoon of light soy separate, in a little cup by the hob. Slice the onion and pepper, mince the garlic, grate the ginger and cut the spring onions, so everything is within reach before the wok goes on.',
+        'Massage the bicarbonate of soda and the tablespoon of water into the beef until the water is absorbed. Mix in its light soy, cornflour and oil, and leave for 20 minutes. This is what keeps it silky.',
+        'Boil fresh noodles for 1 minute, stirring to loosen them. If the packet says steamed, check at 30 seconds. Dried ones need 1 minute less than their packet says. Rinse under cold water and drain hard.',
+        'Spread the noodles on a tray or clean tea towel for a few minutes so the water steams off, then toss with their teaspoon of oil. Wet noodles won\'t crisp.',
+        'Stir the oyster sauce, dark soy, sugar, white pepper and water together. Keep the tablespoon of light soy separate, in a little cup by the hob. Cut the vegetables and get the garlic and ginger ready.',
       ],
     },
     {
       heading: 'Crisp the noodles',
       items: [
-        'Heat a wok or your largest frying pan over high heat until it just starts to smoke. Add 1 tablespoon of the oil and swirl it round, then turn the heat down to medium-high. (A non-stick pan should not be heated empty: put the oil in first and wait until it shimmers.) Spread the noodles out in a thin, even layer. If your pan is smaller than 30cm across, do this in two batches, splitting the oil between them, because a heap of noodles steams instead of crisping.',
-        'Leave them completely alone for 2 to 3 minutes, until golden and crisp underneath when you lift an edge. Flip them in sections, drizzle another half tablespoon of oil round the edge of the pan, and give them 2 minutes more. Patchy is right: some strands crisp and toasty, some still soft. Tip them onto a plate.',
+        'Heat a wok or your largest frying pan over high heat until it just starts to smoke. Swirl in 1 tablespoon of the oil and turn down to medium-high. Non-stick? Never heat it empty: put the oil in first and wait until it shimmers.',
+        'Spread the noodles out in a thin, even layer. If your pan is smaller than 30cm, do this in two batches and split the oil between them, because a heap of noodles steams.',
+        'Leave them completely alone for 2 to 3 minutes, until golden and crisp underneath when you lift an edge.',
+        'Flip them in sections, drizzle another half tablespoon of oil round the edge of the pan and give them 2 minutes more. Patchy is right: some strands crisp, some still soft. Tip onto a plate.',
       ],
     },
     {
       heading: 'Sear the beef',
       items: [
-        'Put the pan back over high heat until it smokes again and add 1 tablespoon of the oil. Lay the beef in a single layer, working in two batches if it will not fit without overlapping, and leave it for 30 to 45 seconds, until browned underneath. Turn it and give it 30 seconds more. It should still be pink in places, since it finishes cooking in the final toss. Lift it into a bowl, not onto the noodles, so its juices do not soften the crisp bits.',
+        'Get the pan smoking again over high heat, then add 1 tablespoon of the oil (non-stick: oil first, until it shimmers). Lay the beef in a single layer, in two batches if it overlaps, and leave it for 30 to 45 seconds, until browned underneath.',
+        'Turn it and give it 30 seconds more. It should still be pink in places, because it\'s going back in later. Lift it into a bowl, not onto the noodles, or its juices will soften them.',
       ],
     },
     {
       heading: 'Bring it together',
       items: [
         'Add the last half tablespoon of oil to the pan over high heat. Stir-fry the onion and pepper for 1 minute, until just softening at the edges, then add the garlic and ginger for 30 seconds, until fragrant.',
-        'Tip in the noodles and the beef with any juices, and toss for 30 seconds, breaking up the noodles, until everything is hot.',
-        'Push everything into the middle so a ring of bare, hot metal shows round the edge of the pan. Drizzle the tablespoon of light soy round that ring, the rim of the wok or the outer edge of a frying pan, not straight onto the noodles. It should hiss and bubble the moment it lands; if it does not, give the pan another 30 seconds on high before you pour. Toss straight away. Then pour the sauce over and keep lifting and folding for 30 to 45 seconds, until every strand is evenly brown and nothing pools in the bottom of the pan.',
+        'Tip in the noodles and the beef with any juices. Toss for 30 seconds, breaking up the noodles, until everything is hot.',
+        'Push everything into the middle to bare the pan\'s hot edge. Drizzle the tablespoon of light soy round it. It should hiss and bubble as it lands. If the first drops don\'t, give it 30 seconds on high before the rest. Toss straight away.',
+        'Pour the sauce over and keep lifting and folding for 30 to 45 seconds, until every strand is evenly brown and nothing pools in the bottom of the pan.',
         'Add the beansprouts and spring onions and toss for 30 to 60 seconds, just until the sprouts are hot but still crunchy. Take the pan off the heat and toss through the sesame oil.',
         'Pile onto plates and spoon about 2 teaspoons of chili crisp over each one, crunchy bits and oil together, to stir in at the table.',
       ],
@@ -109,45 +114,43 @@ const recipe: RecipeInput = {
   isDairyFree: true,
 
   quote:
-    'Noodles left alone in a hot wok until their edges turn crisp and toasty, tossed with silky beef and a splash of soy that sizzles down the rim, with a spoon of chili crisp on top.',
+    'Crisp-edged noodles, silky beef and crunchy beansprouts, with a spoon of chili crisp on top.',
   description:
-    'Chow mein simply means fried noodles, and the Cantonese way with them is a hot wok, very little sauce and noodles that pick up crisp, toasty edges rather than turning soft and slippery. This version keeps to that. The beef is velveted with a pinch of bicarb and a little cornflour, so it stays silky through a hard sear. The noodles are boiled for just a minute, dried properly and left alone in the pan until they crisp in patches. The light soy goes round the hot rim of the wok, where it sizzles and catches before it reaches the noodles, which gives a smokier edge than pouring it straight in, and ginger goes in alongside the garlic. To finish, a spoonful of chili crisp over each plate adds heat, crunch and a little more oil to bind it all.',
+    'I was never the biggest noodle fan, but my sister loves chow mein, so I really like making it for her. It\'s an easy, quick dish: a very hot wok, not much sauce, and noodles that go crisp in places instead of soft and slippery. Chow mein simply means fried noodles, and this is the Cantonese way with them.',
   attribution: 'A Nieves\'s Kitchen take on a Cantonese classic',
 
+  headnoteIngredients:
+    'Thin fresh egg noodles labelled Hong Kong style or chow mein, from a Chinese supermarket, are worth looking for. I\'ve also used packaged ones from a normal UK supermarket, and it still tasted good.',
   headnoteInstructions:
-    'Once the wok is hot it all happens in about 10 minutes, in stages that reuse the same pan: noodles, then beef, then vegetables, then everything back together. Have every bowl and cup lined up by the hob before you start, and use the 20 minutes the beef sits to cook and dry the noodles.',
+    'Sort the noodles while the beef sits, and line up every bowl by the hob. Once the wok is hot, it\'s all over in about 10 minutes.',
 
   equipment: [
-    'A wok, or the largest frying pan you have, ideally 30cm or more, so the noodles can spread out thinly enough to crisp. In a smaller pan, crisp the noodles in two batches.',
+    'A wok or a very wide frying pan, ideally 30cm or more, so the noodles have room to crisp.',
   ],
 
   tips: [
-    'Dry noodles are the whole trick. After rinsing, shake them hard and let them sit spread out for a few minutes. Any water left on them turns the crisping stage into steaming.',
-    'Leave the noodles alone. Stirring is what stops them crisping, so let them sit until they are golden underneath before you flip, and do not worry about turning them in one piece.',
-    'The soy round the rim is worth the extra second. It lands on bare, hot metal instead of on the noodles, sizzles and caramelises as it runs in, and gives the noodles a smoky, restaurant-wok taste that a home hob rarely gets otherwise. Poured straight on, it only makes them wet.',
-    'Sear the beef in one layer and take it out while it is still pink in places. It goes back in at the end and finishes cooking in the final toss.',
-    'A quarter teaspoon of bicarb is plenty for this much beef. Any more and it can taste faintly soapy.',
-    'If you are cooking for two, this makes two very generous plates, at about 990 kcal each rather than 660 for three.',
+    'Pour the last soy onto bare metal, not the noodles. It sizzles and tastes smoky. Straight on, it only makes them wet.',
+    'Stick to a quarter teaspoon of bicarb. Any more and the beef can taste faintly soapy.',
+    'Cooking for two? This makes two very generous plates, at about 990 kcal each instead of 660 for three.',
+    'Sliced fresh green chili and a handful of coriander are both good on top.',
   ],
 
   notes: [
-    'Beef: sirloin works in place of flank or rump. Boneless chicken thigh works too, velveted the same way; make sure it reaches 74°C inside.',
-    'Soy and oyster sauce: check the labels. No suitable oyster sauce? A mushroom-based vegetarian stir-fry sauce does the same job, with the same body and gloss.',
-    'Noodles: look for thin fresh egg noodles labelled Hong Kong style or chow mein in the chiller of a Chinese supermarket. Or use 200g dried thin egg noodles, or about 450g ready-to-wok noodles (three 150g pouches): skip the boiling, loosen them under the hot tap, drain and let them dry for a few minutes.',
-    'Red pepper: a carrot in matchsticks, or any crunchy vegetable sliced thin, works in its place.',
-    'Chili crisp: the classic Lao Gan Ma Spicy Chili Crisp is meat-free, but some jars in the same range contain beef or chicken, so check the label.',
+    'Beef: sirloin works too. So does boneless chicken thigh, marinated the same way, as long as you cook it until it reaches 74°C inside.',
+    'Soy and oyster sauces: check the labels, since some contain alcohol. A mushroom-based vegetarian stir-fry sauce can replace the oyster sauce, with the same body and gloss.',
+    'Noodles: I haven\'t tried dried ones, but 150g should be about right. With three 150g ready-to-wok pouches, skip the boiling, loosen under the hot tap, then drain and dry.',
+    'Red pepper: carrot matchsticks or any crunchy vegetable, sliced thin. More greens? Add 2 halved heads of pak choi, or a cut-up bunch of choy sum, with the onion.',
+    'Chili crisp: the classic Lao Gan Ma Spicy Chili Crisp is meat-free, but some jars in the range contain beef or chicken, so check the label.',
   ],
 
   variations: [
-    'Crispy noodle cake, the Hong Kong way: fry all the noodles as one round cake, about 3 minutes a side with a little extra oil, until crisp on both faces. Slide it onto a plate, stir-fry the beef and vegetables with the sauce plus 3 tablespoons of water and half a teaspoon of cornflour, and pour it over the top.',
-    'Soft, lo mein style: skip the crisping, and toss the boiled noodles straight in with the beef and vegetables. Softer and saucier.',
-    'More greens: halve 2 heads of pak choi, or cut a bunch of choy sum into lengths, and add them with the onion.',
+    'Noodle cake: crisp the noodles as one round, 3 minutes a side. Stir-fry everything else, adding 3 tablespoons water and ½ teaspoon cornflour to the sauce, and pour over.',
+    'Soft, lo mein style: skip the crisping and toss the boiled noodles straight in with the beef and vegetables.',
     'Black pepper beef: add a teaspoon of coarse black pepper to the beef as it marinates and another to the sauce.',
-    'Pile on sliced fresh green chili and a handful of coriander with the chili crisp.',
   ],
 
   storage:
-    'Best eaten straight from the wok, while the noodles still have their crisp edges. Leftovers keep in the fridge for up to 2 days. Reheat them in a hot wok or frying pan with a splash of water, tossing until hot through; the noodles will be softer the second time. Add the chili crisp fresh.',
+    'Best straight away. Leftovers keep in the fridge for up to 2 days. Toss in a hot pan with a splash of water until hot all the way through, and add fresh chili crisp.',
 
   dropcap: true,
 

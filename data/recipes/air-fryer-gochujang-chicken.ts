@@ -48,23 +48,25 @@ const recipe: RecipeInput = {
     {
       heading: 'Coat the chicken',
       items: [
-        'Get the rice underway. Pat the chicken dry with kitchen paper, then slice it into even strips about 1cm thick.',
-        'Toss the strips with the garlic powder, salt and pepper. Coat them in the sweet potato starch, shake off the excess and mist with olive oil so there are no dry patches.',
+        'Get the rice on. Pat the chicken dry with kitchen paper, then slice it into strips about 1cm thick.',
+        'Toss the strips with the garlic powder, salt and pepper. Coat them in the sweet potato starch and shake off the excess.',
+        'Mist with olive oil until you can\'t see any dry patches.',
       ],
     },
     {
       heading: 'Air-fry',
       items: [
-        'Arrange the strips in a single layer with a little space between them. Air-fry at 205°C for about 12 minutes, shaking the basket two or three times. Each time you shake, mist any pale, dry-looking patches with a little more oil. If your air fryer tops out at 200°C, cook at 200°C and allow a minute or two longer (see note 3). If the basket is small, cook in batches rather than piling the strips on top of each other.',
-        'Cook until the thickest strip reaches 75°C at the centre for 30 seconds. If you don\'t have a thermometer, cut through the thickest piece: it should be steaming hot throughout, with no pink meat and clear juices. Cook longer if needed.',
-        'For an extra-crunchy shell, give the cooked chicken a second round of 3 to 5 minutes at the same temperature just before glazing. It is optional, and the strips are good without it.',
+        'Lay the strips in a single layer with a little space between them. If they don\'t all fit, cook in batches rather than piling them up.',
+        'Air-fry at 205°C for about 12 minutes, shaking the basket two or three times. Mist any pale, dry-looking patches with more oil at each shake. If yours only goes to 200°C, allow a minute or two longer.',
+        'Check that the thickest strip reaches 75°C at the centre for 30 seconds. No thermometer? Cut it open: it should be steaming hot throughout, with no pink meat and clear juices. If it isn\'t, cook it longer.',
+        'For an extra-crunchy shell, air-fry the cooked strips for another 3 to 5 minutes at the same temperature, just before glazing. This is optional, and they\'re good without it.',
       ],
     },
     {
       heading: 'Glaze and serve',
       items: [
-        'While the chicken cooks, stir together the gochujang, honey and rice vinegar. Add warm water a little at a time if the glaze is too thick to toss. For a thicker glaze, skip the water and gently simmer the glaze on its own until it lightly coats a spoon, then take it off the heat.',
-        'Just before serving, toss the hot chicken in enough glaze to coat it lightly. Serve straight away with the white rice. Don\'t simmer the coated chicken in the glaze or let it sit in the sauce.',
+        'While the chicken cooks, stir together the gochujang, honey and rice vinegar. If it\'s too thick to toss, add the warm water a little at a time.',
+        'Just before serving, toss the hot chicken in enough glaze to coat it lightly. Don\'t simmer it in the glaze. Eat it straight away with the rice.',
       ],
     },
   ],
@@ -78,28 +80,28 @@ const recipe: RecipeInput = {
   isDairyFree: true,
 
   quote:
-    'Thin strips in a crisp sweet potato starch coat, tossed at the last moment in a sticky, sweet-spicy gochujang glaze.',
+    'Thin strips of chicken in a light, crackly coat, with a sticky, sweet-spicy glaze and a bowl of plain rice.',
   description:
-    'Thin chicken strips in a crisp sweet potato starch coating, tossed in a sticky sweet-spicy gochujang glaze. This is the quicker, simpler sister of my double-fried gochujang chicken: no egg, no oil to heat, just a light dusting of starch, a mist of olive oil and the air fryer. The glaze is three things stirred together while the chicken cooks. Serve it with plain white rice.',
+    'This is the quicker, simpler sister of my double-fried gochujang chicken. There\'s no egg to beat and no oil to heat, just a dusting of sweet potato starch, a mist of olive oil and the air fryer. The glaze is three things in a bowl and a quick stir.',
   attribution: 'A Nieves\'s Kitchen original',
 
   headnoteInstructions:
-    'About 12 minutes is the air-frying time for each batch, not the whole dinner, so start the rice first. Stir the glaze together while the chicken cooks, then toss and eat straight away.',
+    'The 12 minutes of air-frying is for each batch, not the whole dinner, so allow longer if your basket is small.',
 
   tips: [
-    'Slice the strips evenly, about 1cm thick, so they all cook at the same rate.',
-    'Make sure the oil spray reaches every patch of starch. Dry spots stay powdery instead of crisping.',
-    'Toss the chicken in the glaze at the very last moment, and only lightly. Left to sit in sauce, the coating goes soft.',
+    'Slice the strips as evenly as you can, so they all cook at the same rate.',
+    'Be generous with the oil spray. Dry starch stays powdery instead of crisping.',
+    'Glaze only what you\'re about to eat. Left to sit in sauce, the coating goes soft.',
+    'For a thicker glaze, skip the water and simmer it gently on its own until it lightly coats a spoon, then turn off the heat.',
   ],
 
   notes: [
-    'Sweet potato starch: sold in Korean and East Asian shops, it gives a light, crackly shell. Potato starch or cornflour are the usual swaps in air-fryer Korean chicken and should work too, though this recipe was made with sweet potato starch.',
+    'Sweet potato starch: look in Korean and East Asian shops. Potato starch or cornflour should work too, though this recipe was made with sweet potato starch.',
     'Gochujang: some brands add alcohol as a preservative, and most contain wheat, so check the label or choose a halal-certified one.',
-    'Air fryer heat: if yours only goes to 200°C, that is the usual setting for air-fryer Korean chicken. Add a minute or two and go by the thermometer or the cut test rather than the clock.',
   ],
 
   storage:
-    'Best eaten the moment it is tossed. If you have leftovers, keep the chicken and any unused glaze separately in the fridge for up to 2 days, and reheat the chicken in the air fryer until steaming hot throughout before tossing it in warmed glaze.',
+    'Keep leftover chicken and unused glaze separately in the fridge for up to 2 days. Reheat the chicken in the air fryer until steaming hot throughout, and warm the glaze before tossing.',
 
   dropcap: true,
 

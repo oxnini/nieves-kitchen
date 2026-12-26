@@ -54,14 +54,16 @@ Each field has one job. A fact goes in the one field where the reader needs it, 
 | `headnoteIngredients` | The one or two things worth buying well | up to 40 |
 | `headnoteInstructions` | How the timing goes, what to have ready | up to 35 |
 | step | One action, how to know it's done, a reason only if skipping it ruins dinner | aim for 20 to 35, never over 45 |
-| `tips` | What isn't in the method and changes the result | up to 4, 25 words each |
+| `tips` | What isn't in the method and changes the result | up to 6, 25 words each |
 | `notes` | A swap or label check for one ingredient | up to 6, 30 each |
-| `variations` | A different dinner from the same recipe | up to 3, 30 each |
+| `variations` | A different dinner from the same recipe | up to 4, 30 each |
 | `equipment` | Only a special tool, with an everyday stand-in | up to 2, 25 each |
 | `storage` | How long, and how to reheat | up to 35 |
 
 These are ceilings, not targets. Leave out any optional field that has nothing new to say. A simple recipe might
-have two tips and no variations, and be better for it.
+have two tips and no variations. When trimming an older recipe, keep its genuinely useful tips and swaps: Nieves
+likes them. Cut the ones that only repeat a step, or shorten the step and let the tip give the reason. An extra that
+isn't needed for a good result says "optional", so the recipe never feels like hard work.
 
 **Steps.** Start with the verb. Order: what to do, for how long, "until" what you see, hear or smell. Give both a
 time and a sign it's done. If a step has two separate actions, make it two steps. Don't explain a word when a

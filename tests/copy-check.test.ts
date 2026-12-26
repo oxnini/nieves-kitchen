@@ -26,7 +26,7 @@ test('flags a long step, naming where it is', () => {
 
 test('flags intros that are too long or too short, and too many tips', () => {
   assert.ok(rules({ ...good, description: 'I like it.' }).includes('length'));
-  const tips = ['Alpha.', 'Bravo.', 'Charlie.', 'Delta.', 'Echo.'];
+  const tips = ['Alpha.', 'Bravo.', 'Charlie.', 'Delta.', 'Echo.', 'Foxtrot.', 'Golf.'];
   assert.ok(rules({ ...good, tips }).includes('count'));
 });
 

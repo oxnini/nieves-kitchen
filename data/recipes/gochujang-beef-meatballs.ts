@@ -22,14 +22,14 @@ const recipe: RecipeInput = {
       items: [
         { name: 'beef mince, 12% fat', amount: 500, unit: 'g' },
         { name: 'panko breadcrumbs', amount: 45, unit: 'g', note: 1 },
-        { name: 'milk', amount: 2, unit: 'tbsp', note: 2 },
+        { name: 'milk', amount: 2, unit: 'tbsp', note: 1 },
         { name: 'large egg', amount: 1, unit: '' },
         { name: 'garlic cloves, grated', amount: 2, unit: '' },
         { name: 'fresh ginger, grated', amount: 1, unit: 'tsp' },
         { name: 'spring onions, whites finely chopped, greens saved for the peas', amount: 3, unit: '' },
-        { name: 'light soy sauce', amount: 1, unit: 'tbsp', note: 3 },
-        { name: 'oyster sauce', amount: 0.5, unit: 'tbsp', note: 4 },
-        { name: 'gochujang', amount: 0.5, unit: 'tbsp', note: 5 },
+        { name: 'light soy sauce', amount: 1, unit: 'tbsp', note: 2 },
+        { name: 'oyster sauce', amount: 0.5, unit: 'tbsp', note: 3 },
+        { name: 'gochujang', amount: 0.5, unit: 'tbsp', note: 4 },
         { name: 'salt', amount: 1, unit: 'tsp' },
         { name: 'white pepper', amount: 0.5, unit: 'tsp' },
         { name: 'neutral oil, for the first batch only', amount: 1, unit: 'tsp' },
@@ -38,12 +38,12 @@ const recipe: RecipeInput = {
     {
       heading: 'Glaze',
       items: [
-        { name: 'light soy sauce', amount: 80, unit: 'ml', note: 3 },
+        { name: 'light soy sauce', amount: 80, unit: 'ml', note: 2 },
         { name: 'water', amount: 80, unit: 'ml' },
-        { name: 'gochujang', amount: 1, unit: 'tbsp', note: 5 },
-        { name: 'honey', amount: 1, unit: 'tbsp', note: 6 },
+        { name: 'gochujang', amount: 1, unit: 'tbsp', note: 4 },
+        { name: 'honey', amount: 1, unit: 'tbsp', note: 5 },
         { name: 'white sugar', amount: 2, unit: 'tsp' },
-        { name: 'oyster sauce', amount: 1, unit: 'tbsp', note: 4 },
+        { name: 'oyster sauce', amount: 1, unit: 'tbsp', note: 3 },
         { name: 'garlic cloves, grated', amount: 3, unit: '' },
         { name: 'fresh ginger, grated', amount: 1, unit: 'tbsp' },
         { name: 'toasted sesame oil', amount: 1, unit: 'tsp' },
@@ -54,7 +54,7 @@ const recipe: RecipeInput = {
     {
       heading: 'Rice',
       items: [
-        { name: 'jasmine rice', amount: 270, unit: 'ml', note: 7 },
+        { name: 'jasmine rice', amount: 270, unit: 'ml', note: 6 },
         { name: 'water', amount: 270, unit: 'ml' },
         { name: 'salt', amount: 0.5, unit: 'tsp' },
       ],
@@ -67,7 +67,7 @@ const recipe: RecipeInput = {
         { name: 'fresh ginger, grated', amount: 1, unit: 'tsp' },
         { name: 'dried chili flakes', amount: 0.25, unit: 'tsp' },
         { name: 'frozen peas', amount: 400, unit: 'g' },
-        { name: 'light soy sauce', amount: 1, unit: 'tbsp', note: 3 },
+        { name: 'light soy sauce', amount: 1, unit: 'tbsp', note: 2 },
         { name: 'rice vinegar', amount: 0.5, unit: 'tsp' },
         { name: 'toasted sesame oil', amount: 1, unit: 'tsp' },
         { name: 'sesame seeds, to finish (optional)', amount: 0, unit: '' },
@@ -77,38 +77,40 @@ const recipe: RecipeInput = {
 
   steps: [
     {
-      heading: 'Prep, all of it, before the cooker goes on',
+      heading: 'Get everything ready',
       items: [
-        'Stir the panko into the milk and leave it 5 minutes to soften. This panade is what keeps the meatballs tender rather than bouncy.',
-        'Add the mince, egg, garlic, ginger, spring onion whites, soy, oyster sauce, gochujang, salt and pepper to the bowl of soaked panko. Going in that order means the wet panade is already spread through the bowl, so the mix needs less handling. Work it with your hands only until it comes together. Wet your hands and roll into 16 balls, about the size of a golf ball. To keep them even without weighing, halve the mix, halve each half again, then roll each quarter into four.',
-        'Whisk all the glaze ingredients except the cornflour together in a jug, working the gochujang in so there are no lumps. Mix the cornflour with its tablespoon of cold water separately and leave it by the hob.',
-        'Slice the garlic for the peas and have it ready in a small bowl with the ginger, chili flakes and the reserved spring onion greens. Once the meatballs are on you will not have time.',
-        'Rinse the rice until the water runs clear. Do not soak jasmine. Drain it properly, because trapped rinse water throws the ratio off.',
+        'Stir the panko into the milk and leave it for 5 minutes to soften. This keeps the meatballs tender rather than bouncy.',
+        'Add the mince, egg, garlic, ginger, spring onion whites, soy, oyster sauce, gochujang, salt and pepper. Mix with your hands only until it holds together.',
+        'Wet your hands and roll into 16 balls, about the size of a golf ball. To keep them even, halve the mix, halve it again, then roll each quarter into four.',
+        'Whisk the glaze ingredients except the cornflour in a jug until the gochujang has no lumps. Mix the cornflour with its tablespoon of cold water separately and leave it by the hob.',
+        'Slice the garlic for the peas and put it in a small bowl with the ginger and chili flakes. Keep the spring onion greens next to it.',
+        'Rinse the rice until the water runs clear, but don\'t soak it. Drain it properly, because leftover water throws the ratio off.',
       ],
     },
     {
       heading: 'The rice',
       items: [
-        'Rice, water and salt into the pot, surface levelled. Lock the lid and run the rice programme for 4 minutes. It will sit coming up to pressure for 10 to 20 minutes before the countdown even starts, which is exactly the window you want for the meatballs.',
-        'The moment it beeps, cancel keep-warm and leave it completely alone for a full natural release, about 10 minutes. Do not vent it. Natural release means doing nothing, there is no button for it.',
+        'Put the rice, water and salt in the pressure cooker and level the surface. Lock the lid and run the rice programme for 4 minutes.',
+        'Start the meatballs now. The cooker takes 10 to 20 minutes to come up to pressure before its countdown even begins.',
+        'When it beeps, cancel keep-warm and leave it alone for about 10 minutes, until all the pressure has dropped by itself. Don\'t vent it.',
       ],
     },
     {
       heading: 'The meatballs',
       items: [
-        'Nonstick pan on medium-high with the teaspoon of oil, just enough that the first few do not stick before any fat renders. Fry in two batches so they colour rather than steam. The second batch needs no oil at all, the first will have left plenty behind.',
-        'Put the meatballs in and leave them alone until they release and colour, then turn. About 2 minutes a side, turning 3 or 4 times to build a crust all round, 8 to 10 minutes in total. Check the middle of one before you commit the batch.',
-        'Lift them out and pour off the rendered fat. Pour the glaze into the hot pan, scrape up the browned bits and stir in the cornflour slurry.',
-        'The moment it starts to bubble, turn the heat off. The pan holds more than enough heat to finish it. Return the meatballs and toss them through until glossy and sticky. This is the step that decides the dish, and the gap between glossy and dry is only a few seconds of extra heat.',
+        'Heat the teaspoon of oil in a nonstick pan over medium-high heat. Fry the meatballs in two batches, so they brown rather than steam. The second batch needs no oil, because the first leaves plenty of fat behind.',
+        'Leave them alone until they release and colour, then turn. Give them about 2 minutes a side, turning 3 or 4 times, for 8 to 10 minutes in total. They\'re done when every side is browned and there\'s no pink inside.',
+        'Lift them out and pour off the fat. Pour the glaze into the hot pan, scrape up the browned bits and stir in the cornflour mix.',
+        'Turn the heat off the moment it bubbles. The pan is hot enough to finish the job, and a few seconds more would dry it out. Toss the meatballs through until glossy and sticky.',
       ],
     },
     {
       heading: 'The peas, and the plate',
       items: [
-        'Wok on high with the oil. Garlic, ginger and chili flakes for 20 seconds, moving constantly, because garlic burns fast at that heat.',
-        'Peas straight in from frozen and toss hard for 2 to 3 minutes, until thawed, lightly coloured, and any water has steamed off.',
-        'Pour the soy round the edge of the wok so it sizzles rather than pools. Take the pan off the heat, then add the rice vinegar, sesame oil, sesame seeds and spring onion greens. The vinegar goes in off the heat so it stays bright instead of cooking away.',
-        'Fluff the rice with a fork straight away. Rice into bowls, meatballs and glaze over the top, peas alongside.',
+        'Get the oil hot in a wok over high heat. Add the garlic, ginger and chili flakes and keep them moving for 20 seconds, because garlic burns fast.',
+        'Add the peas straight from the freezer and toss hard for 2 to 3 minutes, until they\'ve thawed and coloured lightly, and any water has steamed off.',
+        'Pour the soy round the edge of the wok so it sizzles. Off the heat, add the rice vinegar, sesame oil, sesame seeds and spring onion greens. The vinegar stays sharper that way.',
+        'Fluff the rice with a fork straight away. Spoon it into bowls, top with the meatballs and glaze, and put the peas alongside.',
       ],
     },
   ],
@@ -122,50 +124,47 @@ const recipe: RecipeInput = {
   isDairyFree: false,
 
   quote:
-    'Sixteen generous meatballs lacquered in sticky gochujang, over jasmine rice, with sharp garlic and ginger peas cutting straight through the sweetness.',
+    'Sticky gochujang meatballs over jasmine rice, with garlic and ginger peas sharp enough to cut through the sweetness.',
   description:
-    'These are some of the best meatballs I have ever made. They hit every note at once: plenty of garlic, the warm bite of fresh ginger, the deep fermented umami of gochujang, and a sticky glaze sweet enough that you keep going back for one more. The gochujang goes into the mince as well as the glaze, so the meat carries its own flavour instead of leaving it all on the outside. From 500g of mince you get sixteen, each about the size of a golf ball, so four each and properly generous. The timing is kind too. Rice runs in the pressure cooker while the meatballs brown, the peas take three minutes at the end in a hot wok, and nothing waits on anything else.',
+    'These are some of the best meatballs I have ever made. The gochujang goes into the mince as well as the glaze, so the meat has its own flavour instead of leaving it all on the outside. The glaze is sticky, full of garlic and ginger, and sweet enough that you keep going back for one more. You get four each, and they\'re properly generous.',
   attribution: 'A Nieves\'s Kitchen original',
 
   headnoteIngredients:
-    'Mince at 12 to 15% fat is what makes the dry-frying work, and honey rather than more sugar is what lets the glaze coat properly on less total sweetener.',
+    'Buy mince with 12 to 15% fat, because it does most of its own frying. Honey gives the glaze more body than sugar would, so it coats well with less sweetener.',
   headnoteInstructions:
-    'Do every scrap of prep before the cooker goes on, including slicing the garlic for the peas. Once the meatballs hit the pan the whole thing runs on parallel timing and there is no gap to chop in. If you want the cucumber pickle from the variations alongside the peas rather than instead of them, make it during prep and let it sit while everything else cooks.',
+    'Do all the prep before the rice goes on. After that the rice, meatballs and peas overlap, and there\'s no gap to chop in.',
 
   equipment: [
-    'An electric pressure cooker for the rice, though any rice method you already trust will do, this one just happens to run unattended while the meatballs brown',
-    'A wok or a wide sauté pan, so the peas get tossed hard over high heat instead of stewing in a crowded pan',
+    'An electric pressure cooker, which does the rice unattended while the meatballs brown. Any rice method you already trust works too.',
+    'A wok or a wide sauté pan, so the peas fry over high heat instead of stewing.',
   ],
 
   tips: [
-    'Pull the glaze early. It keeps tightening off the heat, so slightly loose in the pan is exactly right on the plate. Left on the hob it dries out fast.',
-    'Dry-frying is not a compromise. Mince at 12 to 15% gives up plenty of fat on its own, and skipping the oil means the browned bits you scrape into the glaze taste of beef and nothing else.',
-    'Honey earns its place in the glaze. It has more body than sugar alone, so you can run less total sweetener and still get something that coats. It also catches faster in the pan, which is another reason to pull it the moment it turns glossy.',
-    'A full teaspoon of salt in the mix, on top of the soy, is assertive, and it needs to be. The rice underneath reads plain by comparison. Drop to three quarters of a teaspoon if you are watching sodium.',
-    'Do not crowd the pan. Sixteen meatballs need room to colour rather than steam, so two batches if your pan is anything less than generous.',
-    'For a richer version, use 15% mince, 2 tablespoons of frying oil, two rice cups and less veg. That is roughly 830 kcal a serving rather than 640, and it is very good, just a different night.',
+    'I go by eye more than the clock. Once every side is nicely browned, they\'re usually cooked through. Cut one open to be sure.',
+    'The glaze keeps thickening off the heat. Slightly loose in the pan is exactly right on the plate.',
+    'The salt in the meatballs is there to stand up to plain rice. Use three quarters of a teaspoon if you\'re watching sodium.',
+    'For more veg, stir-fry tenderstem broccoli or green beans the same way as the peas, for 4 to 5 minutes instead of 3.',
+    'For a richer version, use 15% mince, 2 tablespoons of frying oil, two rice cups and less veg. That\'s about 830 kcal a serving.',
   ],
 
   notes: [
-    'Panko: any dry breadcrumb stands in, soaked in the milk the same way.',
-    'Milk: water works fine in the panade and makes the dish dairy-free.',
-    'Soy sauce: check the label.',
-    'Oyster sauce: check the label. No oyster sauce? A little extra soy plus a pinch of sugar. You lose some body but not much.',
-    'Gochujang: check the label. No gochujang? 2 teaspoons of sriracha plus half a teaspoon of miso in the glaze gets you somewhere near, though not the same fermented depth.',
-    'Honey: no honey? 1 and a half tablespoons of soft brown sugar, packed. Slightly less body and it takes a little longer to thicken, but it is close.',
-    'Rice: basmati works instead of jasmine, with 6 minutes rather than 4 and a touch more water.',
+    'Panko and milk: any dry breadcrumbs work, soaked the same way. For dairy-free, soak them in water instead.',
+    'Soy sauce: check the label, since some contain alcohol.',
+    'Oyster sauce: check this label too. If you have none, use a little extra soy and a pinch of sugar. You lose some body, but not much.',
+    'Gochujang: some brands add alcohol, so check the label. In the glaze, 2 teaspoons of sriracha plus half a teaspoon of miso gets close, without the same depth.',
+    'Honey: use 1½ tablespoons of soft brown sugar, packed, if you have none. The glaze takes a little longer to thicken and has slightly less body.',
+    'Rice: for basmati, cook for 6 minutes rather than 4, with a touch more water.',
   ],
 
   variations: [
-    'Cucumber pickle instead of the peas, and honestly it cuts the sweet glaze better than anything cooked does. Halve a cucumber lengthways, scrape out the seeds and slice it thin. Toss with 2 tablespoons of rice vinegar, half a teaspoon of salt, half a teaspoon of sugar and a pinch of chili flakes, then leave it for 20 minutes while everything else cooks and drain off the liquid it draws out. No pan, no heat, and barely any calories.',
-    'Chicken thigh mince works in place of beef, but add a tablespoon of neutral oil to the pan since it renders far less.',
-    'Hotter: an extra teaspoon of gochujang in the glaze, or a pinch of gochugaru over the finished plate.',
-    'More veg: tenderstem broccoli or green beans, stir-fried exactly like the peas, 4 to 5 minutes instead of 3.',
-    'A quarter teaspoon of Chinese five spice in the meatball mix pushes the whole thing towards the Chinese end and away from the gochujang. Good, but a different dish.',
+    'Swap the peas for pickle: seeded, sliced cucumber, 2 tbsp rice vinegar, ½ tsp salt, ½ tsp sugar, chili flakes. Drain after 20 minutes. Honestly, it cuts the glaze better.',
+    'With chicken thigh mince: add a tablespoon of neutral oil to the pan, since it gives off far less fat.',
+    'With five spice: a quarter teaspoon in the meatball mix takes it towards China. Good, but a different dish.',
+    'Hotter: add an extra teaspoon of gochujang to the glaze, or a pinch of gochugaru over the finished plate.',
   ],
 
   storage:
-    'Keeps 3 days in the fridge. Reheat the meatballs and rice together in a covered pan with a splash of water over a low heat and the glaze loosens back up. The peas dull by day two but are still perfectly good. The meatballs freeze well, glazed or unglazed.',
+    'Keeps 3 days in the fridge. Reheat the meatballs and rice in a covered pan over a low heat, with a splash of water to loosen the glaze. The meatballs freeze well, glazed or unglazed.',
 
   dropcap: true,
 

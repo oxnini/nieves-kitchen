@@ -26,7 +26,7 @@ export const MAX_WORDS = {
   storage: 35,
 } as const;
 const MIN_DESCRIPTION = 35;
-export const MAX_COUNT = { tips: 4, notes: 6, variations: 3, equipment: 2 } as const;
+export const MAX_COUNT = { tips: 6, notes: 6, variations: 4, equipment: 2 } as const;
 
 const BANNED = [
   '—', 'yoghurt\\w*',

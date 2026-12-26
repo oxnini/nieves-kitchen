@@ -146,18 +146,6 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
     match: '(?<!the )zest(?:ed|ing)?(?= (?:both|the|one|a) )',
   },
   {
-    id: 'velveting',
-    term: 'Velveting',
-    meaning: 'Coating meat before a stir-fry so it stays soft and silky.',
-    match: 'velvet(?:ed|ing)',
-  },
-  {
-    id: 'slurry',
-    term: 'Slurry',
-    meaning: 'Starch stirred into cold water, added to a sauce to thicken it without lumps.',
-    match: 'slurry',
-  },
-  {
     id: 'emulsify',
     term: 'Emulsify',
     meaning: 'To mix oil and water so well that they turn into one smooth sauce.',
