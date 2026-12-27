@@ -26,7 +26,7 @@ const recipe: RecipeInput = {
     {
       heading: 'The glaze',
       items: [
-        { name: 'light soy sauce', amount: 4, unit: 'tbsp', note: 1 },
+        { name: 'light soy sauce', amount: 2, unit: 'tbsp', note: 1 },
         { name: 'honey', amount: 1.5, unit: 'tbsp' },
         { name: 'chili oil, with some of its crispy bits', amount: 1, unit: 'tsp', note: 2 },
       ],
@@ -47,39 +47,42 @@ const recipe: RecipeInput = {
     {
       heading: 'Before you start',
       items: [
-        'Put the potato chunks in a pan, cover with cold salted water and bring to the boil. Simmer for 15 to 20 minutes, until a knife slides straight through. They look after themselves while you do everything else.',
-        'Stir the soy sauce, honey and chili oil together in a small bowl until the honey dissolves. Chop the garlic, grate the ginger, and slice the spring onions, keeping the whites and greens apart.',
-        'Pat the salmon very dry, especially the skin, and season it lightly with salt and pepper. Nothing else: the flavour comes from the glaze.',
+        'Put the potato chunks in a pan, cover with cold salted water and bring to the boil. Simmer for 15 to 20 minutes, until a knife slides straight through.',
+        'Stir the soy sauce, honey and chili oil together until the honey dissolves. Chop the garlic, grate the ginger, and slice the spring onions, keeping the whites and greens apart.',
+        'Pat the salmon very dry, especially the skin, and season lightly with salt and pepper. The glaze brings the rest of the flavour.',
         'Fold a sheet of foil into a little dish that fits the fillet snugly, with sides high enough to hold the glaze. Heat the air fryer to 170°C, or the oven to 180°C (160°C fan).',
       ],
     },
     {
       heading: 'Sear and glaze',
       items: [
-        'Give a frying pan a light spray of olive oil, or up to 2 teaspoons of oil, and heat it over medium-high heat. Salmon is fatty and releases its own oil as it sears, so it needs very little. Lay the salmon in skin-side down, press it flat for the first 10 seconds so the skin does not curl, then leave it alone for 3 to 4 minutes, until the skin is crisp and golden.',
-        'Turn the fillet to give each flesh side 30 seconds to a minute, just enough to colour it. The middle should still be underdone, around two thirds cooked. The air fryer finishes it.',
-        'Turn the heat to medium and scatter the spring onion whites, garlic and ginger around the fish. Cook for about a minute, until fragrant and only just turning golden. They get another round of heat later, so do not let them brown.',
-        'Pour in the glaze. It will bubble hard straight away. Let it reduce for about 2 minutes, spooning it over the salmon, until it thickens slightly, then turn off the heat.',
+        'Heat a light spray of olive oil, or up to 2 teaspoons, in a frying pan over medium-high heat. Lay the salmon in skin-side down and press it flat for 10 seconds, so the skin doesn\'t curl.',
+        'Leave it alone for 3 to 4 minutes, until the skin is crisp and golden.',
+        'Turn it to give each flesh side 30 seconds to a minute, just to colour. The middle should still be underdone, because the air fryer finishes it.',
+        'Turn the heat to medium and scatter the spring onion whites, garlic and ginger around the fish. Cook for about a minute, until fragrant and only just turning golden. They\'ll cook again later, so don\'t let them brown.',
+        'Pour in the glaze. It\'ll bubble hard straight away. Spoon it over the salmon for up to 2 minutes, until it thickens slightly but still pours easily, then turn off the heat.',
       ],
     },
     {
       heading: 'Finish in the air fryer',
       items: [
-        'Set the salmon in its foil dish on its side, so you can see both the flesh and the skin and the skin keeps crisping. Pour every bit of the glaze, garlic, ginger and spring onion over the top.',
-        'Air fry at 170°C for about 7 minutes, or give it 8 to 10 minutes in the oven. Every machine runs differently, and if yours runs hot, drop it to 150 or 160°C. The garlic on top will burn before the salmon is done otherwise, and burnt garlic is bitter. It is ready when the flesh flakes under a gentle press and the glaze has reduced again into a sticky sauce.',
-        'While it cooks, drop the broccoli into a pan of boiling salted water for exactly 4 minutes, then drain. It should still be bright green with some crunch.',
+        'Set the salmon in its foil dish on its side, so the skin keeps crisping. Pour over every bit of the glaze, garlic, ginger and spring onion.',
+        'Air fry at 170°C for about 7 minutes, or bake in the oven for 8 to 10. If your air fryer runs hot, drop it to 150 or 160°C, or the garlic will burn before the salmon is done.',
+        'It\'s ready when the thickest part flakes under a gentle press and the glaze has turned into a sticky sauce.',
+        'While it cooks, boil the broccoli in salted water for exactly 4 minutes, then drain. It should be bright green with some crunch.',
       ],
     },
     {
       heading: 'To the plate',
       items: [
-        'Drain the potato, let it steam dry for a minute, then mash it with the olive oil. Season lightly if at all, because the salmon and glaze bring plenty of salt.',
-        'Spoon the mash onto a plate and set the salmon on top. Scrape every last drop of glaze out of the foil and over the fish, scatter over the spring onion greens and sesame seeds, and put the broccoli alongside. Squeeze the lime over just before you eat: a little sharpness is what keeps the sweet, salty glaze from getting heavy.',
+        'Drain the potato, let it steam dry for a minute, then mash it with the olive oil. Go easy on the salt, because the glaze brings plenty.',
+        'Spoon the mash onto a plate and set the salmon on top. Scrape over every last drop of glaze, then scatter with the spring onion greens and sesame seeds.',
+        'Add the broccoli, and squeeze over the lime just before you eat. It stops the sweet, salty glaze from getting heavy.',
       ],
     },
   ],
 
-  nutrition: { calories: 770, protein: 42, carbs: 79, fat: 32 },
+  nutrition: { calories: 750, protein: 39, carbs: 77, fat: 32 },
   flavorProfile: { sweet: 3, salty: 4, sour: 1, bitter: 0, umami: 5, spicy: 1 },
 
   isVegetarian: false,
@@ -88,44 +91,43 @@ const recipe: RecipeInput = {
   isDairyFree: true,
 
   quote:
-    'Crisp-skinned salmon under a soy and honey glaze reduced twice, then poured, every drop of it, over a soft bed of mash.',
+    'Crisp-skinned salmon in a sticky soy and honey glaze, poured, every drop of it, over a soft bed of mash.',
   description:
-    'This is the salmon I make when I want dinner to taste like far more effort than it was. The fish cooks twice: a hard sear in the pan for crisp skin, then a gentle finish in the air fryer under a glaze of soy, honey and chili oil, which reduces once in the pan and again around the fish. The salmon itself gets nothing but salt and pepper, because the glaze, the garlic and the spring onion do all the talking. It goes on top of a plain mash with some crunchy broccoli on the side, and the mash is really there to catch the sauce.',
+    'This is the salmon I make when I want dinner to taste like far more effort than it was. The skin crisps in the pan, then the fish finishes in the air fryer under a sticky glaze. I usually have it with rice, sweet potato mash or regular mash, and sometimes even savoury rolled oats. Whatever goes underneath is really there to catch the sauce.',
   attribution: 'A Nieves\'s Kitchen original',
 
   headnoteIngredients:
     'Buy salmon with the skin on, because the skin is half the point.',
   headnoteInstructions:
-    'Get the potato on first and it will be ready just as the salmon comes out. The pan is only there to crisp the skin, so take the salmon out of it while the middle is still underdone.',
+    'Get the potato on first and it\'ll be ready just as the salmon comes out. The pan is only for crisping the skin, so don\'t cook the fish through in it.',
 
   equipment: [
-    'An air fryer or an oven to finish the salmon. Either works, the air fryer is just a little quicker.',
-    'Kitchen foil, folded into a small dish that holds the salmon and its glaze. A small ovenproof dish does the same job.',
+    'An air fryer or an oven to finish the salmon. The air fryer is just a little quicker.',
+    'Kitchen foil, folded into a small dish. A small ovenproof dish does the same job.',
   ],
 
   tips: [
-    'A dry fillet is a crisp fillet. Pat the skin with kitchen paper until it feels tacky before it goes in the pan.',
-    'Do not cook the salmon through in the pan. It finishes in the air fryer, and fully cooked salmon that goes back into the heat turns dry and chalky.',
-    'Make more glaze than you think you need. It reduces twice, the flavour is strong and good, and nobody has ever complained about too much of it on their mash.',
-    'Keep the air fryer moderate. Garlic and spring onion sit right on top of the fish, and burnt garlic is the one thing that can spoil the plate.',
-    'Go easy on salt in the mash. The glaze is already salty and full of umami, so the potato is there to soften it, not compete.',
+    'A dry fillet is a crisp fillet. Pat the skin with kitchen paper until it feels tacky.',
+    'Salmon that\'s cooked through in the pan turns dry and chalky in the air fryer. Take it out sooner than feels right.',
+    'If the glaze goes stiff in the pan, loosen it with a spoonful of water. It thickens again in the air fryer.',
+    'Don\'t cut back on the glaze. It reduces twice, and nobody has ever complained about too much of it on their mash.',
   ],
 
   notes: [
     'Soy sauce: check the label. Tamari makes it a gluten-free plate.',
-    'Chili oil: no chili oil? A pinch of chili flakes in the glaze does the job, or leave it out for a milder plate.',
-    'Potato: sweet potato mash leans into the honey in the glaze, or serve it with steamed white rice. Both soak up the glaze the same way the mash does.',
-    'Mash: olive oil, butter or a splash of milk all work, depending on how you like it. Olive oil keeps the plate dairy-free.',
-    'Lime: no lime? A teaspoon of rice vinegar stirred into the glaze does the same job of cutting through the honey and soy.',
+    'Chili oil: a pinch of chili flakes in the glaze works too, or leave it out for a milder plate.',
+    'Potato: swap for sweet potato mash, which goes well with the honey, or steamed white rice.',
+    'Mash: olive oil, butter or a splash of milk all work. Olive oil keeps the plate dairy-free.',
+    'Lime: a teaspoon of rice vinegar stirred into the glaze does the same job.',
   ],
 
   variations: [
-    'For two, double everything and fold a foil dish for each fillet, so each one keeps its share of the glaze.',
-    'Save a pan: drop the broccoli into the potato water for its last 4 minutes and lift it out with a slotted spoon before you drain the potatoes.',
+    'For two: double everything and fold a foil dish for each fillet, so each one keeps its share of the glaze.',
+    'Save a pan: cook the broccoli in the potato water for its last 4 minutes, and lift it out before you drain the potatoes.',
   ],
 
   storage:
-    'Best eaten straight away, while the skin is crisp. Leftover salmon keeps in a sealed container in the fridge for a day. Reheat it gently, or flake it cold.',
+    'Best straight away, while the skin is crisp. Leftover salmon keeps for 2 days in a sealed container in the fridge. Reheat it until steaming hot, or flake it cold.',
 
   dropcap: true,
 
