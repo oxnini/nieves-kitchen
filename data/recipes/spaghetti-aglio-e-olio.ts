@@ -126,7 +126,7 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '/recipes/spaghetti-aglio-e-olio-hero.webp',
+  image: '/recipes/spaghetti-aglio-e-olio-hero-2.webp',
   imageIsStock: false,
 };
 

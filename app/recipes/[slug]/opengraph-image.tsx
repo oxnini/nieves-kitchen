@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 import { getRecipe } from '@/lib/recipes/get';
+import { recipeSlugs } from '@/lib/recipes/page-data';
 
 /**
  * The share image for a recipe link: the dish photo, cropped to 1200x630 and
@@ -17,6 +18,11 @@ import { getRecipe } from '@/lib/recipes/get';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/jpeg';
 export const alt = "A dish from Nieves's Kitchen";
+
+/** Drawn ahead and kept on the CDN, like the page itself: chat apps give a
+    preview only a moment to load, and drawing one per request was too slow. */
+export const revalidate = 300; // = CATALOGUE_REVALIDATE (must be a literal)
+export const generateStaticParams = recipeSlugs;
 
 const FALLBACK = '/home/hero-courtyard.webp';
 

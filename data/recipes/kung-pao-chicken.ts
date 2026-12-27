@@ -151,7 +151,7 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '/recipes/kung-pao-chicken-hero.webp',
+  image: '/recipes/kung-pao-chicken-hero-2.webp',
   imageIsStock: false,
 };
 

@@ -24,12 +24,16 @@ export type Query = Record<string, string | string[] | undefined>;
 const place = (country: string) => (/^United |Netherlands|Philippines/.test(country) ? `the ${country}` : country);
 const dishes = (n: number) => `${n} halal ${n === 1 ? 'dish' : 'dishes'}`;
 
+/** A page that sets its own openGraph loses app/opengraph-image.jpg, and chat
+    apps then blow up the favicon instead, so it has to be named here. */
+const SHARE_IMAGE = { url: '/opengraph-image.jpg', width: 1200, height: 630, type: 'image/jpeg', alt: SITE_NAME };
+
 export function pageMeta(path: string, title: string, description: string): Metadata {
   return {
     title: `${title} · ${SITE_NAME}`,
     description,
     alternates: { canonical: path },
-    openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_GB', title, description, url: path },
+    openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_GB', title, description, url: path, images: [SHARE_IMAGE] },
   };
 }
 

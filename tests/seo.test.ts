@@ -22,6 +22,11 @@ test('every other view points back to /recipes', () => {
   assert.doesNotThrow(() => recipesPageMeta({ country: ['China', 'Italy'] }, []));
 });
 
+test('a shared list always carries a preview picture', () => {
+  for (const q of [{}, { country: 'China' }, { diet: 'vegan' }] as Record<string, string>[])
+    assert.ok([recipesPageMeta(q, all).openGraph?.images].flat()[0], JSON.stringify(q));
+});
+
 test('the sitemap lists each such page once', () => {
   const pages = listPages(all);
   assert.ok(pages.length >= 6, String(pages.length));
