@@ -48,26 +48,27 @@ const recipe: RecipeInput = {
     {
       heading: 'Before you start',
       items: [
-        'Bring a large pot of well-salted water to the boil for the pasta.',
-        'Slice the spring onions and put them in a small heatproof bowl. Mince the garlic and grate the ginger if using.',
-        'If your prawns are head-on, pull off the heads and shells and keep them, setting the peeled bodies aside. If you are using frozen peeled prawns, just thaw them and skip ahead.',
+        'Put a large pot of well-salted water on to boil for the pasta.',
+        'Slice the spring onions into a small heatproof bowl. Mince the garlic, and grate the ginger if using.',
+        'Pull the heads and shells off the prawns and keep them. Using frozen peeled prawns? Just thaw them. Either way, pat the prawns dry.',
       ],
     },
     {
       heading: 'Build the flavour',
       items: [
-        'Heat the neutral oil in a pan until shimmering. If you have prawn heads and shells, fry them over medium-high heat for 5 to 10 minutes, pressing down with a spoon to squeeze out the sweet orange juices, until deep red and toasty. Scoop out and discard the shells, leaving that flavoured oil behind in the pan.',
-        'Spoon a tablespoon or two of the hot oil over the sliced spring onions so they sizzle and soften into a fragrant spring onion oil. Set the bowl aside.',
-        'Return the pan to the heat, add the tomato paste and fry for a minute until it darkens and smells sweet. Stir in the garlic, ginger and chili flakes and cook until fragrant, about 30 seconds.',
+        'Heat the neutral oil in a large pan over medium-high heat until it shimmers. Fry the prawn heads and shells for 5 to 10 minutes, pressing them with a spoon to squeeze out the sweet orange juices.',
+        'Stop when they\'re deep red and smell toasty. If the edges start to blacken, turn the heat down, because burnt shells taste bitter. Scoop them out and leave the oil behind. No heads or shells? Just heat the oil.',
+        'Spoon a tablespoon or two of the hot oil over the spring onions, so they sizzle and soften. Set the bowl aside.',
+        'Fry the tomato paste in the rest of the oil for a minute, until it darkens and smells sweet. Stir in the garlic, ginger and chili flakes for about 30 seconds, until fragrant.',
       ],
     },
     {
       heading: 'Cook and bring together',
       items: [
-        'Meanwhile, cook the pasta until just al dente. Scoop out about half a cup of the starchy pasta water before you drain it.',
-        'Add the prawns to the pan and cook for 2 to 3 minutes, until just pink and opaque. Do not let them go further or they turn rubbery.',
-        'Pour in the light soy, and the dark soy if using. Add the drained pasta with a splash of the reserved pasta water, then toss hard so the starchy water emulsifies the soy and prawn oil into a glossy sauce that clings to every strand. Loosen with a little more pasta water if it looks dry.',
-        'Take the pan off the heat and finish with the sesame oil and most of the spring onion oil, tossing to coat. Taste, then season with salt and pepper. Serve straight away, scattered with the last of the spring onions.',
+        'Meanwhile, cook the pasta until just al dente. Scoop out about half a cup of the water before you drain it.',
+        'Add the prawns to the pan and cook for 2 to 3 minutes, until just pink and opaque all the way through. A loose C shape is right. A tight curl means they\'re going rubbery.',
+        'Add the light soy, dark soy if using, the pasta and a splash of its water. Toss hard until the sauce turns glossy and clings to every strand. Loosen with more water if it looks dry.',
+        'Off the heat, toss in the sesame oil and most of the spring onion oil. Taste, season, and scatter over the last of the spring onions. Serve straight away.',
       ],
     },
   ],
@@ -81,32 +82,31 @@ const recipe: RecipeInput = {
   isDairyFree: true,
 
   quote:
-    'A plate that lives between two kitchens: bronze-cut spaghetti tossed in soy, sesame, and the sweet oil pressed from prawn heads.',
+    'A plate between two kitchens: spaghetti tossed in soy, sesame and the sweet orange oil pressed from prawn heads.',
   description:
-    'This is my weeknight fusion of an Italian pasta and a Chinese wok dinner. The whole dish turns on one move, frying the prawn heads until their sweet orange oil releases and then building everything in that same pan, so a small amount of soy and sesame goes a long way. Seek out a rough, bronze-cut spaghetti or linguine if you can, because there is not much sauce here and you want every strand to hold onto it.',
+    'This is my weeknight mix of an Italian pasta and a Chinese wok dinner. I really recommend using the prawn heads in the sauce. They make it richer and tastier, and add a really nice flavour. You fry them until their sweet orange oil comes out, then build everything in that same pan, so a little soy and sesame goes a long way.',
   attribution: 'A Nieves\'s Kitchen original',
 
 
   tips: [
-    'Head-on prawns are worth it: frying the heads and pressing out their orange oil is where the deep, sweet seafood flavour comes from. No heads is fine, frozen peeled prawns still make a good dish, just a leaner one.',
-    'Reserve the starchy pasta water. Since there is so little sauce, that splash is what emulsifies the soy and oil into a glossy coat rather than a dry toss.',
-    'Choose a rough, bronze-cut pasta. The textured surface grips the light sauce far better than a smooth, slick spaghetti.',
-    'Sesame oil goes in off the heat, at the very end. It is a finishing oil and turns bitter if you fry with it.',
-    'Chili flakes are to taste. Start with a teaspoon and add more if you like real heat.',
+    'Buy head-on prawns if you can. Frozen peeled ones still make a good dish, just a lighter-tasting one.',
+    'Don\'t skip the pasta water. There isn\'t much sauce, and that splash is what turns the soy and oil glossy.',
+    'Sesame oil goes in at the very end, off the heat. It turns bitter if you fry with it.',
+    'Start with a teaspoon of chili flakes, and add more if you like real heat.',
   ],
 
   notes: [
-    'Pasta: De Cecco is an easy bronze-cut brand to find. Linguine, bucatini or thick wheat noodles all stand in for spaghetti, as long as they have some texture to hold the sauce.',
-    'Prawns: head-on prawns make the dish, but peeled frozen prawns work too. Go for bigger prawns rather than small shrimp.',
-    'Soy sauce: check the labels. No dark soy? Use all light soy. You lose a little colour and depth, but the dish still works.',
+    'Pasta: rough, bronze-cut pasta holds the light sauce best. De Cecco is easy to find. Linguine, bucatini or thick wheat noodles work too.',
+    'Prawns: go for big ones, head-on or peeled. Small ones overcook before you can toss them.',
+    'Soy sauce: check the labels. No dark soy? Use all light soy. You lose a little colour, but it still works.',
   ],
 
   variations: [
-    'Add a handful of greens (spinach or choi sum) to wilt in with the pasta for a one-bowl meal.',
+    'Greens: add a handful of spinach or choi sum with the pasta, and toss until wilted, for a one-bowl meal.',
   ],
 
   storage:
-    'Best eaten straight away, while the prawns are juicy and the pasta glossy. Leftovers keep in the fridge for a day; reheat gently with a splash of water, knowing the prawns will firm up the second time around.',
+    'Best straight away, while the prawns are juicy. Leftovers keep for a day in the fridge. Reheat with a splash of water until steaming hot. The prawns will firm up a bit.',
 
   dropcap: true,
 

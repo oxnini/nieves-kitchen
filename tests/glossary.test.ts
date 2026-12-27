@@ -24,7 +24,7 @@ test('every word is used in at least one recipe, and is explained in one plain s
 
 test('whole words with their endings', () => {
   assert.deepEqual(ids('Keep it simmering.'), ['simmer']);
-  assert.deepEqual(ids('The slow sauté gives the base its sweetness.'), ['saute']);
+  assert.deepEqual(ids('Keep whisking until it thickens.'), ['whisk']);
   assert.deepEqual(ids('It smells of research and scorched peppers.'), []);
   assert.deepEqual(ids('Dry and fluffy.'), []);
 });

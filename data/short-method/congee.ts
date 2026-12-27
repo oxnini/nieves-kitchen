@@ -8,19 +8,19 @@ const method: string[][] = [
   [
     'Put the rice, water, stock, ginger and salt in a heavy pot.',
     'Bring to the boil, then keep the lid off.',
-    'Simmer uncovered for about 35 minutes, stirring every five to ten minutes, right across the bottom.',
+    'Simmer for about 35 minutes, stirring every five to ten minutes, right across the bottom.',
     'It turns to porridge around 25 minutes, then thickens quickly. Stop at the texture you like.',
     'Taste and salt properly now.',
   ],
   [
-    'Scatter in the chicken. Simmer 4 to 5 minutes, just until the pink is gone and it is cooked through.',
+    'Scatter in the chicken. Simmer for 4 to 5 minutes, until there\'s no pink left and it\'s steaming hot inside.',
     'Loosen with the hot water, a splash at a time, until it falls in a slow ribbon.',
     'Fish out the ginger, if you like.',
   ],
   [
     'Ladle into bowls. Stir in about a tablespoon of soy and a teaspoon of sesame oil each.',
     'Top with coriander, spring onion, julienned ginger, white pepper and chili crisp.',
-    'Add the shallots, garlic, peanuts and zha cai last. Eat hot.',
+    'Add the crunchy toppings last. Eat hot.',
   ],
 ];
 

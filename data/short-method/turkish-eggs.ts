@@ -13,15 +13,16 @@ const method: string[][] = [
     'Stir in the harissa and chili flakes for another minute or two, until jammy. Season and keep warm.',
   ],
   [
+    'Melt the butter over medium-low heat until it foams. Add the paprika, chili flakes and cayenne.',
+    'Swirl until deep rust-red, then straight off the heat.',
+  ],
+  [
     'Bring a wide pan of water to a gentle simmer with the vinegar. Crack each egg into a cup.',
-    'Swirl the water and poach 2 to 3 minutes, one or two at a time, until the white is set. Drain.',
+    'Swirl the water, slide in one egg and poach for 2 to 3 minutes, until the white is set. Drain.',
+    'Repeat. For two at once, skip the swirl.',
   ],
   [
-    'Melt the butter over medium-low heat. Add the paprika and chili flakes until foaming and deep rust-red.',
-  ],
-  [
-    'Spread the garlic yogurt over two shallow bowls.',
-    'Top with the tomato base and two eggs each.',
+    'Spread the garlic yogurt over two shallow bowls. Top with the tomato base and two eggs each.',
     'Finish with the spiced butter, dill and black pepper. Serve straight away with bread.',
   ],
 ];

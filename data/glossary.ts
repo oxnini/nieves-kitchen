@@ -86,12 +86,6 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
     match: '(?<!the )stir-fr(?:y|ies|ied|ying)',
   },
   {
-    id: 'saute',
-    term: 'Sauté',
-    meaning: 'To fry in a little fat, stirring now and then.',
-    match: 'saut[ée](?:s|ed|ing)?',
-  },
-  {
     id: 'braise',
     term: 'Braise',
     meaning: 'To cook slowly in a covered pot with some liquid until tender.',
