@@ -124,7 +124,7 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '/recipes/slovak-langos-hero.webp',
+  image: '/recipes/slovak-langos-hero-2.webp',
   imageIsStock: false,
   images: [
     {

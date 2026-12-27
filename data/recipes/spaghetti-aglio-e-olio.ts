@@ -19,7 +19,7 @@ const recipe: RecipeInput = {
     {
       heading: 'Garlic chili oil',
       items: [
-        { name: 'garlic cloves, thinly sliced', amount: 6, unit: '' },
+        { name: 'garlic cloves, roughly chopped, quite small', amount: 6, unit: '' },
         { name: 'good extra virgin olive oil', amount: 6, unit: 'tbsp' },
         { name: 'dried chili flakes (peperoncino)', amount: 1, unit: 'tsp', note: 1 },
       ],
@@ -54,7 +54,7 @@ const recipe: RecipeInput = {
     {
       heading: 'Make the garlic chili oil',
       items: [
-        'While the pasta cooks, put the sliced garlic and olive oil together in a large pan and set it over low heat. Use a generous amount of oil, since it becomes the sauce. Let the garlic gently sizzle and soften without browning, so it stays sweet rather than bitter.',
+        'While the pasta cooks, put the chopped garlic and olive oil together in a large pan and set it over low heat. Use a generous amount of oil, since it becomes the sauce. Let the garlic gently sizzle and soften without browning, so it stays sweet rather than bitter.',
         'Once the garlic is pale gold and the oil smells fragrant, stir in the chili flakes. Adding them after the garlic has already infused the oil keeps the heat gentle, so the dish does not turn harshly spicy.',
         'Let it simmer for another minute so the chili warms through, then scrape the garlic chili oil into a small bowl and set it aside. Keep the pan, you will use it again.',
       ],
@@ -93,7 +93,7 @@ const recipe: RecipeInput = {
   attribution: 'A Nieves\'s Kitchen take on a Neapolitan classic',
 
   headnoteIngredients:
-    'The oil is the sauce here, so use an extra virgin you would happily taste on its own, ideally one with a peppery bite. If you can, buy bronze-cut pasta. Its rough, matte surface grips the oil far better than smooth supermarket pasta, so the sauce clings instead of sliding off. Slice the garlic thinly so it infuses evenly and softens without catching.',
+    'The oil is the sauce here, so use an extra virgin you would happily taste on its own, ideally one with a peppery bite. If you can, buy bronze-cut pasta. Its rough, matte surface grips the oil far better than smooth supermarket pasta, so the sauce clings instead of sliding off. Chop the garlic roughly, but quite small: more cut edges give the oil more garlic aroma. Small pieces catch quickly, so keep the heat low.',
   headnoteInstructions:
     'Two things make or break this: do not let the garlic brown, and finish the pasta in the pan with its starchy water so the oil emulsifies instead of sliding off.',
 
@@ -126,7 +126,7 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '/recipes/spaghetti-aglio-e-olio-hero-2.webp',
+  image: '/recipes/spaghetti-aglio-e-olio-hero-3.webp',
   imageIsStock: false,
 };
 
