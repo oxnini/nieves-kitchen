@@ -89,41 +89,47 @@ const recipe: RecipeInput = {
     {
       heading: 'Before you start',
       items: [
-        'Trim any pockets of fat from the thighs, chop them small and keep them for the rice. Rinse the rice in several changes of cold water until it runs almost clear, then leave it to drain in a sieve for at least 15 minutes.',
+        'Trim any pockets of fat from the thighs, chop them small and keep them for the rice.',
+        'Rinse the rice in several changes of cold water until it runs almost clear. Leave it to drain in a sieve for at least 15 minutes.',
       ],
     },
     {
       heading: 'Poach the chicken',
       items: [
-        'Put the 1.2 litres of water, the smashed ginger, bashed garlic, halved spring onions and the teaspoon of salt in a lidded pan of about 20cm. Cover and bring it to a full boil over high heat, about 8 minutes.',
-        'Lower in the thighs with tongs and make sure they are all under the water. Let it come back to a gentle simmer, 2 to 3 minutes, skimming off any grey foam, then turn the heat to its lowest and put the lid on. You want a bare simmer: steam and the odd lazy bubble, never a boil, which makes the meat tough and stringy. Leave it for 12 to 15 minutes (18 to 20 if the thighs are on the bone), until the thickest part reads 74°C, or the juices run clear when you cut into it.',
+        'Put the 1.2 litres of water, smashed ginger, bashed garlic, halved spring onions and teaspoon of salt in a lidded pan of about 20cm. Cover and bring to a full boil over high heat, about 8 minutes.',
+        'Lower in the thighs with tongs, making sure they\'re all under the water. Let it come back to a gentle simmer, 2 to 3 minutes, and skim off any grey foam. Turn the heat to its lowest and put the lid on.',
+        'Leave for 12 to 15 minutes (18 to 20 on the bone), with steam and the odd lazy bubble but never a boil. It\'s done when the thickest part reads 74°C, or the juices run clear when you cut into it.',
       ],
     },
     {
       heading: 'The sauces, while it poaches',
       items: [
-        'Chili sauce: blitz the long red chilies, the bird\'s eye chili if using, the 2 garlic cloves, the chopped ginger, sugar and quarter teaspoon of salt to a coarse paste in a mini chopper, or pound them in a mortar. Stir in the lime juice, rice vinegar and 2 tablespoons of hot stock from the pot. It should taste hot, sharp and only a little sweet.',
-        'Ginger and spring onion sauce: put the grated ginger, chopped spring onions and quarter teaspoon of salt in a small heatproof bowl. Heat the tablespoon of oil in a small pan over medium-high heat for about 1 minute, until it shimmers, then pour it over. It will sizzle. Stir and leave it to cool.',
-        'Soy drizzle: stir the light and dark soy, honey, sesame oil and 2 tablespoons of hot stock together until the honey dissolves.',
-        'Finely chop the garlic and shallot for the rice and grate the ginger, so the rice can start as soon as the chicken comes out.',
+        'Chili sauce: blitz the chilies (bird\'s eye too, if using), 2 garlic cloves, chopped ginger, sugar and quarter teaspoon of salt to a coarse paste in a mini chopper, or pound them in a mortar.',
+        'Stir in the lime juice and rice vinegar. The stock goes in later, once the chicken is cooked.',
+        'Ginger and spring onion sauce: put the grated ginger, chopped spring onions and quarter teaspoon of salt in a small heatproof bowl.',
+        'Heat the tablespoon of oil in a small pan over medium-high heat for about 1 minute, until it shimmers, then pour it over the ginger. It will sizzle. Stir and leave to cool.',
+        'Soy drizzle: stir the light and dark soy, honey and sesame oil together. Its stock goes in later too.',
+        'Finely chop the garlic and shallot for the rice and grate the ginger, so they\'re ready when the chicken is.',
       ],
     },
     {
       heading: 'The rice',
       items: [
-        'Lift the thighs onto a plate and cover loosely with foil. Keep the stock on the lowest heat, lid on.',
-        'Put the chopped fat trimmings in a small, heavy saucepan with a tight-fitting lid over medium-low heat for about 5 minutes, until they have melted down and the scraps are crisp. Lift out the scraps and top up the fat with oil to make about 1 tablespoon. No trimmings? Just use the tablespoon of fat or oil.',
-        'Add the chopped garlic, shallot and grated ginger and fry for 2 minutes, stirring, until soft but not browned. Add the drained rice and stir over medium heat for 2 minutes, until every grain is glossy and smells nutty.',
-        'Ladle 240ml of hot stock from the top of the pot, where the fat sits, through a sieve into a jug. Pour it over the rice, add the half teaspoon of salt and the pandan if using, and stir once. Bring it to the boil, put the lid on, turn the heat to its lowest and cook for 12 minutes without lifting the lid. Take it off the heat and leave it covered for 10 minutes, then fluff it with a fork.',
-        'Rice cooker instead? Toast the rice in the pan as above, then tip it into the cooker with 200ml of the hot stock, the salt and the pandan, and run the normal white rice setting. Leave it 10 minutes on keep warm before you fluff it.',
+        'Once the chicken is cooked, lift the thighs onto a plate and cover loosely with foil. Keep the stock on the lowest heat, lid on.',
+        'Stir 2 tablespoons of the hot stock into the chili sauce, which should taste hot, sharp and only a little sweet. Stir another 2 into the soy drizzle until the honey dissolves.',
+        'Melt the chopped fat in a small, heavy saucepan over medium-low heat for about 5 minutes, until the scraps are crisp. Lift them out and top up with oil to about 1 tablespoon. No trimmings? Just use the tablespoon of fat or oil.',
+        'Add the garlic, shallot and ginger and fry for 2 minutes, stirring, until soft but not browned. Add the drained rice and stir over medium heat for 2 minutes, until every grain is glossy and smells nutty.',
+        'Ladle 240ml of hot stock from the top of the pot, through a sieve, into a jug. Pour it over the rice, add the half teaspoon of salt and the pandan if using, and stir once.',
+        'Bring to the boil, put on a tight-fitting lid, turn the heat to its lowest and cook for 12 minutes without lifting it. Take off the heat, leave covered for 10 minutes, then fluff with a fork.',
+        'Rice cooker instead? Toast the rice in the pan as above, then tip it into the cooker with 200ml of hot stock, the salt and the pandan. Run the normal white rice setting, then leave on keep warm for 10 minutes before you fluff it.',
       ],
     },
     {
       heading: 'To the table',
       items: [
-        'While the rice rests, shred the chicken with two forks, pulling it off the bone if it has one. Toss it with a spoonful of the hot stock so it stays juicy.',
-        'Bring the rest of the stock up to a simmer, taste it and add salt if it needs it, then ladle it into small bowls with the sliced spring onion and a pinch of white pepper.',
-        'Spoon the rice onto plates and lay the shredded chicken on top. Drizzle over the soy drizzle, scatter with coriander and tuck the cucumber alongside. Serve with the chili sauce, the ginger sauce and the broth.',
+        'While the rice rests, shred the chicken with two forks, pulling it off the bone if it has one. Toss with a spoonful of the hot stock so it stays juicy.',
+        'Bring the rest of the stock to a simmer, taste it and add salt if it needs it. Ladle into small bowls with the sliced spring onion and a pinch of white pepper.',
+        'Spoon the rice onto plates and top with the chicken, soy drizzle and coriander. Tuck the cucumber alongside, and serve with both sauces and the broth.',
       ],
     },
   ],
@@ -137,47 +143,46 @@ const recipe: RecipeInput = {
   isDairyFree: true,
 
   quote:
-    'Gently poached chicken shredded over rice toasted with garlic and ginger and cooked in the poaching stock, with a soy drizzle and two sharp, hot sauces on the side.',
+    'Shredded chicken over garlicky, gingery rice, with a soy drizzle and two sharp, hot sauces on the side.',
   description:
-    'Hainanese chicken rice is one of the great hawker plates of Malaysia and Singapore, and it is simpler than it looks. Chicken is poached at the barest simmer, and the stock it leaves behind cooks the rice, after the grains are toasted with garlic, shallot and ginger. The rice is the real star, fragrant enough to eat on its own. This version is sized for two and made with small boneless, skinless thighs, which are hard to overcook and ready in about 15 minutes. With no skin to give fat to the rice, a spoonful of chicken fat or oil takes its place. The chicken is shredded and laid over the rice with a soy drizzle, and a hot chili and lime sauce, ginger and spring onion sizzled under hot oil, and a small bowl of the broth finish the plate. It belongs as much to Singapore as to Malaysia, and it lives here under Malaysia.',
+    'I saw this on Instagram and remembered trying it when I lived in Hong Kong, so it\'s a very nostalgic one. It\'s one of the great hawker plates of Malaysia and Singapore, and simpler than it looks. The chicken poaches gently, then its stock cooks the rice, which is good enough to eat on its own. It belongs just as much to Singapore, but here it lives under Malaysia.',
   attribution: 'A Nieves\'s Kitchen take on a Hainanese hawker classic',
 
   headnoteIngredients:
-    'Buy the best halal chicken you can: six small boneless, skinless thighs feed two generously. Long red chilies give the sauce its colour and the bird\'s eye chili its heat, so use more or less of that one.',
+    'Buy the best halal chicken you can. Small thighs are hard to overcook. In the chili sauce, long red chilies bring the colour and the bird\'s eye brings the heat, so use more or less of that one.',
   headnoteInstructions:
-    'Make the sauces while the chicken poaches and start the rice as soon as it comes out. The chicken is eaten warm or at room temperature, so nothing has to wait on anything else.',
+    'The sauces fit into the time the chicken takes, and the rice goes on after. The chicken is good warm or at room temperature, so there\'s no rush.',
 
   equipment: [
-    'A meat thermometer, the surest way to know the thighs are at 74°C without cutting into them.',
-    'A mini chopper for the chili sauce, or a mortar and pestle.',
-    'A rice cooker if you have one, though a heavy pan with a tight-fitting lid does the job just as well.',
+    'A meat thermometer, the surest way to check the chicken without cutting into it.',
+    'A mini chopper, or a mortar and pestle. A rice cooker is optional: a heavy pan with a tight-fitting lid is just as good.',
   ],
 
   tips: [
-    'The bare simmer is the whole game. Steam and the odd lazy bubble, never a boil. Hard boiling turns poached chicken stringy.',
-    'For grains that stay separate, drain the rice properly after rinsing and do not lift the lid while it cooks.',
-    'Ladle the stock for the rice from the top of the pot. That is where the fat sits, and it carries most of the flavour.',
-    'Keep any leftover stock. It freezes well and makes a good base for congee or noodle soup.',
+    'Keep the heat low under the chicken. Hard boiling turns it tough and stringy.',
+    'For grains that stay separate, drain the rice properly and resist peeking while it cooks.',
+    'Take the rice\'s stock from the top because that\'s where the fat floats, and it carries most of the flavour.',
+    'Keep any leftover stock. It\'s a good base for congee or noodle soup.',
   ],
 
   notes: [
-    'Thighs: the recipe is written for boneless. Bone-in work too and give a fuller stock; give them about 5 minutes longer and pull the meat off the bone when you shred it.',
-    'Stock: skinless thighs make a light stock. For a fuller one, crumble in half a halal chicken stock cube (check the label) and use only half the salt.',
-    'Rice: basmati works in place of jasmine with the same amount of stock. It is less fragrant but the grains stay beautifully separate.',
-    'Fat for the rice: with no skin, the rice needs its own fat. Any fat trimmed from the thighs, melted down, gives the richest rice; chicken fat skimmed from a roast works too. Otherwise neutral oil is fine.',
-    'Pandan: sold frozen at Asian grocers, and it gives the rice a sweet, grassy fragrance. No pandan? Leave it out, or add a few slices of ginger.',
-    'Soy sauce: check the labels on the light and dark soy. Kecap manis can stand in for the dark soy and honey. For gluten-free, use tamari and a gluten-free dark soy.',
+    'Thighs: bone-in ones work too and give a fuller stock. Allow about 5 minutes longer, and check them the same way.',
+    'Stock: skinless thighs make a light one. For a fuller one, crumble in half a halal chicken stock cube (check the label) and use only half the salt.',
+    'Rice: basmati works with the same amount of stock. It\'s less fragrant, but the grains stay beautifully separate.',
+    'Fat: without skin, the rice needs some from elsewhere. Thigh trimmings taste richest, fat skimmed from a roast chicken works too, and neutral oil is fine.',
+    'Pandan: optional, sold frozen at Asian grocers. It gives the rice a sweet, grassy smell. Without it, you could add a few slices of ginger.',
+    'Soy sauce: check both labels. Kecap manis can replace the dark soy and honey. For gluten-free, use tamari and a gluten-free dark soy.',
   ],
 
   variations: [
-    'Skin-on, the classic way: use 6 skin-on, bone-in thighs, scrub the skin with coarse salt and rinse, and poach for 20 to 25 minutes. Plunge them into iced water for 10 minutes to set the skin, then rub with a little sesame oil. Render the skin trimmings for the rice. Richer, at around 900 kcal a plate.',
-    'Roast chicken rice: marinate the 6 thighs in 1 tbsp light soy, 2 tsp dark soy, 2 tsp honey, 1 tsp sesame oil and 1 tsp grated ginger, and roast at 200°C (180°C fan) for 25 to 30 minutes, or air fry at 190°C for about 18 minutes, turning halfway, until 74°C inside. With no poaching stock, make 600ml of halal chicken stock and use it wherever the recipe calls for stock.',
-    'Thai khao man gai sauce, in place of the chili sauce: mix 1 tbsp fermented soybean paste (check the label) with 2 tsp grated ginger, 1 crushed garlic clove, 1 sliced bird\'s eye chili, 2 tsp rice vinegar, 1 tsp sugar and a splash of stock.',
-    'Pile on sliced fresh green chili with the coriander, or put a jar of chili crisp on the table for more heat.',
+    'Skin-on, the classic way: scrub 6 skin-on, bone-in thighs with coarse salt and rinse. Poach for 20 to 25 minutes, until 74°C inside or the juices run clear. Plunge into iced water for 10 minutes to set the skin, then rub with a little sesame oil. Render the skin trimmings for the rice. Richer, at around 900 kcal a plate.',
+    'Roast: marinate the 6 thighs in 1 tbsp light soy, 2 tsp dark soy, 2 tsp honey, 1 tsp sesame oil and 1 tsp grated ginger. Roast at 200°C (180°C fan) for 25 to 30 minutes, or air fry at 190°C for about 18, turning halfway, until 74°C inside or the juices run clear. Use 600ml of halal chicken stock wherever the recipe needs stock.',
+    'Thai khao man gai sauce, instead of the chili sauce: mix 1 tbsp fermented soybean paste (check the label), 2 tsp grated ginger, 1 crushed garlic clove, 1 sliced bird\'s eye chili, 2 tsp rice vinegar, 1 tsp sugar and a splash of stock.',
+    'Hotter: pile on sliced fresh green chili with the coriander, or put a jar of chili crisp on the table.',
   ],
 
   storage:
-    'Get the chicken into the fridge within 2 hours and eat it within 2 days. The rice keeps 1 day in the fridge; reheat it in a covered pan with a splash of stock until steaming. The stock keeps 3 days in the fridge or 3 months in the freezer. The chili sauce and the ginger sauce each keep about a week in a jar in the fridge.',
+    'In the fridge, chicken keeps 2 days (chilled within 2 hours), and the stock and both sauces 3 days. Chill rice within an hour, eat within a day and reheat once, covered, with a splash of stock, until steaming hot. Stock freezes for 3 months.',
 
   dropcap: true,
 

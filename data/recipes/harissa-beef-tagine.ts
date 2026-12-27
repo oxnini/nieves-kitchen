@@ -46,23 +46,23 @@ const recipe: RecipeInput = {
     {
       heading: 'Brown and build',
       items: [
-        'Heat the oven to 160°C (140°C fan). Pat the beef dry. Heat the oil in a flameproof casserole over a medium-high heat (see note 3) and brown the beef in two batches, taking each batch out once it has colour.',
+        'Heat the oven to 160°C (140°C fan). Pat the beef dry. Heat the oil in a flameproof casserole (see note 3) over a medium-high heat. Brown the beef in two batches, lifting each one out once it has colour.',
         'Soften the onion in the same pot until lightly golden. Stir in the garlic, ginger, turmeric and the smaller amount of harissa for about 30 seconds.',
-        'Pour in the 400ml of stock or water and scrape up the browned bits so nothing is stuck to the bottom. Return the beef, add most of the fresh coriander and season lightly with salt and pepper. The beef should be mostly covered. Bring it to a simmer.',
+        'Pour in the 400ml of stock or water and scrape up every browned bit from the bottom. Return the beef, which should be mostly covered. Add most of the coriander, season lightly with salt and pepper, and bring to a simmer.',
       ],
     },
     {
       heading: 'Cook the beef',
       items: [
-        'Put the lid on, or cover tightly with foil, and cook in the oven for 2 to 2½ hours, until the beef is fork-tender. Check after an hour and add a splash of hot water if it looks dry (see note 4).',
+        'Cover with the lid, or tightly with foil, and cook in the oven for 2 to 2½ hours, until the beef is fork-tender. Check after an hour and add a splash of hot water if it looks dry (see note 4).',
       ],
     },
     {
       heading: 'Beans, olives and serve',
       items: [
-        'Set the casserole on the hob over a medium-low heat and add the green beans. Simmer gently, uncovered, for about 12 minutes, stirring occasionally, until the beans are tender. Start checking at 10 minutes.',
-        'If the sauce needs thickening, let it bubble uncovered until it lightly coats a spoon. Stir in the olives for the last 2 minutes.',
-        'Taste after the olives go in, before adding more salt. Finish with the rest of the coriander and a squeeze of lemon if you like. Serve over jasmine rice or with couscous.',
+        'Move the casserole to the hob over a medium-low heat and add the green beans. Simmer gently, uncovered, for about 12 minutes, stirring now and then, until tender. Start checking at 10 minutes.',
+        'If the sauce is thin, let it bubble uncovered until it lightly coats a spoon. Stir in the olives for the last 2 minutes.',
+        'Taste now the olives are in, before adding any more salt. Finish with the rest of the coriander and a squeeze of lemon if you like. Serve with jasmine rice or couscous.',
       ],
     },
   ],
@@ -76,39 +76,39 @@ const recipe: RecipeInput = {
   isDairyFree: true,
 
   quote:
-    'Beef braised soft with ginger, turmeric and a little harissa, finished with green beans and a handful of briny green olives.',
+    'Soft braised beef in a ginger and turmeric sauce, with green beans and a handful of briny green olives.',
   description:
-    'A Moroccan-style tagine where the beef falls apart under a fork, the green beans simmer in a warm ginger and turmeric sauce, and the green olives go in at the very end so they stay bright and briny. A little harissa brings gentle heat, and fresh coriander goes in with the beef and again on top. An ordinary lidded casserole is all you need, and the oven does most of the work.',
+    'A Moroccan-style tagine where the beef falls apart under a fork. The harissa is in there because I just really like it, and it gives the sauce a nice spice. Fresh coriander goes in twice: some cooks with the meat, the rest goes on top. The olives wait until the very end, so they stay bright and salty. You don\'t need a tagine. An ordinary lidded casserole is plenty.',
   attribution:
     'Adapted from Nargisse Benkabbou\'s Beef Tagine With Green Beans and Olives (NYT Cooking), with harissa and an optional squeeze of fresh lemon in place of preserved lemon',
 
   headnoteInstructions:
-    'About 40 minutes of this is yours: browning the beef, building the sauce and finishing the beans. The rest is 2 to 2½ hours in the oven, where it only needs one look after an hour. If you have an electric pressure cooker or a clay tagine, both ways are under variations.',
+    'About 40 minutes of this is hands-on. The other 2 to 2½ hours belong to the oven. Got an electric pressure cooker or a clay tagine? Both ways are under variations.',
 
   equipment: [
-    'A heavy casserole with a lid that can go on the hob and in the oven. A frying pan for the browning and a deep oven dish covered tightly with foil work too.',
+    'A heavy lidded casserole for both hob and oven. Or use a frying pan, then a deep oven dish covered tightly with foil.',
   ],
 
   tips: [
-    'Brown the beef in two batches. A crowded pot steams the meat grey instead of browning it, and that colour is a lot of the flavour.',
-    'Start with the smaller amount of harissa. Brands vary a great deal in heat, and you can always stir in a little more at the end.',
+    'Don\'t crowd the pot when you brown the beef. Packed in, it steams grey, and that colour is a lot of the flavour.',
+    'Times are a guide for 3 to 4cm chunks. Go by the fork, not the clock.',
   ],
 
   notes: [
-    'Harissa: dried harissa and harissa paste differ a lot in strength. Start low and taste.',
+    'Harissa: brands vary a lot in heat, and so do dried and paste. Start with the smaller amount, taste, and stir in a little more at the end.',
     'Stock: check the stock or stock cube is halal, as some beef cubes contain non-halal fat or flavourings.',
-    'No flameproof casserole? Brown the beef and build the sauce in a wide stainless steel pan, which leaves good browned bits, then tip everything into an ovenproof dish. When the beef is done, tip it back into the pan to simmer the beans.',
-    'Oven: even with a lid, a pot loses liquid over two hours, so keep an eye on the level. Times here are a guide for 3 to 4cm chunks; go by the fork, not the clock.',
+    'No flameproof casserole? Do the first three steps in a wide stainless steel pan, which browns well. Cook in an oven dish, then return to the pan for the beans.',
+    'Oven: even with a lid, a pot loses liquid over two hours, so keep an eye on the level.',
   ],
 
   variations: [
-    'Electric pressure cooker, if you have one: use 250ml of stock instead of 400ml, because a sealed cooker loses very little. Brown and build the sauce with the lid open, and scrape the bottom well so nothing is stuck. Lock the lid and set to Stew or its manual high-pressure programme for 35 minutes, then let the pressure release naturally. Open only once the pressure is fully released, and never force the lid. If the beef is still tough, make sure there is at least 200ml of liquid, cook for another 10 minutes, release the pressure and check again. Always follow your own cooker\'s liquid minimum and release instructions. Then simmer the beans with the lid open for about 12 minutes, until tender.',
-    'Clay tagine: use 250ml of stock, since the cone-shaped lid drips the steam back onto the food. Brown the beef and build the sauce in a pan, then spoon everything into the tagine with warm, never cold, stock. Set it on a heat diffuser over a low heat, which spreads the heat so the clay does not crack, cover and let it come slowly to a gentle simmer. Cook for 2½ to 3 hours, until fork-tender, lifting the lid only near the end to check the liquid and adding a splash of hot water if needed. Tuck in the beans, cover and cook for 15 to 20 minutes more, until tender, then stir in the olives for the last 2 minutes.',
-    'Clay tagine in the oven: clay cracks with sudden changes of temperature, so put the cold tagine into a cold oven, then set it to 160°C. Never pour cold liquid into a hot tagine.',
+    'Electric pressure cooker: use 250ml of stock, not 400ml, because very little escapes. Brown the beef and make the sauce with the lid open, and scrape the bottom clean. Lock the lid and cook on Stew or manual high pressure for 35 minutes, then let the pressure release naturally. Open only once it\'s fully released, and never force the lid. Still tough? Make sure there\'s at least 200ml of liquid, cook for another 10 minutes, release the pressure and check again. Simmer the beans with the lid open for about 12 minutes, until tender, with the olives in for the last 2. Always follow your own cooker\'s liquid minimum and release instructions.',
+    'Clay tagine on the hob: use 250ml of stock, since the lid drips steam back onto the food. Brown the beef and make the sauce in a pan, let it cool until just warm, then spoon it all into the tagine with warm, never cold, stock. Set it over a low heat on a heat diffuser, so the clay doesn\'t crack. Cover, bring slowly to a gentle simmer and cook for 2½ to 3 hours, until fork-tender. Lift the lid only near the end to check the liquid, and add a splash of hot water if needed. Tuck in the beans and cover for 15 to 20 minutes more, until tender. Stir in the olives for the last 2 minutes.',
+    'Clay tagine in the oven: sudden heat changes crack clay, so put the cold tagine in a cold oven, then set to 160°C. Never pour cold liquid into a hot tagine, or hot liquid into a cold one.',
   ],
 
   storage:
-    'Keep leftovers covered in the fridge for up to 2 days, and reheat until steaming hot throughout. The beans soften further on reheating.',
+    'The tagine keeps 2 days, covered in the fridge. Chill any rice within an hour and eat it within a day. Reheat either once, until steaming hot throughout.',
 
   dropcap: true,
 
