@@ -62,31 +62,33 @@ const recipe: RecipeInput = {
     {
       heading: 'Before you start',
       items: [
-        'Tofu can be quite watery. Wrap the block in a clean tea towel or a few sheets of kitchen paper and press down on it firmly for a moment to squeeze out what you can. No need to weigh it down for ages. The drier the tofu, the crisper it gets.',
-        'Fill a bowl with cold water and plenty of ice and set it by the hob. The egg, the mangetout and the noodles all go into it in turn.',
-        'Make the dressing in the bowl you will toss the noodles in: stir the ginger, garlic, rice vinegar, honey, soy sauce, sesame oil and chili oil together until the honey dissolves. Stir in most of the coriander and spring onions, keeping a little of each back for the top.',
+        'Wrap the tofu in a clean tea towel or kitchen paper and press firmly for a moment to squeeze out the water. The drier it is, the crisper it gets.',
+        'Fill a big bowl with cold water and plenty of ice, and set it by the hob.',
+        'In the bowl you\'ll toss the noodles in, stir the ginger, garlic, rice vinegar, honey, soy sauce, sesame oil and chili oil until the honey dissolves. Add most of the coriander and spring onions, saving a little for the top.',
       ],
     },
     {
       heading: 'The golden tofu',
       items: [
-        'Cut the tofu into bite-sized cubes of about 2cm. Cutting releases a little more water, so pat the cubes dry with kitchen paper. Toss them with the soy sauce and a pinch of salt until every side is coated, then sprinkle over the sweet potato starch and toss again, gently, until no dry patches are left.',
-        'Spread the cubes in the air fryer basket in a single layer with a little space between them, and give them a light spray of oil if you like. Air fry at 200°C for 12 to 15 minutes, shaking the basket halfway, until golden and crisp on every side. Get the pot of water on while they cook.',
+        'Cut the tofu into 2cm cubes and pat dry. Toss with the soy sauce and a pinch of salt first, then gently with the starch, until every side is coated.',
+        'Spread out in the air fryer basket so the cubes don\'t touch, with a light spray of oil if you like. Air fry at 200°C for 12 to 15 minutes, shaking halfway.',
+        'It\'s done when it\'s golden and feels firm and crisp when you tap it. If it\'s still pale or soft, give it 2 more minutes and check again.',
       ],
     },
     {
       heading: 'One pot, three things',
       items: [
-        'Bring a pan of water to the boil. Lower in the eggs and cook for exactly 6 minutes 30 seconds, then lift them straight into the ice water. That keeps the yolks gooey in the middle.',
-        'If using edamame, drop it into the same water for 2 minutes first. Then add the mangetout for 45 seconds more, and lift everything into the ice water with the eggs. The mangetout should still snap.',
-        'Add the soba to the same pot and cook for about 4 minutes, or as the packet says, stirring once so it does not stick together. Drain into a sieve and wash them under cold running water, rubbing the noodles between your hands to take off the starch. Then into the ice water with the eggs and mangetout for a moment, and drain well. Rinsed soba stays springy and separate instead of turning gummy.',
+        'While the tofu cooks, bring a pan of water to the boil. Lower in the eggs and cook for 6 minutes 30 seconds, for a gooey yolk. Move them straight to the ice water, so they stop cooking.',
+        'In the same water, boil the edamame for 2 minutes, if using. Add the mangetout for 45 seconds more, until bright green and still snappy. Lift it all into the ice water.',
+        'Boil the soba in the same pot for about 4 minutes, or as the packet says, stirring once. It should be tender with a little bite.',
+        'Drain, then rub the noodles between your hands under cold running water until they stop feeling slimy. That stops them clumping. Dip in the ice water and drain really well, or they\'ll water down the dressing.',
       ],
     },
     {
       heading: 'To the bowl',
       items: [
-        'Peel and halve the eggs. Tip the well-drained noodles into the dressing and toss until every strand is glossy and flecked with green.',
-        'Divide the noodles between two bowls and arrange the tofu, mangetout, avocado and egg halves on top. Finish with the reserved coriander and spring onion, a scatter of sesame seeds and a lime wedge to squeeze over just before you eat.',
+        'Peel and halve the eggs. Toss the noodles in the dressing until glossy.',
+        'Divide between two bowls and top with the tofu, mangetout, edamame, avocado and eggs. Finish with the saved herbs, sesame seeds and a squeeze of lime.',
       ],
     },
   ],
@@ -100,43 +102,37 @@ const recipe: RecipeInput = {
   isDairyFree: true,
 
   quote:
-    'Cold, springy soba tossed in ginger, garlic and chili oil, under golden tofu, a jammy egg and the crunch of barely blanched mangetout.',
+    'Cold, springy noodles in a ginger and chili dressing, with crispy tofu, a gooey egg, avocado and snappy greens.',
   description:
-    'This is the bowl I make when I want something fresh that still feels like a proper meal. Soba is Japanese through and through, cooked for a few minutes and then washed in ice water until it turns springy, but the dressing leans towards China: rice vinegar, chili oil, a little toasted sesame oil and a lot of fresh ginger and garlic, with handfuls of coriander and spring onion stirred straight in. The tofu gets a coat of sweet potato starch before it goes into the air fryer, which turns it crisp and golden with almost no oil. Everything else is about timing. The egg gets exactly six and a half minutes so the yolk stays soft, and the mangetout gets forty-five seconds so it still snaps when you bite it.',
+    'I find this such a refreshing meal, and a really wholesome, nourishing one. You get protein, carbs, fibre and healthy fats from the avocado, all in one bowl. What makes the tofu good is that it\'s crispy. The noodles are Japanese soba, served cold, in a dressing that leans towards China: rice vinegar, chili oil, and lots of ginger and garlic.',
   attribution: 'A Nieves\'s Kitchen original',
 
   headnoteInstructions:
-    'Start the tofu first. While it is in the air fryer, one pot of boiling water does the egg, the mangetout and the noodles one after another, and it all goes into the same bowl of ice water.',
+    'Start the tofu first. While it cooks, one pot of boiling water does the eggs, the greens and the noodles, one after another.',
 
   equipment: [
-    'An air fryer for the tofu. An oven at 220°C (200°C fan) works too: spread the cubes on a lined tray and give them 25 to 30 minutes, turning once.',
+    'An air fryer. Or bake the tofu on a lined tray at 220°C (200°C fan) for 25 to 30 minutes, turning once.',
   ],
 
   tips: [
-    'Toss the tofu in the soy sauce first and the starch second. The soy gives the starch something to cling to, and you get an even, crackly coat rather than powdery patches.',
-    'Do not crowd the basket. Tofu that touches steams instead of crisping, so cook it in two batches if your air fryer is small.',
-    'Wash the soba, do not just cool it. Rubbing the noodles under cold water takes off the surface starch, and that is what keeps them from clumping into one cold lump.',
-    'Leave the salt out of the noodle water. The dressing and the tofu bring plenty, and some soba is already salted.',
-    'Dress the noodles just before you eat. Soba drinks up its dressing, so if it sits for long the bowl turns dry.',
+    'Small air fryer? Cook the tofu in two batches. Crowded tofu steams and goes soft.',
+    'Don\'t salt the noodle water. The dressing and tofu are salty enough.',
+    'Dress the noodles just before you eat, as they soak up the dressing and turn dry.',
+    'For more heat, spoon some of the bits from the bottom of the chili oil over the eggs, like in the photo.',
   ],
 
   notes: [
-    'Soy sauce: check the label. Tamari works anywhere the recipe says soy sauce.',
-    'Sweet potato starch: it is what makes the tofu shatter, and most Asian supermarkets sell it. Potato starch or cornflour also work.',
-    'Rice vinegar: no Chinese rice vinegar? Any rice vinegar works, or a squeeze more lime.',
-    'Honey: sugar works too, as long as you stir until it dissolves. With sugar and no egg, the bowl is vegan.',
-    'Soba: most is part buckwheat and part wheat. For a fully gluten-free bowl, use 100% buckwheat soba (sometimes sold as juwari) with tamari; the starch is already gluten-free.',
-    'Mangetout: sugar snap peas or green beans can stand in. Give green beans about 2 minutes in the water.',
-    'Lime: lemon is completely fine. It is a little softer and just as good.',
-  ],
-
-  variations: [
-    'Add edamame. A handful blanched in the same pot as the mangetout makes the bowl even greener and adds a good few grams of protein.',
-    'For more heat, spoon some of the chili oil sediment over the eggs, the way it is in the photo.',
+    'Soy sauce: check the label. Tamari works too.',
+    'Sweet potato starch: this is what makes the tofu so crisp, and most Asian supermarkets sell it. Potato starch or cornflour also work.',
+    'Rice vinegar: any rice vinegar works, or a squeeze more lime.',
+    'Honey: sugar works too. With sugar and no egg, the bowl is vegan.',
+    'Soba: most contains wheat. For a gluten-free bowl, use 100% buckwheat soba and tamari.',
+    'Mangetout: use whatever greens you like. Sugar snap peas cook the same way, and green beans need about 2 minutes.',
+    'Lime: lemon is fine too.',
   ],
 
   storage:
-    'Best eaten straight away, while the tofu is crisp. For lunch the next day, keep the dressed noodles, the tofu and the vegetables apart in the fridge, cut the avocado fresh, and crisp the tofu again in the air fryer for 3 to 4 minutes.',
+    'Best straight away, while the tofu is crisp. For lunch the next day, chill the noodles, tofu and vegetables separately. Cut the avocado fresh and crisp the tofu in the air fryer for 3 to 4 minutes.',
 
   dropcap: true,
 
