@@ -25,8 +25,8 @@ const place = (country: string) => (/^United |Netherlands|Philippines/.test(coun
 const dishes = (n: number) => `${n} halal ${n === 1 ? 'dish' : 'dishes'}`;
 
 /** A page that sets its own openGraph loses app/opengraph-image.jpg, and chat
-    apps then blow up the favicon instead, so it has to be named here. */
-const SHARE_IMAGE = { url: '/opengraph-image.jpg', width: 1200, height: 630, type: 'image/jpeg', alt: SITE_NAME };
+    apps then blow up the favicon instead, so it has to be named here. Raise v when the picture changes. */
+const SHARE_IMAGE = { url: '/opengraph-image.jpg?v=2', width: 1200, height: 630, type: 'image/jpeg', alt: SITE_NAME };
 
 export function pageMeta(path: string, title: string, description: string): Metadata {
   return {

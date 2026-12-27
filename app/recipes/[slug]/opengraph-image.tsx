@@ -13,7 +13,7 @@ import { recipeSlugs } from '@/lib/recipes/page-data';
  * skip, and which next/og's renderer cannot read. Local photos are read from
  * public/ (traced into this function via outputFileTracingIncludes in
  * next.config.ts); stock photos are fetched. Anything that fails falls back to
- * the courtyard painting rather than a blank card.
+ * the site's name card rather than a blank one.
  */
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/jpeg';
@@ -24,7 +24,9 @@ export const alt = "A dish from Nieves's Kitchen";
 export const revalidate = 300; // = CATALOGUE_REVALIDATE (must be a literal)
 export const generateStaticParams = recipeSlugs;
 
-const FALLBACK = '/home/hero-courtyard.webp';
+/** The name card every other page shares. A dish with no photo yet would
+    otherwise be an unnamed painting. */
+const NAME_CARD = path.join(process.cwd(), 'app/opengraph-image.jpg');
 
 /**
  * Where to centre the crop, as a fraction of the photo's height, for photos
@@ -74,14 +76,16 @@ export default async function Image({
   const { slug } = await params;
   const data = await getRecipe(slug);
 
-  let src = data?.image_url || FALLBACK;
+  const src = data?.image_url;
+  const nameCard = async () =>
+    new Response(new Uint8Array(await readFile(NAME_CARD)), { headers: { 'Content-Type': contentType } });
+  if (!src) return nameCard();
   let source: Buffer;
   try {
     source = await load(src);
   } catch (err) {
     console.error('[opengraph-image]', slug, err);
-    src = FALLBACK;
-    source = await load(FALLBACK);
+    return nameCard();
   }
 
   const focusY = FOCUS_Y[src];

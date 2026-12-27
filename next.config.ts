@@ -36,7 +36,7 @@ const nextConfig: NextConfig = {
   // dish photo from public/ at request time; public/ is served by the CDN and
   // is not bundled into functions unless listed here.
   outputFileTracingIncludes: {
-    '/recipes/[slug]/opengraph-image': ['./public/recipes/**/*', './public/home/hero-courtyard.webp'],
+    '/recipes/[slug]/opengraph-image': ['./public/recipes/**/*', './app/opengraph-image.jpg'],
   },
   // Next 15 supports per-package import optimization natively. This rewrites
   // `import { Foo } from 'lucide-react'` into a deep import of just the
