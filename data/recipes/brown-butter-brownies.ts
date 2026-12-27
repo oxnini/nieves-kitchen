@@ -44,17 +44,20 @@ const recipe: RecipeInput = {
     {
       heading: 'Brown the butter',
       items: [
-        'Heat the oven to 180°C (165°C fan) with a shelf in the middle. Grease the 20cm square tin and line it with baking parchment, leaving a little overhang on two sides so you can lift the brownies out later.',
-        'Melt the butter in a light-coloured pan over medium heat, swirling it now and then. It foams, goes quiet, then the specks on the bottom start to colour. Keep swirling until the butter is golden and the specks are nutty brown and it smells of toasted hazelnuts, 3 to 5 minutes in all. Scrape it straight out of the pan into a heatproof bowl, every brown bit included: those specks are the flavour.',
-        'Off the heat, add the 120g of broken dark chocolate and the coffee powder and whisk until the chocolate has melted into a smooth, glossy chocolate butter and no coffee granules are left. The coffee does not taste of coffee here: it just makes the chocolate taste deeper. Leave it to cool for a few minutes, until it is warm rather than hot, so it does not scramble the eggs.',
+        'Heat the oven to 180°C (165°C fan) with a shelf in the middle. Grease the 20cm square tin and line it with baking parchment, leaving an overhang on two sides for lifting the brownies out.',
+        'Put a heatproof bowl by the hob. Melt the butter in a light-coloured pan over medium heat, swirling often. First it foams and crackles. That\'s just the water cooking off.',
+        'When the crackling goes quiet, don\'t walk away. Keep swirling and watch the specks at the bottom go from pale to golden to hazelnut brown. This last part is quick.',
+        'Stop at hazelnut brown, when the butter is golden and smells of toasted nuts, 5 to 8 minutes in all. Pour it into the bowl straight away, because the hot pan keeps cooking it. Scrape in every speck. They\'re the flavour.',
+        'Off the heat, whisk in the 120g of broken dark chocolate and the coffee powder until smooth and glossy, with no granules left. You won\'t taste coffee, just deeper chocolate.',
+        'Leave it to cool for a few minutes, until warm rather than hot, so it doesn\'t scramble the eggs.',
       ],
     },
     {
       heading: 'Mix',
       items: [
         'In a large bowl, stir together the flour, both sugars, the salt and the vanilla, breaking up any lumps of brown sugar.',
-        'In another bowl, whisk the eggs hard for 2 to 3 minutes, until pale and foamy. This bakes into a thin, shiny top over the fudgy middle.',
-        'Whisk the cooled chocolate butter into the eggs, then pour it all into the flour mix and fold with a spatula until just combined, with no dry streaks left. Stop there: overmixing makes them cakey.',
+        'In another bowl, whisk the eggs hard for 2 to 3 minutes, until pale and foamy. This is what gives you the thin, shiny top.',
+        'Whisk the cooled chocolate butter into the eggs, then pour it all into the flour mix. Fold with a spatula until there are no dry streaks, then stop. Overmixing makes them cakey.',
         'Fold in the white chocolate and 10g of the chopped dark chocolate.',
       ],
     },
@@ -62,8 +65,9 @@ const recipe: RecipeInput = {
       heading: 'Bake and wait',
       items: [
         'Scrape the batter into the lined tin, level it, and scatter the remaining 10g of chopped dark chocolate over the top.',
-        'Bake for about 32 minutes, starting to check at 28. They are ready when the top is shiny and set and the middle still has a slight wobble when you nudge the tin. A skewer in the centre should come out with moist, sticky crumbs, not wet batter. They keep setting as they cool, so err on the side of underbaked.',
-        'Leave them to cool completely in the tin, 1½ to 2 hours. Then chill for 30 minutes, which firms the middle so you get clean squares instead of smears.',
+        'Bake for about 32 minutes, checking from 28. They\'re ready when the top is shiny and set, and the middle still wobbles slightly when you nudge the tin.',
+        'Check with a skewer too. It should come out of the centre with moist, sticky crumbs, not wet batter. They keep setting as they cool, so slightly under is better than over.',
+        'Leave them to cool completely in the tin, 1½ to 2 hours. Then chill for 30 minutes to firm the middle, so you get clean squares instead of smears.',
         'Lift the slab out by the parchment and cut it into 16 squares with a large knife, wiping the blade clean between cuts.',
       ],
     },
@@ -78,24 +82,25 @@ const recipe: RecipeInput = {
   isDairyFree: false,
 
   quote:
-    'Dense, fudgy and deeply chocolatey, with the toasted-nut depth of browned butter running all the way through.',
+    'Dense, fudgy and deeply chocolatey, with the toasted-nut taste of browned butter all the way through.',
   description:
-    'Small, dense, fudgy squares, rich enough that one is plenty. Very little flour and a big share of dark brown sugar keep the middles soft and fudgy, almost like a truffle once they have chilled. Browning the butter before the chocolate goes in adds a deep, toffee-ish, nutty flavour that plain melted butter never quite reaches, and a pinch of coffee makes the chocolate taste even darker. Pockets of white chocolate and a scatter of dark chunks finish them, under a thin, shiny top. The only hard part is waiting for them to cool.',
+    'Small squares, rich enough that one is plenty. There\'s very little flour and a lot of dark brown sugar, so the middles stay soft. Browning the butter first adds a toffee-ish flavour that plain melted butter never quite reaches. Pockets of white chocolate and a few dark chunks finish them off. I usually eat mine at room temperature, but chilled they\'re almost like a truffle.',
   attribution: 'A Nieves\'s Kitchen take on the fudgy brownie',
 
   headnoteIngredients:
-    'Use a dark chocolate you would happily eat, between 60 and 70% cocoa: it is most of the flavour. The flour is kept low on purpose, which is why these are fudgy rather than cakey. Unsalted butter lets you set the salt yourself, and it shows you the browning more clearly.',
+    'Use a dark chocolate you\'d happily eat on its own, since it\'s most of the flavour. Unsalted butter lets you set the salt yourself, and makes the browning easier to see.',
   headnoteInstructions:
-    'Three moments decide these. Brown the butter until it smells nutty, and scrape in every speck. Fold the flour in only until it disappears, because overmixing makes them cakey. And take them out while the middle still wobbles a little, then let them cool fully before cutting. From the first melt to the first square is about 3½ hours, almost all of it cooling.',
+    'Allow about 3½ hours from the first melt to the first square. Most of that is cooling, so you\'re free to wander off.',
 
   equipment: [
-    'A 20cm square tin. A slightly bigger tin makes thinner brownies that bake a few minutes faster; a smaller one makes thicker ones that need a little longer.',
+    'A 20cm square tin. Slightly bigger makes thinner brownies that bake a few minutes faster. Smaller makes thicker ones that need longer.',
   ],
 
   tips: [
-    'Brown the butter in a light-coloured pan if you have one, so you can see the specks turn from golden to brown. Dark brown is perfect; black is burnt, so start again.',
-    'If the top looks dull and matt at 28 minutes, they need longer; if it is shiny with a gentle wobble in the middle, they are done.',
-    'For clean edges, use a long, sharp knife dipped in hot water and wiped dry between every cut.',
+    'Not sure the butter is ready? Stop early. Golden specks just taste milder. Very dark or black ones taste bitter, so start again.',
+    'A light-coloured pan lets you see the specks turn. If yours is dark, spoon a little butter onto a white plate to check.',
+    'If the top still looks dull and matt at 28 minutes, they need longer.',
+    'For really sharp edges, dip a long knife in hot water and wipe it dry before every cut. Optional, but pretty.',
   ],
 
   notes: [
@@ -104,12 +109,12 @@ const recipe: RecipeInput = {
   ],
 
   variations: [
-    'Swap the white chocolate for a handful of chopped toasted hazelnuts or walnuts, which leans into the nutty brown butter.',
-    'Scatter a few flakes of sea salt over the top before baking for a salted brown butter brownie.',
+    'Nutty: swap the white chocolate for a handful of chopped toasted hazelnuts or walnuts, which go well with the brown butter.',
+    'Salted: scatter a few flakes of sea salt over the top before baking.',
   ],
 
   storage:
-    'Keep in an airtight tin at room temperature for up to 4 days, or in the fridge for a week, where they turn even fudgier. They freeze well for up to 3 months, wrapped individually; thaw at room temperature, or eat them straight from the freezer.',
+    'Airtight, they keep 4 days at room temperature, or a week in the fridge, even fudgier. Freeze individually wrapped for up to 3 months. Thaw at room temperature, or eat straight from the freezer.',
 
   dropcap: true,
 
