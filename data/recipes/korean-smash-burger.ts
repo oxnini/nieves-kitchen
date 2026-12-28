@@ -120,7 +120,6 @@ const recipe: RecipeInput = {
     'Smash while the beef is cold, before there are any juices to squeeze out. A second press later is what dries a burger out.',
     'Give each patty real space. Crowd the pan and it cools down, so the beef steams instead of searing.',
     'Don\'t touch the cheese while it sets. Nudge it before the underside crisps and the round tears apart.',
-    'Trying the pajeori below? Dress it at the last second: salt wilts it fast. It\'s sharper than charred onions, and cuts the fat beautifully.',
   ],
 
   notes: [
@@ -132,7 +131,7 @@ const recipe: RecipeInput = {
   ],
 
   variations: [
-    'Pajeori (raw spring onion salad): ice the strips a few minutes to curl, drain, toss with sesame oil, sesame seeds, a pinch of gochugaru and a splash of rice vinegar.',
+    'Swap the charred spring onions for pajeori, the raw spring onion salad Korean grills serve alongside rich beef. Sit the cut strips in ice water for a few minutes so they curl and lose their bite, drain them well, then toss with a pinch of gochugaru, a splash of rice vinegar, a little sesame oil and sesame seeds. Dress it at the last second, because the salt wilts it fast. Charring makes the onions sweeter, this makes them sharper, and against a fatty patty the sharper version cuts beautifully.',
     'Caramelised kimchi: fry it in the beef fat for 2 to 3 minutes, until the edges catch and crisp. It goes deeper and sweeter, and makes the bun less wet.',
     'Double smash: two thin 80g patties in each burger, crisp on the top one. For this version only, buy 320g of mince. More crust per bite.',
     'Add a fried egg with a runny yolk on top of the spring onions.',

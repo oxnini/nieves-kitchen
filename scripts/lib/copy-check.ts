@@ -1,9 +1,10 @@
 // The countable half of the recipe copy rules (.claude/skills/writerecipe/voice.md).
+// There are no word limits: they made us squash variations into shorthand and cut details Nieves wanted.
 // Judgement (is it charming, is it true) stays with the writer.
 import type { RecipeInput } from '../../data/recipes/_types';
 
 export interface CopyIssue {
-  rule: 'length' | 'count' | 'word' | 'voice' | 'repeat';
+  rule: 'word' | 'voice' | 'repeat';
   where: string;
   detail: string;
 }
@@ -11,22 +12,6 @@ interface Line {
   where: string;
   text: string;
 }
-
-/** Most words allowed in one entry of each field. */
-export const MAX_WORDS = {
-  quote: 25,
-  description: 70,
-  headnoteIngredients: 40,
-  headnoteInstructions: 35,
-  step: 45,
-  tip: 25,
-  note: 30,
-  variation: 30,
-  equipment: 25,
-  storage: 35,
-} as const;
-const MIN_DESCRIPTION = 35;
-export const MAX_COUNT = { tips: 6, notes: 6, variations: 4, equipment: 2 } as const;
 
 const BANNED = [
   '—', 'yoghurt\\w*',
@@ -78,33 +63,21 @@ export function repeats(lines: Line[]): CopyIssue[] {
 export function checkCopy(r: RecipeInput): CopyIssue[] {
   const issues: CopyIssue[] = [];
   const lines: Line[] = [];
-  const add = (where: string, text: string | undefined, max: number) => {
-    if (!text) return;
-    lines.push({ where, text });
-    const n = words(text);
-    if (n > max) issues.push({ rule: 'length', where, detail: `${n} words, at most ${max}` });
+  const add = (where: string, text: string | undefined) => {
+    if (text) lines.push({ where, text });
   };
-  const list = (field: keyof typeof MAX_COUNT, label: string, max: number) => {
-    const items = r[field] ?? [];
-    if (items.length > MAX_COUNT[field]) {
-      issues.push({ rule: 'count', where: field, detail: `${items.length}, at most ${MAX_COUNT[field]}` });
-    }
-    items.forEach((t, i) => add(`${label} ${i + 1}`, t, max));
-  };
+  const list = (label: string, items: string[] = []) => items.forEach((s, i) => add(`${label} ${i + 1}`, s));
 
-  add('quote', r.quote, MAX_WORDS.quote);
-  add('description', r.description, MAX_WORDS.description);
-  if (words(r.description ?? '') < MIN_DESCRIPTION) {
-    issues.push({ rule: 'length', where: 'description', detail: `under ${MIN_DESCRIPTION} words` });
-  }
-  add('headnoteIngredients', r.headnoteIngredients, MAX_WORDS.headnoteIngredients);
-  add('headnoteInstructions', r.headnoteInstructions, MAX_WORDS.headnoteInstructions);
-  r.steps.forEach((g, gi) => g.items.forEach((s, si) => add(`step ${gi + 1}.${si + 1}`, s, MAX_WORDS.step)));
-  list('equipment', 'equipment', MAX_WORDS.equipment);
-  list('tips', 'tip', MAX_WORDS.tip);
-  list('notes', 'note', MAX_WORDS.note);
-  list('variations', 'variation', MAX_WORDS.variation);
-  add('storage', r.storage, MAX_WORDS.storage);
+  add('quote', r.quote);
+  add('description', r.description);
+  add('headnoteIngredients', r.headnoteIngredients);
+  add('headnoteInstructions', r.headnoteInstructions);
+  r.steps.forEach((g, gi) => g.items.forEach((s, si) => add(`step ${gi + 1}.${si + 1}`, s)));
+  list('equipment', r.equipment);
+  list('tip', r.tips);
+  list('note', r.notes);
+  list('variation', r.variations);
+  add('storage', r.storage);
 
   for (const { where, text } of lines) {
     for (const m of text.matchAll(BANNED_RE)) issues.push({ rule: 'word', where, detail: `"${m[0]}"` });

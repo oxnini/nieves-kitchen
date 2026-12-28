@@ -102,7 +102,7 @@ const recipe: RecipeInput = {
   quote:
     'The best thing to do with last night\'s rice, and what you want most when you\'re cold, tired or coming down with something.',
   description:
-    'I make congee on slow mornings when I\'m craving something warm. It\'s rice cooked in far more water than seems reasonable, until it turns into silky porridge. This one starts with leftover rice, so it\'s about 35 minutes of mostly ignoring a pot. I like putting dried Chinese anchovies on top, I love it with julienned ginger, and fried shallots add a nice touch. It\'s especially good on my period.',
+    'I make congee on slow mornings when I\'m craving something warm. It\'s rice cooked in far more water than seems reasonable, until it turns into silky porridge. Every rice-eating country keeps its own version. Cantonese jook is the silkiest, where the grains dissolve away entirely, Teochew muay keeps them loose and separate in a thin broth, and the same idea turns up as okayu in Japan, juk in Korea and lugaw in the Philippines. This one starts with leftover rice, for the evenings you can\'t face making fried rice again, so it\'s about 35 minutes of mostly ignoring a pot. I like putting dried Chinese anchovies on top, I love it with julienned ginger, and fried shallots add a nice touch. It\'s especially good on my period.',
   attribution: 'A Nieves\'s Kitchen staple',
 
   headnoteIngredients:

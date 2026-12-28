@@ -129,7 +129,7 @@ const recipe: RecipeInput = {
   attribution: "A Nieves's Kitchen take on RecipeTin Eats' Greek chicken gyros",
 
   headnoteIngredients:
-    'Use thigh over breast. It stays juicy and forgives an extra minute in the pan. A packet of gyros seasoning is a perfectly good shortcut. And don\'t skip the chips: inside the wrap, they\'re half the point.',
+    'Use thigh over breast. It stays juicy and forgives an extra minute in the pan. The spice list is a gyros seasoning packet written out, with cinnamon and thyme added, plus a pinch of fenugreek if you have it, for the warm, savoury note that makes it taste like the takeaway. A packet is a perfectly good shortcut. And don\'t skip the chips: inside the wrap, they\'re half the point.',
   headnoteInstructions:
     'Once the chicken has marinated, dinner is about 45 minutes away. Get the salad and chips going before the chicken hits the pan, so it\'s all hot together.',
 

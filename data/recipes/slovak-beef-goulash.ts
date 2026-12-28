@@ -83,7 +83,7 @@ const recipe: RecipeInput = {
     {
       heading: 'To the bowl',
       items: [
-        'Turn off the heat. Stir in the garlic, the rest of the marjoram and the vinegar. Taste and add salt: a pot this size needs more than you\'d think.',
+        'Turn off the heat. Stir in the garlic, the rest of the marjoram and the vinegar. The garlic only goes in now, so it stays sharp and fresh against all that slow-cooked sweetness. Taste and add salt: a pot this size needs more than you\'d think.',
         'Rest for 10 minutes, then ladle into bowls. Top with the raw red onion, and herbs or green chili if you like. Serve with the baguette.',
       ],
     },
@@ -128,6 +128,7 @@ const recipe: RecipeInput = {
   ],
 
   variations: [
+    'The Slovak way. Serve it with boiled potatoes or bread dumplings in place of the baguette.',
     'With potato pancakes. I sometimes have it with zemiakové placky, which are Slovak potato pancakes.',
     'With mash or polenta. Both are really good with it. Honestly, anything is.',
     'With coriander. It isn\'t traditional, but it\'s one of my favourite ways to finish it.',

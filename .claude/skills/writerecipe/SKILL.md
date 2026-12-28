@@ -27,8 +27,8 @@ shape into this file.
 | Valid country names | `public/countries-110m.json` → `objects.countries.geometries[].properties.name` |
 | Valid tags | `ALL_TAGS` in `lib/filters.ts` |
 | Field shape / tiers | `data/recipes/_types.ts` (`RecipeInput`) |
-| Voice, field lengths, worked example | `voice.md` in this folder, then `docs/design/nievess-kitchen-brand-voice.md` |
-| File structure example | `data/recipes/beef-udon-noodles.ts` (structure only: most live recipes predate `voice.md`, so don't copy their length) |
+| Voice, what each field is for, worked example | `voice.md` in this folder, then `docs/design/nievess-kitchen-brand-voice.md` |
+| File structure example | `data/recipes/beef-udon-noodles.ts` (structure only: most live recipes predate `voice.md`, so don't copy their repeats) |
 | Stamp status | `scripts/lib/stamp-coverage.ts#stampStatusForCountry` |
 
 ## When to use
@@ -195,8 +195,8 @@ only the optional fields that have something new to say: `attribution`, `headnot
 
 **Check the copy before she sees it.**
 
-1. Run `npm run recipes:copy -- <slug>` and get it to 0 issues. It counts words, and catches banned words, repeated
-   facts and a missing "I". Fix a repeat by deleting it from the field where the reader needs it less. A `repeat`
+1. Run `npm run recipes:copy -- <slug>` and get it to 0 issues. It catches banned words, repeated facts and a
+   missing "I". There are no word limits. Fix a repeat by deleting it from the field where the reader needs it less. A `repeat`
    that is two different facts sharing words, or a flagged phrase the cook wrote herself, may stay: tell her which.
 2. Score the draft out of 10 on each line, as a stranger cooking it for the first time. Rewrite anything under 9
    and score it again, up to three rounds.
@@ -267,9 +267,9 @@ Hand the browser check to the cook. Never `git add`/`commit` unless asked.
 | Reused a slug | Silently overwrote a live recipe | Check `data/recipes/*.ts` first; confirm edit vs. new |
 | Hand-set `metricAmount` | Double-converted units | Author metric base; let `lib/units.ts` convert |
 | Invented a memory or a "tested" claim | Breaks the one thing readers have to trust | Only her words; ask again or leave the "I" out |
-| Copied the length of an older recipe | Long intro, essay-length steps | `voice.md` lengths; `npm run recipes:copy -- <slug>` |
+| Copied the length of an older recipe | Long intro, essay-length steps | Cut repeats and padding (`voice.md`); `npm run recipes:copy -- <slug>` |
 | Same fact in intro, step and tip | Reader skims, then misses the bit that matters | One fact, one field |
-| Cut a time or doneness sign to hit the limit | Short but unusable | Split the step, cut the talking |
+| Cut a time, a doneness sign or a detail she put in on purpose to make it shorter | Short but unusable, or no longer hers | Split the step, cut only repeats and padding |
 | Gave total nutrition | Inflated macros | Per-serving only |
 | Stamp gap only mid-chat | Cook skims past; ships stampless | CHECKLIST.md record + banner last |
 

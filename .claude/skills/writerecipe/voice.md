@@ -47,22 +47,28 @@ If she gave you nothing personal, ask again for one line. If she says skip it, w
 
 Each field has one job. A fact goes in the one field where the reader needs it, and nowhere else.
 
-| Field | Its one job | Length |
-|---|---|---|
-| `quote` | What's on the plate, or her one-line case for it | up to 25 words |
-| `description` | What it is, why she makes it, what's different about hers | 40 to 70 words, 3 to 5 sentences |
-| `headnoteIngredients` | The one or two things worth buying well | up to 40 |
-| `headnoteInstructions` | How the timing goes, what to have ready | up to 35 |
-| step | One action, how to know it's done, a reason only if skipping it ruins dinner | aim for 20 to 35, never over 45 |
-| `tips` | What isn't in the method and changes the result | up to 6, 25 words each |
-| `notes` | A swap or label check for one ingredient | up to 6, 30 each |
-| `variations` | A different dinner from the same recipe | up to 4, 30 each |
-| `equipment` | Only a special tool, with an everyday stand-in | up to 2, 25 each |
-| `storage` | How long, and how to reheat | up to 35 |
+| Field | Its one job |
+|---|---|
+| `quote` | What's on the plate, or her one-line case for it |
+| `description` | What it is, why she makes it, what's different about hers |
+| `headnoteIngredients` | The one or two things worth buying well |
+| `headnoteInstructions` | How the timing goes, what to have ready |
+| step | One action, how to know it's done, a reason only if skipping it ruins dinner |
+| `tips` | What isn't in the method and changes the result |
+| `notes` | A swap or label check for one ingredient |
+| `variations` | A different dinner from the same recipe |
+| `equipment` | Only a special tool, with an everyday stand-in |
+| `storage` | How long, and how to reheat |
 
-These are ceilings, not targets. Leave out any optional field that has nothing new to say. A simple recipe might
-have two tips and no variations. When trimming an older recipe, keep its genuinely useful tips and swaps: Nieves
-likes them. Cut the ones that only repeat a step, or shorten the step and let the tip give the reason. An extra that
+**There are no word limits.** Limits made us squash variations into shorthand and cut things Nieves had put in on
+purpose. Cut something only if it is already said elsewhere on the page, or is padding.
+
+**Trimming an older recipe.** Start from her text and cut from it; never rewrite it shorter. Keep her stories, the
+dish's background, and the reasons behind an ingredient. A variation stays whole, with its amounts, in full
+sentences and in one entry, or ask her about dropping it. Give her a "what I removed" list with every batch.
+
+Leave out any optional field that has nothing new to say. A simple recipe might
+have two tips and no variations. Keep genuinely useful tips and swaps: Nieves likes them. Cut the ones that only repeat a step, or shorten the step and let the tip give the reason. An extra that
 isn't needed for a good result says "optional", so the recipe never feels like hard work.
 
 **Steps.** Start with the verb. Order: what to do, for how long, "until" what you see, hear or smell. Give both a

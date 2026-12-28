@@ -116,7 +116,7 @@ const recipe: RecipeInput = {
     'Dark soy: if you have none, use an extra teaspoon of light soy. The noodles will be paler but still good.',
     'Udon: vacuum-packed is fine too. Skip the boiling, pour boiling water over, loosen for 30 seconds and drain.',
     'Chili oil: a crisp one such as Lao Gan Ma is good here. Some contain meat, so check the label.',
-    'Vegetables: about 300g in all. Hard ones, like carrot, go in with the broccoli. Soft ones, like beansprouts, go in with the noodles.',
+    'Vegetables: any kind works, about 300g in all. Thinly sliced carrot and red pepper are very good, and so are cabbage and mushrooms. Harder ones go in with the broccoli, and soft ones such as beansprouts go in with the noodles.',
   ],
 
   variations: [

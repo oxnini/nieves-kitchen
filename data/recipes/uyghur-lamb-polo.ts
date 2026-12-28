@@ -79,7 +79,7 @@ const recipe: RecipeInput = {
       items: [
         'Pour the broth back into the pot and bring it back to a bubble. Return the lamb, scatter over the remaining raw carrots and push the garlic bulb into the middle.',
         'Spread the drained rice evenly on top and press it level. Don\'t stir. The layers are the point.',
-        'Put the lid on and cook for 12 minutes on the lowest heat your hob will hold. For a pressure cooker (see note 5) or a rice cooker (see note 6), the timing changes.',
+        'Put the lid on and cook for 12 minutes on the lowest heat your hob will hold. For a pressure cooker (see note 4) or a rice cooker (see note 5), the timing changes.',
         'Take the pot off the heat and leave it for 10 minutes with the lid on, so the rice finishes in its own steam. Peek early and you lose the fluffiness you just spent three hours earning.',
       ],
     },
@@ -129,20 +129,18 @@ const recipe: RecipeInput = {
     'Lamb: boneless shoulder works too, in about 1 hour 20 minutes, using 800g. Bone-in makes a noticeably better broth, and the broth becomes the rice.',
     'Stock cube: fine without it, just salt a little harder. For gluten-free, leave it out or check the label, as many cubes contain wheat.',
     'Rice: for basmati, give it 14 minutes rather than 12, and start with 450ml of broth.',
-    'Pressure cooker, for the lamb: start with 500ml of water rather than 700ml. 45 minutes at pressure, and let it drop fully by itself.',
-    'Pressure cooker, for the rice: only 250ml of broth, 4 minutes under pressure, then a full natural release. Never fill it past half full once rice is in.',
-    'Rice cooker: layer in a big one (1.8 litre or 10 cup) with the same 400ml broth. Ignore the fill lines. Standard white rice cycle, 10 minutes on warm, unopened.',
+    'Pressure cooker: braise for 45 minutes under pressure with a full natural release, starting with 500ml of water rather than 700ml. For the rice stage, use only 250ml of broth, 4 minutes under pressure, then a full natural release. Never fill the pot past half full once rice is involved.',
+    'Rice cooker: braise the lamb as written, then layer the broth, lamb, carrots, garlic and rinsed rice into a large rice cooker (1.8 litre or 10 cup) as you would the pot. Run a standard white rice cycle and leave it on warm for 10 minutes before opening. Use the same 400ml of measured broth and ignore the fill markings, since the lamb and carrots add moisture of their own.',
   ],
 
   variations: [
-    'Weeknight version: sear 500g boneless leg or shoulder steak, in 2cm pieces, turn the onions golden, then use a rice cooker (note 6) and 400ml well-seasoned chicken or lamb stock.',
-    'The weeknight one skips the braise, takes about 50 minutes and is a genuinely good pilaf. The full version is richer, because the shoulder has hours to break down.',
+    'Weeknight version, in a rice cooker: swap the bone-in shoulder for 500g of boneless leg or shoulder steak cut into 2cm pieces. Sear them hard, cook the onions golden in the same pan as usual, then layer everything into the rice cooker with 400ml of well-seasoned chicken or lamb stock in place of the braising broth, and run a standard cycle. It takes about 50 minutes start to finish. It\'s a genuinely good pilaf, though the full version is richer, because the shoulder has hours to break down.',
     'Yellow carrots, if you can find them, are what Xinjiang and Uzbek cooks traditionally use. They\'re less sweet than orange and hold their shape better.',
     'Raisins or drained chickpeas with the carrots, both traditional and both good. Toasted flaked almonds over the top add crunch.',
   ],
 
   storage:
-    'Chill within an hour and eat within a day. Reheat once, until steaming hot: uncovered in a frying pan to crisp it, or covered with a splash of water for soft rice.',
+    'Chill within an hour and eat within a day. It\'s genuinely excellent reheated, which is not something you can say about most rice dishes. Tip it into a hot frying pan and leave it alone for a few minutes: the bottom catches and crisps, the lamb browns at its edges, and you get something closer to a fried rice than to leftovers. If you\'d rather keep it soft, reheat it covered over low heat with a splash of water. Either way, reheat it only once, until steaming hot.',
 
   dropcap: true,
 

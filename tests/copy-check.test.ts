@@ -18,16 +18,9 @@ test('counts words', () => assert.equal(words('  one two\nthree '), 3));
 
 test('copy that follows the guide passes', () => assert.deepEqual(checkCopy(good), []));
 
-test('flags a long step, naming where it is', () => {
-  const step = Array(46).fill('stir').join(' ');
-  const issues = checkCopy({ ...good, steps: [{ heading: 'Cook', items: [step] }] });
-  assert.deepEqual(issues.map((i) => [i.rule, i.where]), [['length', 'step 1.1']]);
-});
-
-test('flags intros that are too long or too short, and too many tips', () => {
-  assert.ok(rules({ ...good, description: 'I like it.' }).includes('length'));
-  const tips = ['Alpha.', 'Bravo.', 'Charlie.', 'Delta.', 'Echo.', 'Foxtrot.', 'Golf.'];
-  assert.ok(rules({ ...good, tips }).includes('count'));
+test('has no word limits: a variation written out in full passes', () => {
+  const variation = Array.from({ length: 90 }, (_, i) => `word${i}`).join(' ');
+  assert.deepEqual(checkCopy({ ...good, variations: [variation] }), []);
 });
 
 test('flags banned words, em dashes and the h in yogurt, but not halves of words', () => {

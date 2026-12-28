@@ -84,19 +84,19 @@ const recipe: RecipeInput = {
   quote:
     'A plate between two kitchens: spaghetti tossed in soy, sesame and the sweet orange oil pressed from prawn heads.',
   description:
-    'This is my weeknight mix of an Italian pasta and a Chinese wok dinner. I really recommend using the prawn heads in the sauce. They make it richer and tastier, and add a really nice flavour. You fry them until their sweet orange oil comes out, then build everything in that same pan, so a little soy and sesame goes a long way.',
+    'This is my weeknight mix of an Italian pasta and a Chinese wok dinner. I really recommend using the prawn heads in the sauce. They make it richer and tastier, and add a really nice flavour. You fry them until their sweet orange oil comes out, then build everything in that same pan, so a little soy and sesame goes a long way. Seek out a rough, bronze-cut spaghetti or linguine if you can, because there\'s not much sauce here and you want every strand to hold onto it.',
   attribution: 'A Nieves\'s Kitchen original',
 
 
   tips: [
     'Buy head-on prawns if you can. Frozen peeled ones still make a good dish, just a lighter-tasting one.',
-    'Don\'t skip the pasta water. There isn\'t much sauce, and that splash is what turns the soy and oil glossy.',
+    'Don\'t skip the pasta water. That splash is what turns the soy and oil glossy.',
     'Sesame oil goes in at the very end, off the heat. It turns bitter if you fry with it.',
     'Start with a teaspoon of chili flakes, and add more if you like real heat.',
   ],
 
   notes: [
-    'Pasta: rough, bronze-cut pasta holds the light sauce best. De Cecco is easy to find. Linguine, bucatini or thick wheat noodles work too.',
+    'Pasta: De Cecco is an easy bronze-cut brand to find. Linguine, bucatini or thick wheat noodles all stand in for spaghetti, as long as they have some texture to hold the sauce.',
     'Prawns: go for big ones, head-on or peeled. Small ones overcook before you can toss them.',
     'Soy sauce: check the labels. No dark soy? Use all light soy. You lose a little colour, but it still works.',
   ],

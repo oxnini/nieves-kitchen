@@ -100,7 +100,7 @@ const recipe: RecipeInput = {
     'One rule to remember: the syrup goes on warm, the icing goes on cold. You can bake it the day before and ice it on the day.',
 
   equipment: [
-    'A 900g (2lb) loaf tin, about 23 x 13cm. A 450g (1lb) tin gives a taller loaf: start checking at 40 minutes.',
+    'A 900g (2lb) loaf tin, about 23 x 13cm. The loaf comes out fairly short in it. A 450g (1lb) tin gives a taller loaf: start checking at 40 minutes.',
   ],
 
   tips: [

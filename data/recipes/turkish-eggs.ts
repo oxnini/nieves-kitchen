@@ -113,7 +113,7 @@ const recipe: RecipeInput = {
   quote:
     'Cool, garlicky yogurt under jammy onions and tomatoes, with two runny eggs to break over the top.',
   description:
-    'I had my first Turkish eggs in a cute Hong Kong café by the pier, and I love dipping sourdough in them. The classic, çılbır, is poached eggs on garlic yogurt with spiced butter. My take adds slow-cooked onions and cherry tomatoes, so there\'s something sweet and warm with every cool spoonful of yogurt.',
+    'I had my first Turkish eggs in a cute Hong Kong café by the pier, and I love dipping sourdough in them. The classic, çılbır, is poached eggs on garlic yogurt with spiced butter. My take adds a slow-cooked base of onions and cherry tomatoes, somewhere between çılbır and menemen, so there\'s something sweet and warm with every cool spoonful of yogurt.',
   attribution: 'A Nieves\'s Kitchen take on Turkish çılbır',
 
   headnoteIngredients:

@@ -157,7 +157,7 @@ const recipe: RecipeInput = {
   ],
 
   variations: [
-    'Swap the peas for pickle: seeded, sliced cucumber, 2 tbsp rice vinegar, ½ tsp salt, ½ tsp sugar, chili flakes. Drain after 20 minutes. Honestly, it cuts the glaze better.',
+    'Cucumber pickle instead of the peas, and honestly it cuts the sweet glaze better than anything cooked does. Halve a cucumber lengthways, scrape out the seeds and slice it thin. Toss with 2 tablespoons of rice vinegar, half a teaspoon of salt, half a teaspoon of sugar and a pinch of chili flakes, then leave it for 20 minutes while everything else cooks and drain off the liquid it draws out.',
     'With chicken thigh mince: add a tablespoon of neutral oil to the pan, since it gives off far less fat.',
     'With five spice: a quarter teaspoon in the meatball mix takes it towards China. Good, but a different dish.',
     'Hotter: add an extra teaspoon of gochujang to the glaze, or a pinch of gochugaru over the finished plate.',

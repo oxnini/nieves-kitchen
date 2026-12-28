@@ -155,13 +155,12 @@ const recipe: RecipeInput = {
   notes: [
     'Chicken: 4 boneless, skinless thighs are juicier and harder to overcook. Pound them even. Allow about 3 minutes a side, still to 74°C. Adds about 60 kcal a plate.',
     'Panko: day-old white bread, crusts off, blitzed into coarse crumbs, works too. It browns faster and is less crunchy, so watch the heat.',
-    'Curry roux: choose a halal-certified one, and check for milk if you avoid it. 40g is 2 to 3 squares. Follow your pack\'s water amount. No roux? See note 5.',
+    'Curry roux: choose a halal-certified one, and check for milk if you avoid it. 40g is 2 to 3 squares. Follow your pack\'s water amount. No roux? There\'s a sauce from scratch under variations.',
     'Rice: hungrier? Cook 75g each with 200ml water, about 55 kcal more a plate. Jasmine or basmati are fine too.',
-    'No roux: cook the vegetables in 1 tbsp oil. Stir in 2 tbsp flour, 1 tbsp mild curry powder and 1 tsp garam masala for 1 minute. See note 6.',
-    'Gradually whisk in 400ml hot stock (1 halal cube, check the label), 1 tsp honey and 1 tsp soy sauce. Simmer gently for 10 to 15 minutes, until thick.',
   ],
 
   variations: [
+    'Curry sauce from scratch, no roux: cook the onion, carrot, garlic and ginger as above in 1 tbsp oil, then stir in 2 tbsp plain flour, 1 tbsp mild curry powder and 1 tsp garam masala for 1 minute. Whisk in 400ml hot stock made with 1 halal stock cube (check the label), a splash at a time, then add 1 tsp honey and 1 tsp soy sauce. Simmer gently for 10 to 15 minutes, until it coats the back of a spoon.',
     'Tonkatsu sauce instead of curry: 3 tbsp ketchup, 2 tbsp Worcestershire sauce, 1 tbsp oyster sauce, 1 tsp honey, 1 tsp soy sauce. Check the labels. Serve with lemon.',
     'Katsu sando: pound to 1cm and check for 74°C after 2 to 3 minutes a side. Sandwich in soft white bread with mayonnaise, tonkatsu sauce and cabbage. Press 5 minutes.',
     'Double crumb, for a thicker, crunchier crust: dip the coated cutlets in egg and panko again. You\'ll need a second egg and about 30g more panko.',
