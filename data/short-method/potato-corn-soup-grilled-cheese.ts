@@ -13,7 +13,7 @@ const method: string[][] = [
   [
     'Lift out the corn and bay leaf.',
     'Mash by hand in the pot, 15 to 20 presses, stopping while pieces remain.',
-    'Off the heat, once it stops bubbling, stir in the milk. Salt well, adding lemon only if it tastes heavy.',
+    'Off the heat, stir in any lemon first. Once it stops bubbling, stir in the milk. Salt well.',
     'Return the corn and scatter with chives.',
   ],
   [
@@ -25,7 +25,7 @@ const method: string[][] = [
     'Spread mayonnaise over the outside top face, edge to edge.',
     'Medium-low, dry pan: melt cheese patches 30 seconds, add sandwiches mayo side down, mayo the tops. Cover for 4 minutes.',
     'Flip, press and cover for 3 to 4 minutes, until deep golden.',
-    'Rest for one minute, cut on the diagonal and serve with the soup.',
+    'Rest for one minute, cut on the diagonal and dip in the soup.',
   ],
 ];
 

@@ -11,9 +11,9 @@ const method: string[][] = [
     'Simmer for another minute. Scrape the oil into a bowl and keep the pan.',
   ],
   [
-    'Fry the prawns or sliced chicken breast now, if using.',
+    'Fry the prawns or sliced chicken breast now, if using. Pat dry first.',
     'Sear over medium-high heat until almost cooked through, with a little garlic, chili, salt and pepper.',
-    'When nearly done, pour the garlic chili oil back in.',
+    'Heat down, pour the garlic chili oil back in. Prawns should be opaque throughout, chicken with no pink left.',
   ],
   [
     'Without protein, warm the oil in the pan over low heat.',
