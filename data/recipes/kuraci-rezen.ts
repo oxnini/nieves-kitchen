@@ -96,7 +96,7 @@ const recipe: RecipeInput = {
   quote:
     'Chicken beaten thin and fried in swirling oil until the crumb lifts away in golden waves, with lemon and a cold, tangy potato salad made the day before.',
   description:
-    'Kurací rezeň is a Slovak Sunday lunch: chicken breast beaten thin, coated in flour, egg and fine breadcrumbs, then fried, and served with lemon and a bowl of cold potato salad. It came over the border from Vienna, and this version borrows the Viennese technique for the crust. The crumbs are laid on loosely and never pressed, there is a spoonful of oil in the egg, and plenty of hot oil is swirled over the top as it fries, so the coating puffs away from the meat into a crisp, airy shell while the chicken inside stays juicy. The salad is the classic Slovak kind, the same one that sits beside fried carp on Christmas Eve, with carrots, peas, gherkins, boiled egg and mayonnaise, brightened with a little of the gherkin brine. It tastes best made the day before, which also leaves only the schnitzel to cook when everyone is hungry.',
+    'I tried schnitzel once in Vienna, where the classic is made with veal. This is the Slovak version with chicken, and the name says exactly that: kurací means chicken and rezeň means schnitzel. The breast is beaten thin, coated in flour, egg and fine breadcrumbs, then fried, and it\'s a Slovak Sunday lunch. The crust borrows the Viennese technique, so the coating puffs away from the meat into a crisp, airy shell while the chicken inside stays juicy. The salad is the classic Slovak kind, with carrots, peas, gherkins, boiled egg and mayonnaise, brightened with a little of the gherkin brine. I also love a good schnitzel with some mash.',
   attribution: "A Nieves's Kitchen take on a Slovak classic",
 
   headnoteIngredients:
@@ -110,12 +110,8 @@ const recipe: RecipeInput = {
   ],
 
   tips: [
-    'Pound the chicken to an even 5mm. A thick middle and thin edges means dry edges or a raw centre, never both right.',
-    'Do not press the crumbs on. They should only just cling. A loose coat, with a little oil in the egg to keep it supple, is what lets steam lift it off the meat into those waves.',
-    'Keep the pan moving. Hot oil washing over the top sets the upper crumb while the underside fries, and that is what makes the whole coat puff, not just the bottom.',
+    'Do not skip the oil in the egg. It keeps the coat supple, which is what lets steam lift it off the meat into those waves.',
     'Use enough oil for the schnitzel to float. In a thin film the crumb sticks to the pan and tears when you turn it.',
-    'Coat each cutlet just before it goes in. Breaded cutlets left to sit glue their crumbs down and fry flat.',
-    'Dress the warm potatoes with brine and add the mayonnaise only once they are cold. Warm potatoes soak up the brine, and cold ones keep the mayonnaise creamy.',
   ],
 
   notes: [
@@ -130,14 +126,14 @@ const recipe: RecipeInput = {
 
   variations: [
     'Fry in ghee (clarified butter) instead of oil, or add a knob of butter to the oil for the last minute, for the nutty, buttery Viennese flavour. It colours faster, so keep the heat a notch lower.',
-    'Rezeň v cestíčku, a very Slovak way to skip the crumbs: whisk 2 eggs, 4 tablespoons of flour, 4 tablespoons of milk, a crushed garlic clove and a handful of grated cheese into a thick batter, dip the floured cutlets in it and fry over medium heat for 3 to 4 minutes a side. Choose a cheese made with vegetarian or microbial rennet.',
+    'Rezeň v cestíčku, a very Slovak way to skip the crumbs: whisk 2 eggs, 4 tablespoons of flour, 4 tablespoons of milk, a crushed garlic clove and a handful of grated cheese into a thick batter, dip the floured cutlets in it and fry over medium heat for 3 to 4 minutes a side, until the chicken is white right through. Choose a cheese made with vegetarian or microbial rennet.',
     'For extra crunch, swap the breadcrumbs for crushed cornflakes. It will not puff, but it shatters.',
-    'Oven or air fryer: coat as above, spray both sides well with oil and bake on a rack at 220°C (200°C fan) for 18 to 20 minutes, or air fry at 200°C for 10 to 12 minutes, turning once. You lose the puff but keep the crunch, with far less oil.',
+    'Oven or air fryer: coat as above, spray both sides well with oil and bake on a rack at 220°C (200°C fan) for 18 to 20 minutes, or air fry at 200°C for 10 to 12 minutes, turning once, until the thickest part reads 74°C or is white right through. You lose the puff but keep the crunch, with far less oil.',
     'For an everyday lunch, serve it with buttery mashed potatoes instead of the salad. For something lighter, try a thin cucumber salad dressed with vinegar, water, a little sugar and salt.',
   ],
 
   storage:
-    'The potato salad keeps in a covered bowl in the fridge for 3 days and is at its best on the second. Cooked schnitzels keep for 2 days in the fridge. Reheat them on a rack in the oven at 200°C (180°C fan) for 8 to 10 minutes, or in an air fryer at 190°C for 4 to 5 minutes, never in the microwave. A cold schnitzel in a soft roll is also a classic Slovak food to take on a long journey.',
+    'The potato salad keeps in a covered bowl in the fridge for 3 days and is at its best on the second. Cooked schnitzels keep for 2 days in the fridge. Reheat them on a rack in the oven at 200°C (180°C fan) for 8 to 10 minutes, or in an air fryer at 190°C for 4 to 5 minutes, until steaming hot, never in the microwave. A cold schnitzel in a soft roll is also a classic Slovak food to take on a long journey.',
 
   dropcap: true,
 

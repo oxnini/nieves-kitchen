@@ -100,14 +100,14 @@ const recipe: RecipeInput = {
         'Now leave it alone for 2 to 3 minutes. It should sizzle loudly the whole time. It is ready when the beef showing at the rim has gone deep brown and lacy, and a corner lifted with the spatula shows a dark, crisp crust underneath, not grey. If it is still pale, give it another 30 seconds to a minute. If the pan is smoking hard or the spices smell acrid, turn the heat down a notch.',
         'Slide the spatula firmly under the beef, scraping against the pan so the whole crust comes up with it, and flip. Scatter about 8g of the cheese over the hot meat, a twelfth of the pile.',
         'The tortilla is now down in the beef fat. Press it flat with the spatula for a few seconds, then cook it for 1 to 2 minutes, pressing once or twice more, until it is golden with crisp brown blisters and the cheese has melted. If the tortilla is colouring faster than the cheese is melting, set a lid on the pan for the last 30 seconds.',
-        'Cut the first taco in half to check it: the beef should be browned right through, with no pink left against the tortilla. At this thinness it always is once the crust is dark, well past the 71°C that minced beef needs, so from then on you can trust the crust.',
+        'Cut the first taco in half to check it: the beef should be browned right through, with no pink left against the tortilla. It\'s too thin for a thermometer, so go by the colour. If you see any pink, give it another minute, and check the next one too.',
         'Lift each taco onto a wire rack rather than a plate, so the underside stays crisp, and carry on with the rest. If burnt bits of spice build up in the pan, wipe it out carefully with a thick wad of kitchen paper, leaving a thin film of fat behind. They are best eaten in rounds as they come out of the pan, but you can keep the finished ones on the rack in the warm oven while you cook the rest. They hold well there for up to 30 minutes.',
       ],
     },
     {
       heading: 'Build and eat',
       items: [
-        'Spoon guacamole over the beef, then add a tangle of pickled onions lifted out of their juice with a fork, the sliced chili, coriander and lettuce if you are using it. Finish with hot sauce and a squeeze of lime. Fold them while they are still warm, when the tortilla bends rather than cracks, or eat them open.',
+        'Spoon guacamole over the beef, or have it on the side, then add a tangle of pickled onions lifted out of their juice with a fork, the sliced chili, coriander and lettuce if you are using it. Finish with hot sauce and a squeeze of lime. Fold them while they are still warm, when the tortilla bends rather than cracks, or eat them open.',
       ],
     },
   ],
@@ -123,13 +123,13 @@ const recipe: RecipeInput = {
   quote:
     'Spiced beef pressed paper-thin onto a flour tortilla and fried meat side down until it crackles, then flipped so the tortilla crisps in the fat it left behind.',
   description:
-    'A smash taco is a smash burger that skipped the bun. Raw, spiced mince is pressed thin onto a small flour tortilla and laid meat side down in a hot pan, so the whole face of the beef turns to crust while the tortilla on top does the job of the press. Then it is flipped, and the tortilla fries in the fat the beef has just given up. I like it this way rather than in a fried shell: the tortilla stays warm and soft in the middle but crisps in blisters where it is pressed against the pan, so there is still a proper crunch. The seasoning is a homemade taco spice worked straight into the meat, a little cheddar melts over the top in the last minute, and against all that heat and fat go two cold, sharp things: red onions quick-pickled in lime, and a chunky guacamole with fresh green chili.',
+    'A smash taco is a smash burger that skipped the bun. Raw, spiced mince is pressed thin onto a small flour tortilla and laid meat side down in a hot pan, so the whole face of the beef turns to crust while the tortilla on top does the job of the press. Then it is flipped, and the tortilla fries in the fat the beef has just given up. I like it this way rather than in a fried shell: the tortilla stays warm and soft in the middle but crisps in blisters where it is pressed against the pan, so there is still a proper crunch. The seasoning is a homemade taco spice worked straight into the meat, a little cheddar melts over the top in the last minute, and against all that heat and fat go two cold, sharp things: red onions quick-pickled in lime, and a chunky guacamole with fresh green chili. I love a limey guac on the side, and I add coriander if I have it.',
   attribution: "A Nieves's Kitchen take on the smash taco",
 
   headnoteIngredients:
     'Use small flour tortillas, about 15cm across, often sold as mini wraps or taco-size tortillas. Flour holds together through the press and the flip, and it crisps beautifully in beef fat. Mince at around 15% fat gives off enough to fry both the crust and the tortilla without leaving them greasy. For the guacamole, the avocados should give easily when you press near the stem.',
   headnoteInstructions:
-    'Start the onions before anything else, since they need their 20 minutes, and make the guacamole while they sit. Have every topping ready before the first taco goes in, because each one takes only about 4 minutes and the pan never gets a rest. A 28cm pan fits one taco at a time, so the timing assumes two pans running side by side, about 25 minutes of cooking for all 12. With one pan, allow about 25 minutes more and eat them in rounds as they come off, which is the best way to eat them anyway, or hold them in a low oven.',
+    'Start the onions before anything else, since they need their 20 minutes, and make the guacamole while they sit. Have every topping ready before the first taco goes in, because each one takes only about 4 minutes and the pan never gets a rest. A 28cm pan fits one taco at a time, so the timing assumes two pans running side by side, about 25 minutes of cooking for all 12. With one pan, allow about 25 minutes more.',
 
   equipment: [
     'A heavy frying pan that can take real heat, such as cast iron, carbon steel or thick stainless steel. Two pans, or a large flat griddle that fits two tortillas, halves the cooking time.',
@@ -137,12 +137,8 @@ const recipe: RecipeInput = {
   ],
 
   tips: [
-    'Spread the beef thinner than looks right, and all the way to the edge. A thin layer crisps through before it has a chance to steam.',
     'On the beef side, press once, hard, in the first ten seconds, then leave it. Moving it or pressing again later breaks the crust and squeezes the juice out onto the pan. Pressing is for the tortilla side.',
-    'Trust the rim. When the beef showing at the edge of the tortilla is deep brown and lacy, the underside is ready. Grey means it needs longer.',
     'Medium-high, not flat out. The beef needs a few minutes against the pan to crust, and the spices scorch and turn bitter on a pan that is smoking hard.',
-    'Rest the cooked tacos on a rack, not a plate. On a plate the steam softens the underside you have just crisped.',
-    'Lift the onions out of their lime with a fork before they go on, so the juice does not soak into the tortilla.',
     'Mince at 20% fat crisps a touch harder still and is very good here. It adds about 40 kcal a serving.',
   ],
 

@@ -20,7 +20,7 @@ const method: string[][] = [
     'Leave alone for 2 to 3 minutes, until the crust is deep brown and lacy.',
     'Scrape up the crust and flip. Scatter with about 8g of cheese.',
     'Press briefly, then cook for 1 to 2 minutes, until the tortilla is golden and crisp and the cheese melted.',
-    'Cut the first in half to check: browned through, no pink left (mince needs 71°C).',
+    'Cut the first in half to check: browned through, no pink left. If not, another minute, and check the next one.',
     'Keep on a wire rack, in the warm oven for up to 30 minutes. Wipe out burnt spice between rounds.',
   ],
   [

@@ -16,7 +16,7 @@ const method: string[][] = [
     'Stir in the remaining glaze ingredients and bubble gently until glossy and slightly thick. Heat off.',
   ],
   [
-    'Oil a touch hotter. Refry the chicken, a minute to a minute and a half per side, until deep golden.',
+    'Oil a touch hotter. Refry a minute to a minute and a half per side, until deep golden with no pink, or 74°C.',
     'Toss the hot chicken in the glaze for only a few seconds, until coated.',
     'Scatter with sesame seeds and spring onions. Serve right away.',
   ],

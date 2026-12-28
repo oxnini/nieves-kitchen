@@ -83,7 +83,7 @@ const recipe: RecipeInput = {
     {
       heading: 'Second fry, glaze, and serve',
       items: [
-        'Bring the oil back up, a touch hotter than the first fry, then fry all the chicken again, about a minute to a minute and a half per side, until deep golden and crisp. Drain on the rack.',
+        'Bring the oil back up, a touch hotter than the first fry, then fry all the chicken again, about a minute to a minute and a half per side, until deep golden and crisp. Cut the biggest piece in half to check: no pink and clear juices, or 74°C in the middle. Drain on the rack.',
         'Working quickly while everything is hot, tip the chicken into the glaze and toss just until every piece is coated, only a few seconds. Sit it in the sauce any longer and the crust turns soggy.',
         'Scatter over the sesame seeds and spring onions and serve right away, while the crust still shatters.',
       ],
@@ -101,7 +101,7 @@ const recipe: RecipeInput = {
   quote:
     'Double-fried until it shatters, then tossed fast in a glossy gochujang glaze so it never has a chance to lose its crunch.',
   description:
-    'This is my take on Korean fried chicken, the yangnyeom kind lacquered in a sweet, spicy gochujang glaze. The crust is the whole point, so it leans on two things: a light potato-starch coating with a little baking powder for lift, and a double fry that sets it crisp enough to stand up to the sauce. I fry the gochujang with garlic and ginger before it ever meets the glaze, which cooks out the raw edge and gives the whole thing more depth than a straight stir-together sauce. Toss it quick, eat it quicker.',
+    'I make this when I\'m craving something sweet and spicy. It\'s my take on Korean fried chicken, the yangnyeom kind lacquered in a sweet, spicy gochujang glaze. I only really bother with the double fry when I\'m making more of it and have the time, or when I want it extra crispy and indulgent. The crust leans on two things: a light potato-starch coating with a little baking powder for lift, and that double fry, which sets it crisp enough to stand up to the sauce. I fry the gochujang with garlic and ginger before it ever meets the glaze, which cooks out the raw edge and gives the whole thing more depth than a straight stir-together sauce. Toss it quick, eat it quicker.',
   attribution: 'A Nieves\'s Kitchen original',
 
   headnoteInstructions:
@@ -115,16 +115,12 @@ const recipe: RecipeInput = {
   tips: [
     'Fresh ginger, grated, tastes far better here than powdered or the jarred kind. It is worth the small effort.',
     'Potato starch, or a 50/50 mix with cornstarch, fries lighter and stays crisp longer than flour or cornstarch alone. The pinch of baking powder lifts the crust and helps it brown.',
-    'Get the oil properly hot before each fry. Drop in a little batter: a lively, immediate crackle means it is ready.',
-    'Do not crowd the pan. Frying in two batches keeps the oil hot so the chicken crisps instead of steaming.',
-    'The second fry is the one that makes it shatter. Let the oil come back a touch hotter than the first fry and give each piece just a minute or so until deep gold.',
-    'Toss the chicken in the glaze for only a few seconds while it is still hot. Left to sit in the sauce, even the best crust goes soft, and crisp is the whole point.',
-    'Go easy on the first fry so the breast does not overcook. It finishes on the second one, and dry chicken is the main risk with breast.',
+    'Frying in two batches keeps the oil hot, so the chicken crisps instead of steaming.',
   ],
 
   notes: [
     'Chicken: thigh in place of breast is more forgiving and juicier, just fry it a little longer.',
-    'Potato starch: it gives the shell its glassy, long-lasting crunch under the glaze. No potato starch? An all-cornstarch coating still works well.',
+    'No potato starch? An all-cornstarch coating still works well.',
     'Gochujang and soy sauce: check the labels. Tamari stands in for soy sauce and skips the wheat.',
     'Syrup: rice or corn syrup gives the glossiest lacquer. All honey works too, you just lose a little of the shine.',
     'Rice vinegar: apple cider vinegar works too.',
