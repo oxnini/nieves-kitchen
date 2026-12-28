@@ -64,7 +64,7 @@ const recipe: RecipeInput = {
       heading: 'Shape and fry',
       items: [
         'Tip the dough onto a floured surface and press down gently to release only the largest bubbles. Divide into 5 pieces and roll each into a ball by cupping your hand over it and circling against the worktop. Cover with a tea towel and leave them to relax, or they will spring straight back when you try to stretch them.',
-        'Pour the oil into a deep, heavy pot to a depth of at least 3cm and no more than a third full. Bring it to 180 to 190C over medium heat. It takes longer than you expect. Set a wire rack over a tray beside the hob and lightly oil your hands.',
+        'Pour the oil into a deep, heavy pot to a depth of at least 3cm and no more than a third full. Bring it to 180 to 190°C over medium heat, and never leave it unattended. It takes longer than you expect. Set a wire rack over a tray beside the hob and lightly oil your hands.',
         'Working with one ball at a time, flatten it with your fingertips, then lift and stretch it between your hands, rotating as you go and letting gravity pull it down. Aim for a rough 14cm disc, thin and almost see-through in the middle, thicker at the rim. Poke a small hole in the centre so it cooks evenly. Uneven and rustic is correct. Stretch each one immediately before it goes in, because a waiting disc shrinks back and dries at the edges.',
         'Lower it into the oil away from you, thin side down. It should sizzle at once and start to puff and blister. Fry until deep gold underneath, about a minute, then flip it with tongs and do the other side. One at a time, because crowding drops the oil temperature. Straight onto the rack, never onto kitchen paper and never stacked. Let the oil climb back to temperature before the next one goes in.',
         'Stir the garlic water and brush it generously over each lángos while it is still hot. Hot bread drinks it in, cooled bread just wears it. Serve straight away, with ketchup.',
@@ -83,16 +83,16 @@ const recipe: RecipeInput = {
   quote:
     'Fried bread the size of your hand, brushed with garlic water while it is still too hot to hold. No potato, no cheese, no ceremony.',
   description:
-    'Lángos is Hungarian by birth. The name comes from láng, meaning flame, and it travelled with the old Austro-Hungarian empire until it was just as much at home in Slovakia, where my husband grew up eating it. This is his father’s version, scaled down for a home kitchen, and it is the plain one: no potato in the dough, no blanket of sour cream and grated cheese. Just a slack, sticky dough stretched thin by hand and fried hot and fast so it puffs and blisters, then brushed while it is still steaming with garlic crushed into salted water rather than oil. The garlic water is the whole thing. It soaks in rather than sitting on top, and an hour of standing takes the raw edge off it. Small pieces, one at a time, eaten standing up in the kitchen before anyone thinks to sit down.',
+    'Lángos is one of my husband\'s favourite childhood foods. I tried it with him for the first time in Slovakia and loved the texture and everything about it, so I tried to make it when I was back home. This is his father\'s version, scaled down for a home kitchen, and it is the plain one: no potato in the dough, no blanket of sour cream and grated cheese. I like it without the cheese, but add some if you want. Lángos is Hungarian by birth. The name comes from láng, meaning flame, and it travelled with the old Austro-Hungarian empire until it was just as much at home in Slovakia. The garlic water is the whole thing. It soaks in rather than sitting on top. Small pieces, one at a time, eaten standing up in the kitchen before anyone thinks to sit down.',
   attribution: "My father-in-law's recipe, scaled down for a home kitchen",
 
   headnoteIngredients:
-    'The milk quantity is a guide and the feel is the recipe. Sticky and slack is right. Smooth and firm means it is too dry, and the lángos will come out dense and bready rather than light. Use the full sachet of yeast, because a dough enriched with milk wants the push. On the oil, a litre sounds like a lot for five pieces, but you need the depth for them to float and puff rather than sit on the base and fry flat, and once it has cooled it strains through a coffee filter and goes again two or three times, so very little of it is actually spent. This is a fried bread and there is no getting around what that means, roughly 380 calories a piece once you count what the dough takes on in the pot. It is tagged as a treat for exactly that reason.',
+    'The milk quantity is a guide and the feel is the recipe. Smooth and firm means it is too dry, and the lángos will come out dense and bready rather than light. Use the full sachet of yeast, because a dough enriched with milk wants the push. On the oil, a litre sounds like a lot for five pieces, but you need the depth for them to float and puff rather than sit on the base and fry flat, and once it has cooled it strains through a coffee filter and goes again two or three times, so very little of it is actually spent.',
   headnoteInstructions:
-    'Almost all of the ninety minutes is waiting. Make the garlic water first, because it needs an hour standing at room temperature to lose its raw edge, and that hour runs alongside the dough rise rather than after it. Then it is about fifteen minutes of mixing and kneading, an hour of leaving it alone, and twenty minutes at the pot. Do not stretch the discs ahead of time. They shrink back and dry at the edges, so each one gets shaped in the moment before it goes into the oil.',
+    'Almost all of the ninety minutes is waiting. Make the garlic water first, so its hour of standing runs alongside the dough rise rather than after it. Then it is about fifteen minutes of mixing and kneading, an hour of leaving it alone, and twenty minutes at the pot.',
 
   equipment: [
-    'A deep, heavy pot. Depth matters more than width, since the dough needs room to float and puff rather than sitting on the base, and a heavy pan holds its temperature when a cold disc goes in',
+    'A deep, heavy pot. Depth matters more than width, and a heavy pan holds its temperature when a cold disc goes in',
     'A wire rack set over a tray. Kitchen paper steams the underside soft and undoes the crust you just made',
     'A thermometer, if you have one. The dough-scrap test below does the same job if you do not',
   ],
@@ -101,9 +101,6 @@ const recipe: RecipeInput = {
     'No thermometer? Drop in a small scrap of dough. It should sink briefly, then rise and sizzle steadily within about a second. Instant furious bubbling means the oil is too hot, sluggish means too cool.',
     'Never a rolling pin. It presses out the air the rise created, which is the entire reason the dough was left to prove.',
     'Oil your hands rather than flouring the worktop when you are stretching. Extra flour at this stage stiffens the dough and fights you.',
-    'Brush them while they are hot, not warm. Hot bread drinks the garlic water in, cooled bread just wears it.',
-    'The garlic water separates as it stands. That is normal, it is not broken, just stir it before you use it.',
-    'Once it has cooled, strain the frying oil through a coffee filter and keep it. It will do this again two or three times.',
   ],
 
   notes: [

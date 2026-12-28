@@ -71,7 +71,7 @@ const recipe: RecipeInput = {
       items: [
         'Break up the cold rice with your fingers until there are no clumps left and every grain is loose. Damp hands stop it sticking to you. Any lump that goes into the wok cold comes out as a lump.',
         'Beat the 3 eggs for scrambling with the quarter teaspoon of salt until no streaks of white remain. Crack the 2 eggs for frying into two separate small cups.',
-        'Finely chop the garlic and ginger, slice the spring onions and keep the whites and greens apart, slice the green chilies and chop the coriander. Stir the light soy, dark soy, sugar, white pepper and MSG, if using, together in a small bowl until the sugar dissolves, so they go in at once. If you are using peas, tip them into a sieve and run hot water over them for a minute to thaw, then shake them dry. Straight from frozen they cool the wok and steam the rice. Have everything by the hob. Once the wok is hot there is no time to chop.',
+        'Finely chop the garlic and ginger, slice the spring onions and keep the whites and greens apart, slice the green chilies and chop the coriander. Stir the light soy, dark soy, sugar, white pepper and MSG, if using, together in a small bowl until the sugar dissolves, so they go in at once. If you are using peas, tip them into a sieve and run hot water over them for a minute to thaw, then shake them dry. Straight from frozen they cool the wok and steam the rice.',
       ],
     },
     {
@@ -116,11 +116,11 @@ const recipe: RecipeInput = {
   quote:
     'Day-old rice fried hot with garlic and ginger, buried in green chili and coriander, with a lacy-edged fried egg and a spoon of chili crisp sliding off the top.',
   description:
-    'Egg fried rice is the quickest proper dinner there is, and this is the version that turns it from a side into a main. The base is the classic one: day-old rice fried hard so the grains stay separate and a few of them toast, soft curds of egg folded back through, and a splash of soy hissed round the hot sides of the wok. Ginger goes in alongside the garlic for warmth, and once the wok is off the heat a big handful of sliced green chili and coriander goes through it, so it tastes as fresh as it does savoury. Then each bowl gets a fried egg with crisp, lacy edges and a runny yolk, and a spoonful of chili crisp over the top. There is also a keema masala version in the variations, which I tried once and loved.',
+    'I only really make egg fried rice when I have leftover rice in the fridge. It\'s the quickest proper dinner there is, and this is the version that turns it from a side into a main. The base is the classic one: day-old rice fried hard so the grains stay separate and a few of them toast, soft curds of egg folded back through, and a splash of soy hissed round the hot sides of the wok. Ginger goes in alongside the garlic for warmth, and once the wok is off the heat a big handful of sliced green chili and coriander goes through it, so it tastes as fresh as it does savoury. There\'s also a keema masala version in the variations. I was just curious, and had a really yummy keema masala mix sitting in my pantry. I tried it once and loved it.',
   attribution: 'A Nieves\'s Kitchen take on Chinese egg fried rice',
 
   headnoteIngredients:
-    'The rice is the whole recipe. Use long-grain rice cooked the day before and kept in the fridge: about 200g of raw jasmine gives the 500g of cooked rice you need.',
+    'The rice is the whole recipe. Use long-grain rice cooked the day before and kept in the fridge.',
   headnoteInstructions:
     'Fried rice moves fast, so get everything chopped, measured and next to the hob before you turn it on. The crispy eggs are fried first. That way they are done and out of the way, and the oil they leave behind scrambles the eggs and fries the rice. After that it is about 7 minutes of steady tossing.',
 
@@ -130,11 +130,9 @@ const recipe: RecipeInput = {
 
   tips: [
     'Day-old rice fries because a night in the fridge firms the grains and dries their surface. Fresh, warm rice is soft and wet, so it steams and clumps together in the pan.',
-    'Treat cooked rice with care. Cool it quickly and get it into the fridge within an hour of cooking, then fry it within a day. Spreading it on a tray is what makes the quick cooling easy.',
+    'Using leftover rice? Only if it went into the fridge within an hour of cooking, and fry it within a day.',
     'Do not double the recipe in one go. 500g of rice is about as much as a home wok or a big frying pan can fry rather than steam. For four, cook it in two batches.',
-    'Take the scrambled egg out while it still looks slightly underdone. It goes back into a hot wok and finishes there. Cooked through the first time, it ends up dry and rubbery.',
-    'For a crispy fried egg the oil has to be properly hot before the egg goes in, and there has to be enough to spoon over it. Baste the white, not the yolk, and the edges go lacy and brown while the yolk stays runny.',
-    'The green chili and coriander go in off the heat so they stay fresh and sharp against the soy. Be generous. This is meant to taste green.',
+    'Be generous with the green chili and coriander. This is meant to taste green.',
   ],
 
   notes: [
@@ -154,7 +152,7 @@ const recipe: RecipeInput = {
   ],
 
   storage:
-    'Best eaten straight away, while the fried egg is still crisp. Leftover rice, without the fried egg, should be cooled and in the fridge within an hour and eaten within a day. Reheat it once only, in a hot pan with a splash of water, until it is steaming hot all the way through.',
+    'Eat it straight away, while the fried egg is still crisp. Frying is the one reheat that day-old rice should get, so don\'t save leftovers to heat up again. Only fry as much as you\'ll eat.',
 
   dropcap: true,
 

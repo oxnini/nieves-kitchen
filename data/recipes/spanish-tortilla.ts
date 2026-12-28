@@ -69,7 +69,7 @@ const recipe: RecipeInput = {
       items: [
         'Wet a flat plate a little wider than the pan, shake off the water, and lay it upside down over the pan. Stand over the sink, hold the plate flat with one hand and the handle with the other (a tea towel over it if it is hot), and turn the whole thing over in one quick, confident move. Hesitating is what spills it, so commit. Lift the pan away.',
         'Put the pan back over medium-low heat with 1 more tablespoon of the kept oil. Slide the tortilla back in, uncooked side down, and scrape any egg left on the plate over the top. Use the spatula to tuck the edges under so they round off neatly.',
-        'Cook for 1 to 2 minutes for a jugosa tortilla, golden outside and soft in the very middle, or 3 to 4 minutes for one that is set all the way through. Press the centre gently: jugosa gives like a soft cushion, set feels springy. Or slip a thin knife into the middle: for jugosa it comes out with a little creamy egg on it, for set it comes out just moist. It keeps cooking as it rests, so take it off a touch softer than you want it. Slide it out onto a board or plate.',
+        'Cook for 1 to 2 minutes for a jugosa tortilla, golden outside and soft in the very middle, or 3 to 4 minutes for one that is set all the way through. I like mine soft, but with no runny egg left. Press the centre gently: jugosa gives like a soft cushion, set feels springy. Or slip a thin knife into the middle: for jugosa it comes out with a little creamy egg on it, for set it comes out just moist. It keeps cooking as it rests, so take it off a touch softer than you want it. Slide it out onto a board or plate.',
         'Rather not flip? Use a lid instead. After the first side, cover the pan with a lid or a large plate, turn the heat to its very lowest and cook for 5 to 7 minutes, until the top is just set but still trembles in the middle. Slide it out pale side up, or, now that nothing on top can run, turn it out onto a plate so the golden base is on top. If your pan has an ovenproof handle, 8 to 10 minutes in the oven you heated at the start does the same job. Either way the tortilla comes out a little firmer than a flipped one, and nothing lands on the floor.',
       ],
     },
@@ -92,24 +92,23 @@ const recipe: RecipeInput = {
   quote:
     'Potatoes poached slowly in olive oil until they almost melt, soaked in beaten egg, and set into a thick golden round that is still soft in the middle.',
   description:
-    'Tortilla de patatas is the dish Spain eats every day: eggs, potatoes, olive oil and salt, with onion if you are on that side of the argument, and this version is. The potatoes and onion are poached gently in olive oil rather than fried, so they turn soft and sweet instead of crisp, and then they go into the beaten egg while still hot and sit there for ten minutes. That soak is the whole secret, because it is what makes the tortilla custardy all the way through instead of an omelette with potatoes in it. It is cooked jugosa, golden outside and soft in the very centre, with timings for a firm one too. Nothing is wasted, since the oil is strained and saved for the next one, and if the flip makes you nervous there is a lid method that skips it entirely.',
+    'I used to not like tortilla, because the one I was served at school lunch was always dry. Then one day I tried one from a place in Spain that only sold tortilla, and realised I\'d been missing out the whole time. So this is a recipe that gives tortilla de patatas the credit it deserves, and I always make sure mine is moist and creamy: soft in the middle, but still cooked through. The potatoes and onion are poached gently in olive oil rather than fried, so they turn soft and sweet instead of crisp, and then they go into the beaten egg while still hot and sit there for ten minutes. That soak is the whole secret, because it is what makes the tortilla custardy all the way through instead of an omelette with potatoes in it.',
   attribution: 'A Nieves\'s Kitchen take on a Spanish classic',
 
   headnoteIngredients:
     'Three ingredients do all the work, so it is worth getting them right. All-rounder potatoes like Maris Piper or Yukon Gold soften at the edges and help the tortilla bind while still keeping their shape. The 300ml of olive oil looks alarming, but most of it comes back out and keeps for the next tortilla, so use a mild, everyday olive oil rather than your best bottle. Large eggs at room temperature blend into the hot potatoes more smoothly than cold ones straight from the fridge.',
   headnoteInstructions:
-    'This is low heat and patience, then ten seconds of nerve. The potatoes poach slowly, the egg soak cannot be rushed, and the first side cooks on low. The flip is the only tricky moment, and if you would rather avoid it, the lid method gives you a slightly firmer tortilla with no turning at all.',
+    'This is low heat and patience, then ten seconds of nerve. The flip is the only tricky moment, and if you would rather avoid it, the lid method gives you a slightly firmer tortilla with no turning at all.',
 
   equipment: [
-    'A 20cm non-stick frying pan with sides at least 5cm deep for the tortilla, plus a flat plate a little wider than it for the flip. The pan size sets the thickness, so with a 24cm pan you get a thinner tortilla and should shorten both sides by about a minute. A well-seasoned cast-iron or carbon steel pan works just as well if it is slick.',
+    'A 20cm non-stick frying pan with sides at least 5cm deep for the tortilla, plus a flat plate a little wider than it for the flip. A well-seasoned cast-iron or carbon steel pan works just as well if it is slick.',
   ],
 
   tips: [
-    'Do not skip the 10-minute soak. Hot potatoes warm the egg and start to thicken it while they drink it in, so the tortilla cooks faster, more evenly and comes out creamy rather than rubbery.',
-    'Poach, do not fry. The potatoes should bubble lazily in the oil and come out soft enough to break with a spoon, with barely any colour. Crisp, browned potatoes make a dry, crumbly tortilla.',
+    'Poach, do not fry. Crisp, browned potatoes make a dry, crumbly tortilla.',
     'Keep the oil. Once it has cooled, strain it through a fine sieve into a clean jar and keep it somewhere cool and dark. It has a gentle onion flavour that is lovely in the next tortilla, for frying eggs or for roast potatoes, and it is good for two or three more uses, until it darkens or smells stale.',
     'Salt the potatoes as they come out of the oil, not in it. The salt clings to hot potatoes and the oil stays clean for next time.',
-    'Match the pan to the eggs. Six eggs and 600g of potatoes in a 20cm pan gives a proper tall tortilla, about 4cm thick, so the pan needs sides at least 5cm deep. A 24cm pan gives a tortilla about 3cm thick that is easier to flip: cook each side about a minute less. To double the recipe, use a 26 to 28cm pan and give the first side an extra 3 to 4 minutes on low before flipping.',
+    'Match the pan to the eggs. Six eggs and 600g of potatoes in a 20cm pan gives a proper tall tortilla, about 4cm thick. A 24cm pan gives a tortilla about 3cm thick that is easier to flip: cook each side about a minute less. To double the recipe, use a 26 to 28cm pan and give the first side an extra 3 to 4 minutes on low before flipping.',
     'If the flip goes wrong, do not worry. Slide it back into the pan, push the pieces together with the spatula and tuck the edges in: the runny egg glues it back together within a minute. If you are nervous, slide the tortilla out onto the plate first, cooked side down, then turn the empty pan upside down over it and flip plate and pan together.',
     'A jugosa tortilla has a soft, barely set centre. If anyone at the table avoids soft-cooked eggs, cook it the full 3 to 4 minutes after the flip so it is set all the way through.',
   ],
@@ -117,11 +116,11 @@ const recipe: RecipeInput = {
   notes: [
     'Potatoes: all-rounders such as Maris Piper or Yukon Gold. Waxy ones such as Charlotte keep their slices more distinct, floury ones such as King Edward break down into a softer tortilla; any of them works.',
     'Onion: a white or sweet Spanish onion gives the sweetest result. A red onion works too, with a slightly sharper edge.',
-    'Olive oil: most of it comes back out and keeps, so use a mild everyday one, a light olive oil, or half olive oil and half sunflower. If you have a peppery extra virgin oil, use it for the 3 tablespoons in the pan, where you will actually taste it.',
+    'Olive oil: use a mild everyday one, a light olive oil, or half olive oil and half sunflower. If you have a peppery extra virgin oil, use it for the 3 tablespoons in the pan, where you will actually taste it.',
   ],
 
   variations: [
-    'Sin cebolla: leave out the onion for the purist version and add an extra 100g of potatoes in its place, poaching them for the full 25 minutes.',
+    'Sin cebolla: I like it both ways. For the purist version, leave out the onion and add an extra 100g of potatoes in its place, poaching them for the full 25 minutes.',
     'For a tortilla to pack for lunch or a picnic, cook it set: 3 to 4 minutes after the flip, then let it cool completely before wrapping. It slices more neatly cold.',
     'Crisp tortilla: lightly crush a 125g bag of plain salted crisps into the 6 beaten eggs, leave out the salt, and let them soak for 5 to 10 minutes until soft. Then cook it exactly as above. It is ready in about 15 minutes and tastes surprisingly close to the real thing.',
     'Halal beef chorizo: dice 100g and fry it in a dry pan for 3 to 4 minutes until its red oil runs, then fold it into the egg with the potatoes. Fry it separately rather than in the poaching oil, so the oil stays clean to keep.',

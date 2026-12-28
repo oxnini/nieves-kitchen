@@ -96,7 +96,7 @@ const recipe: RecipeInput = {
   quote:
     'Red peppers and onion cooked down with harissa into a thick, brick-red sauce, four eggs set gently on top, and the yolks left to run into the bread.',
   description:
-    'Shakshuka is eggs cooked in a pan of peppers, onion and tomatoes, made right across North Africa and known in Tunisia as chakchouka. The name is usually taken to mean a mixture, and it is a forgiving one, but a few things make the difference between a good pan and a watery one. Here the peppers cook slowly until they are properly sweet, the harissa and spices go into hot oil before the tomatoes, and the sauce simmers until it is thick enough to hold the eggs in place. Then the eggs set gently under a lid and come off the heat while the yolks still run. It uses plain harissa from a jar, two teaspoons of it for a steady warmth, keeps feta out of the pan, and finishes with a pile of coriander, parsley, spring onion and fresh green chili. Bring flatbread for scooping.',
+    'I just love eggs for breakfast, and shakshuka is one way I make an egg breakfast more special. It\'s quite quick, and it\'s sometimes my go-to at a brunch spot, although some spots are far better than others. It\'s eggs cooked in a pan of peppers, onion and tomatoes, made right across North Africa and known in Tunisia as chakchouka. The name is usually taken to mean a mixture, and it is a forgiving one. This one finishes with a pile of coriander, parsley, spring onion and fresh green chili. I don\'t love feta, but sometimes a bit sprinkled on top adds a nice saltiness. Bring flatbread for scooping.',
   attribution: 'A Nieves\'s Kitchen take on a Tunisian classic',
 
   headnoteIngredients:
@@ -109,11 +109,7 @@ const recipe: RecipeInput = {
   ],
 
   tips: [
-    'Reduce the sauce until it is thick before the eggs go in. If a spoon dragged through it does not leave a trail, give it a few more minutes. In a watery sauce the whites spread out and take so long to set that the yolks overcook.',
     'Crack each egg into a cup first. It is easier to slide it neatly into its well, and if a yolk breaks you can keep that egg for something else.',
-    'Spread the thick white away from the yolk with the tip of a spoon. It is the part that takes longest to set, and thinning it out is the most reliable way to get set whites and runny yolks together.',
-    'Keep the heat low once the eggs are in, just enough for the sauce to blip gently under the lid, and judge by the whites, not the clock. Opaque right up to the yolk, with no clear wobble, means done. Take the pan off then, because the yolks keep firming during the 2-minute rest.',
-    'Season the eggs themselves. The sauce is seasoned, but the eggs are not, and a pinch of salt on each makes all the difference.',
     'Want a saucier pan, with more to mop up? Use two tins of tomatoes in a 28cm pan and simmer it 5 minutes longer.',
   ],
 
@@ -125,11 +121,11 @@ const recipe: RecipeInput = {
   ],
 
   variations: [
-    'With feta: crumble 40 to 60g over the sauce just before the lid goes on. Check the label for microbial or vegetable rennet, or buy a halal-certified one.',
+    'With feta: crumble 40 to 60g over the sauce just before the lid goes on, or just sprinkle a little on top at the end. Check the label for microbial or vegetable rennet, or buy a halal-certified one.',
     'Fire-roasted tinned tomatoes in place of plain give a smokier, deeper sauce for no extra work.',
     'Finish with lemon: a squeeze of lemon juice, or a spoonful of finely chopped preserved lemon rind, scattered over with the herbs. It lifts the whole pan.',
     'Labneh and zhoug: blitz a big handful each of coriander and parsley with 2 green chilies, 1 garlic clove, half a teaspoon of ground cumin, 3 tablespoons of olive oil, a squeeze of lemon and a pinch of salt. Spoon it over the finished pan with a few dollops of labneh or thick yogurt.',
-    'With spiced beef meatballs: make the saucier two-tin version in a 28cm pan (see the tips), so there is room for the meatballs and the eggs. Mix 250g beef mince with a grated garlic clove, half a teaspoon each of ground cumin and salt, and a little chopped parsley, and roll into 12 small balls. Brown them all over in the oil before the onion and peppers go in, about 5 minutes, then lift them out and carry on with the recipe. Nestle them back into the sauce for its last 5 minutes of simmering, and check that the middle of one reaches 71°C, or shows no pink, before the eggs go in.',
+    'With spiced beef meatballs: make the saucier two-tin version in a 28cm pan (see the tips), so there is room for the meatballs and the eggs. Mix 250g beef mince with a grated garlic clove, half a teaspoon each of ground cumin and salt, and a little chopped parsley, and roll into 12 small balls. Brown them all over in the oil before the onion and peppers go in, about 5 minutes, then lift them out and carry on with the recipe. Nestle them back into the sauce for its last 5 minutes of simmering, and check that the middle of one reaches 75°C, or is steaming hot with no pink, before the eggs go in.',
     'Green shakshuka: in place of the peppers and tomatoes, wilt 300g spinach or chard with sliced spring onions, garlic and cumin, stir through a handful of chopped coriander and parsley and a squeeze of lemon, then cook the eggs in it the same way. Finish with feta or yogurt.',
     'A Tunisian touch: add half a teaspoon of ground caraway with the cumin.',
   ],
