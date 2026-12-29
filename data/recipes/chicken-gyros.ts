@@ -125,7 +125,7 @@ const recipe: RecipeInput = {
   quote:
     'Dark-seared, lemony chicken in a warm pita, with tzatziki, sumac salad and chips tucked inside, the way the gyros shops in Athens do it.',
   description:
-    'This is one of my husband\'s favourites, and you can\'t go wrong with it. It\'s the gyros you get from a Greek takeaway, made in a frying pan: chicken thighs in yogurt, lemon and lots of oregano, seared dark, then sliced and crisped up again. A nice tzatziki is a must. Even the Sainsbury\'s one works quite nicely, but it\'s pretty easy to make your own as well.',
+    'I made this one when I wanted to try making something new, and you can\'t go wrong with it. It\'s the gyros you get from a Greek takeaway, made in a frying pan: chicken thighs in yogurt, lemon and lots of oregano, seared dark, then sliced and crisped up again. A nice tzatziki is a must. Even the Sainsbury\'s one works quite nicely, but it\'s pretty easy to make your own as well.',
   attribution: "A Nieves's Kitchen take on RecipeTin Eats' Greek chicken gyros",
 
   headnoteIngredients:

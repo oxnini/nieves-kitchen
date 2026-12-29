@@ -90,13 +90,13 @@ const recipe: RecipeInput = {
   quote:
     'Grated potato wrung dry and fried thin until the edges turn to lace, then laid under a ladle of paprika-red goulash with only the crisp rim showing.',
   description:
-    'Zemiakové placky are what a Slovak kitchen does with a bag of potatoes: grated fine, wrung dry, bound with egg and a little flour, seasoned with plenty of garlic and dried marjoram, then fried thin in hot oil until the edges go lacy and brown. In Slovakia they are eaten hot from the pan on their own, or with something saucy alongside. I pair them with my goulash, ladled over the top so the middle softens into the paprika sauce while the rim stays crunchy, which makes a plain side into a proper Slovak dinner. The batter turns on one small step most recipes rush. Let the potato water stand for five minutes and a layer of pure white starch settles at the bottom. Stir that back in and the placky hold together on less flour, so they fry thinner, crisper and lighter.',
+    'The first time I tried zemiakové placky was when I made them myself, because my husband was craving a childhood food his grandma used to make him. They\'re what a Slovak kitchen does with a bag of potatoes: grated fine, wrung dry, bound with egg and a little flour, seasoned with plenty of garlic and dried marjoram, then fried thin in hot oil until the edges go lacy and brown. In Slovakia they are eaten hot from the pan on their own, or with something saucy alongside. I pair them with my goulash, ladled over the top so the middle softens into the paprika sauce while the rim stays crunchy, which makes a plain side into a proper Slovak dinner. The batter turns on one small step most recipes rush. Let the potato water stand for five minutes and a layer of pure white starch settles at the bottom. Stir that back in and the placky hold together on less flour, so they fry thinner, crisper and lighter.',
   attribution: "A Nieves's Kitchen take on Slovak zemiakové placky",
 
   headnoteIngredients:
     'Use floury potatoes. Their starch is what binds the batter, and waxy or new potatoes give you placky that fall apart in the pan. Dried marjoram is the taste of placky in Slovakia and the Czech Republic, so be generous, and rub it between your palms as it goes in. Slovak cooks often fry these in lard. Sunflower oil gives just as good a crunch and keeps them halal. The nutrition here is for the placky alone, so count the goulash on top separately.',
   headnoteInstructions:
-    'The goulash is a recipe of its own and takes a few hours, so make it a day or two ahead, when it tastes better anyway. On the night, get it warming before you touch a potato, because once the batter is mixed it needs to go straight into the pan: it greys and weeps as it sits. Then it is ten minutes of grating and wringing, five minutes for the starch to settle while the oil warms and you deal with the garlic, and about half an hour at the pan in batches of three, with the first batches holding crisp in a low oven.',
+    'The goulash is a recipe of its own and takes a few hours, so make it a day or two ahead, when it tastes better anyway. On the night, get it warming before you touch a potato, because once the batter is mixed it needs to go straight into the pan: it greys and weeps as it sits. Then it is ten minutes of grating and wringing, five minutes for the starch to settle while the oil warms and you deal with the garlic, and about half an hour at the pan in batches of three.',
 
   equipment: [
     'A wire rack set over a tray, for draining and keeping the placky warm. Kitchen paper steams the underside soft. The rack from your grill pan works just as well.',
@@ -104,11 +104,7 @@ const recipe: RecipeInput = {
 
   tips: [
     'Wring the potatoes harder than feels necessary. Water is what turns placky soggy and makes the oil spit, and a properly squeezed potato needs far less flour to hold together.',
-    'Keep the starch. That white paste at the bottom of the potato water is free binder, and it is the reason this batter gets away with only 60g of flour.',
-    'Spread them thin. A thick placka stays pale and greasy in the middle while the outside burns. About 5mm, with ragged edges, is what you want.',
     'Get the oil properly hot before each batch. If the batter does not sizzle hard the moment it lands, the placky drink the oil instead of frying in it.',
-    'Fry a test spoonful before the first real batch. Garlic, salt and marjoram are easy to fix in the bowl and impossible to fix on the plate.',
-    'Salt them the moment they come out of the pan, while the surface is still glistening, so the salt sticks.',
   ],
 
   notes: [

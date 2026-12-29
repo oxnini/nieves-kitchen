@@ -108,11 +108,11 @@ const recipe: RecipeInput = {
   quote:
     'Juicy chicken in a thin, golden crust, charred greens and sweet corn, all caught in a glossy honey sauce with six cloves of garlic behind it.',
   description:
-    'This is a chicken stir-fry for the nights you want something sticky and garlicky with a lot of green in it. It borrows from the Chinese takeaway: honey, soy and garlic, cooked down until they shine. The usual problem with honey garlic chicken is that it is only sweet, so this sauce has soy and oyster sauce to make it savoury, rice vinegar to keep it bright and a pinch of chili to warm it up. The chicken soaks up a little soy and water first, which keeps breast meat juicy, then gets a dry coat of cornflour that fries into a thin, craggy crust for the sauce to hold on to. The garlic goes in late and the honey later still, because both of them burn.',
+    'This is my quick dinner when I want something high in protein, with the veg and the chicken in one pan. It\'s sticky and garlicky, with a lot of green in it. It borrows from the Chinese takeaway: honey, soy and garlic, cooked down until they shine. The usual problem with honey garlic chicken is that it is only sweet, so this sauce has soy and oyster sauce to make it savoury, rice vinegar to keep it bright and a pinch of chili to warm it up.',
   attribution: 'A Nieves\'s Kitchen take on a Chinese takeaway favourite',
 
   headnoteIngredients:
-    'Six cloves of garlic is the right number. They mellow in the pan, and the honey needs something to stand up to it. The vegetables are a guide, since the sauce is happy with most things: aim for about 500g in all. The nutrition is for the stir-fry alone, without the rice.',
+    'Six cloves of garlic is the right number. They mellow in the pan, and the honey needs something to stand up to it. The vegetables are a guide, since the sauce is happy with most things. I put in whatever I have in the fridge, about 500g in all. Green beans, onions, bell pepper and broccoli all work well, and I love spring onions in it. Green beans go in with the onion, as they need a bit longer. The nutrition is for the stir-fry alone, without the rice.',
   headnoteInstructions:
     'The chicken needs 15 minutes with its soy and water, which is just enough time to put the rice on, mix the sauce and cut the vegetables. After that the cooking takes about 20 minutes and moves quickly, so have everything beside the hob before you start.',
 
@@ -137,7 +137,7 @@ const recipe: RecipeInput = {
   variations: [
     'Buttery: stir 15g of cold butter into the sauce at the very end, off the heat, for a richer, silkier glaze. It is no longer dairy-free.',
     'Hotter: fry a sliced red chili with the garlic, or finish with a spoonful of chili oil.',
-    'Prawns: use 400g of large raw peeled prawns, patted dry. Skip the soak, coat them in the cornflour and fry for about 1 minute on each side, until pink.',
+    'Prawns: use 400g of large raw peeled prawns, patted dry. Skip the soak, coat them in the cornflour and fry for about 1 minute on each side, until pink and opaque all the way through.',
     'Noodles instead of rice: toss 300g of cooked egg noodles through at the end with an extra splash of soy and water.',
   ],
 

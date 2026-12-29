@@ -55,7 +55,7 @@ const recipe: RecipeInput = {
     {
       heading: 'Cook the cutlets',
       items: [
-        'Pan method: heat a little olive oil in a frying pan over a medium heat. Cook the cutlets in a single layer, in batches if needed. Start checking at around 3 minutes per side, and turn the heat down if the harissa starts to catch.',
+        'Pan method, which is how I usually do it, in my stainless steel pan: heat a little olive oil in a frying pan over a medium heat. Cook the cutlets in a single layer, in batches if needed. Start checking at around 3 minutes per side, and turn the heat down if the harissa starts to catch.',
         'Air-fryer method: cook in a single layer at 190°C, turn after 5 minutes and start checking at 9 to 10 minutes in total. If you\'re using one air fryer for both, lift out the cooked potatoes while the chicken cooks, then return them to melt the cheese.',
         'With either method, cook until the thickest part reaches 75°C for 30 seconds. Without a thermometer, cut into the thickest part and check that it\'s steaming hot throughout, with no pink meat and clear juices. Set the cutlets aside to rest while you melt the cheese.',
       ],
@@ -80,7 +80,7 @@ const recipe: RecipeInput = {
   quote:
     'Thin harissa and garlic chicken cutlets beside sweet potatoes split open under a blanket of melted mozzarella.',
   description:
-    'Thin, unbreaded chicken cutlets in a harissa and garlic marinade, with baked sweet potatoes split open and topped with melted mozzarella. Halving the breasts horizontally means the chicken cooks in minutes, so the sweet potatoes set the pace: they go into the air fryer first, and the chicken marinates while they bake. Cook the cutlets in a frying pan or in the air fryer, whichever suits you.',
+    'I love a good baked sweet potato, and I had harissa paste in the fridge. I usually just see what I have in the fridge and come up with something yummy, which is how a lot of my recipes come about, this one included. It\'s thin, unbreaded chicken cutlets in a harissa and garlic marinade, with the sweet potatoes split open and topped with melted mozzarella. On top I add what I have, but I do enjoy avocado and coriander.',
   attribution: 'A Nieves\'s Kitchen original',
 
   headnoteInstructions:
@@ -88,7 +88,6 @@ const recipe: RecipeInput = {
 
   tips: [
     'Slice the breasts with a sharp knife and a flat hand on top, keeping the blade parallel to the board. Even cutlets cook evenly.',
-    'Harissa can scorch over high heat. Keep the pan at medium and turn it down if the paste darkens too fast.',
   ],
 
   notes: [
