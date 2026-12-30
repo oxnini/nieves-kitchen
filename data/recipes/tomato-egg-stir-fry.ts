@@ -31,7 +31,7 @@ const recipe: RecipeInput = {
         { name: 'toasted sesame oil', amount: 0.25, unit: 'tsp' },
         { name: 'white pepper, a pinch', amount: 0, unit: '' },
         { name: 'water, for the eggs', amount: 1, unit: 'tbsp' },
-        { name: 'neutral oil, for the eggs', amount: 2, unit: 'tbsp' },
+        { name: 'neutral oil, for the eggs', amount: 1, unit: 'tbsp' },
       ],
     },
     {
@@ -40,7 +40,7 @@ const recipe: RecipeInput = {
         { name: 'ripe tomatoes, about 4 medium, cut into wedges', amount: 500, unit: 'g', note: 1 },
         { name: 'spring onions, sliced, whites and greens kept separate', amount: 2, unit: '' },
         { name: 'garlic clove, finely chopped', amount: 1, unit: '' },
-        { name: 'neutral oil, for the tomatoes', amount: 1, unit: 'tbsp' },
+        { name: 'neutral oil, for the tomatoes', amount: 0.5, unit: 'tbsp' },
         { name: 'tomato ketchup', amount: 1, unit: 'tbsp', note: 2 },
         { name: 'salt, for the tomatoes', amount: 0.5, unit: 'tsp' },
         { name: 'water, for the sauce', amount: 60, unit: 'ml' },
@@ -55,7 +55,7 @@ const recipe: RecipeInput = {
     {
       heading: 'Rice first',
       items: [
-        'Rinse the rice in a sieve until the water runs almost clear, then tip it into a small pan with the 240ml of water. Bring it to the boil, put the lid on, turn the heat to its lowest and cook for 12 minutes. Take it off the heat and leave it covered for 10 minutes. The stir-fry takes about 10 minutes, so do the prep while the rice cooks and start cooking once it is resting.',
+        'Rinse the rice in a sieve until the water runs almost clear, then tip it into a small pan with the 240ml of water. Bring it to the boil, put the lid on, turn the heat to its lowest and cook for 12 minutes. Take it off the heat and leave it covered for 10 minutes. Do the prep while it cooks, and start the stir-fry while it rests.',
       ],
     },
     {
@@ -69,16 +69,18 @@ const recipe: RecipeInput = {
     {
       heading: 'The eggs',
       items: [
-        'Heat a wok over high heat for about 1 minute (in a large non-stick frying pan, use medium-high heat and do not heat it empty). Add the 2 tablespoons of oil, swirl it round and wait until it shimmers. Pour in the eggs. They should sizzle and puff at the edges straight away. Wait about 5 seconds, then push the set edges into the middle in big, slow folds, letting the runny egg flow out onto the hot pan.',
+        'Heat a wok over high heat for about 1 minute (in a large non-stick frying pan, use medium-high heat and do not heat it empty). Add the tablespoon of oil, swirl it round and wait until it shimmers.',
+        'Pour in the eggs. They should sizzle and puff at the edges straight away. Wait about 5 seconds, then push the set edges into the middle in big, slow folds, letting the runny egg flow out onto the hot pan.',
         'After about 30 seconds, when the eggs are in large, soft curds but still wet and glossy in places, about three-quarters cooked, tip them straight back into their bowl. They finish cooking in the sauce, so take them out sooner than feels right.',
       ],
     },
     {
       heading: 'The tomatoes',
       items: [
-        'Keep the pan over high heat and add the last tablespoon of oil, the spring onion whites and the garlic. Stir for 15 seconds, until fragrant, then add the tomatoes. Stir-fry for 1 to 2 minutes, until the skins start to wrinkle and lift and the juices begin to run. Press a few wedges with the back of the spatula to help them along.',
-        'Add the tablespoon of ketchup, the half teaspoon of salt and the 60ml of water. Bring it to a bubble, cover with a lid (a large baking tray will do on a wok) and cook for 2 minutes, until the tomatoes have softened right through. About half the wedges should still hold their shape and the rest should have slumped into a loose red sauce. If they are still firm, take the lid off and let it bubble for another 1 to 2 minutes, pressing a few more wedges. If the pan cooks dry before that, add another splash of water.',
-        'Taste the sauce. It should taste sweet first, with the tomatoes\' tang close behind. If it tastes more sour than sweet, stir in the sugar a pinch at a time, up to the teaspoon, and add a pinch of salt if it tastes flat. Drizzle the black vinegar around the hot edge of the pan and stir it in: it should lift the sweetness, never taste of vinegar. If the sauce looks thin and watery, stir the cornflour mixture and add it a little at a time, until the sauce just turns glossy but still runs.',
+        'Keep the pan over high heat and add the last half tablespoon of oil, the spring onion whites and the garlic. Stir for 15 seconds, until fragrant, then add the tomatoes. Stir-fry for 1 to 2 minutes, until the skins start to wrinkle and lift and the juices begin to run.',
+        'Add the tablespoon of ketchup, the half teaspoon of salt and the 60ml of water. Bring it to a bubble, cover with a lid (a large baking tray will do on a wok) and cook for 2 minutes, until about half the wedges have slumped into a loose red sauce. If they are still firm, let it bubble uncovered for another 1 to 2 minutes, pressing a few with the spatula. If the pan cooks dry, add a splash of water.',
+        'Taste the sauce. It should taste sweet first, with the tomatoes\' tang close behind. If it tastes more sour than sweet, stir in the sugar a pinch at a time, up to the teaspoon. Add a pinch of salt if it tastes flat.',
+        'Drizzle the black vinegar around the hot edge of the pan and stir it in. It should lift the sweetness, never taste of vinegar. If the sauce looks thin, stir the cornflour mixture and add it a little at a time, until the sauce just turns glossy but still runs.',
       ],
     },
     {
@@ -90,7 +92,7 @@ const recipe: RecipeInput = {
     },
   ],
 
-  nutrition: { calories: 670, protein: 21, carbs: 76, fat: 32 },
+  nutrition: { calories: 580, protein: 21, carbs: 76, fat: 22 },
   flavorProfile: { sweet: 3, salty: 2, sour: 3, bitter: 0, umami: 3, spicy: 0 },
 
   isVegetarian: true,
@@ -110,7 +112,7 @@ const recipe: RecipeInput = {
     'Put the rice on first. The stir-fry itself takes about 10 minutes and moves quickly once the pan is hot, so have the eggs beaten, the tomatoes cut and everything else measured before you start.',
 
   tips: [
-    'Use the full 2 tablespoons of oil and a very hot pan for the eggs. That is what makes them puff into big, fluffy curds rather than setting into a flat omelette, so this is not the place to cut back.',
+    'Wait until the oil shimmers before the eggs go in. A very hot pan is what makes them puff into big, fluffy curds rather than setting into a flat omelette. If your wok tends to stick, use an extra tablespoon of oil, which adds about 60 calories a bowl.',
     'Pale, hard supermarket tomatoes usually want the ketchup and the full teaspoon of sugar. Very ripe summer tomatoes may need no sugar at all, so taste before you add any.',
     'Stop when about half the tomatoes have collapsed. Cooked longer, the whole thing turns to purée. Cooked less, there is no sauce for the rice.',
   ],

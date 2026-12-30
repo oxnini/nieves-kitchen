@@ -9,13 +9,15 @@ const method: string[][] = [
     'Slice the spring onions, whites and greens apart. Chop the garlic. Mix the cornflour with water, if using.',
   ],
   [
-    'Wok on high about 1 minute (never a non-stick pan empty), 2 tablespoons of oil, then the eggs. Wait 5 seconds, fold slowly.',
+    'Heat a wok on high about 1 minute (never a non-stick pan empty). Add the oil and wait until it shimmers.',
+    'Pour in the eggs. Wait 5 seconds, then push the set edges in with big, slow folds.',
     'After about 30 seconds, about three-quarters cooked, tip back into the bowl.',
   ],
   [
     'High heat, last oil: spring onion whites and garlic 15 seconds, then tomatoes 1 to 2 minutes, until juicy.',
     'Add the ketchup, salt and 60ml of water. Cover for 2 minutes, until half the wedges have slumped.',
-    'Taste: sweeten if sour. Add the vinegar round the hot edge. If thin, thicken with a little cornflour mixture.',
+    'Taste. Sweeten if sour, a pinch of sugar at a time. Salt if flat.',
+    'Stir in the vinegar round the hot edge. If thin, thicken with a little cornflour mixture.',
   ],
   [
     'Fold in the eggs for about 30 seconds, in big pieces. Off the heat while still soft.',
