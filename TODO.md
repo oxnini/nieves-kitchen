@@ -8,6 +8,12 @@ A running list of things to come back to. Check items off as they're done.
 
 ---
 
+## Sakina Talbina: link to the shop (Nieves asked, 2026-12-30)
+
+- [ ] **When Sakina Talbina goes on sale or pre-orders open, add a clickable link from the talbina recipe to the page where people can buy it.** Today note 1 in `data/recipes/talbina.ts` says "Pre-orders open soon at sakinafoods.com" as plain text, and `withLinks` (`components/recipe/SupplementarySections.tsx`) allows only links within this site, on purpose, so the shop link needs a small, deliberate exception for sakinafoods.com. Get the exact shop address from Nieves, change the wording, keep "my own family's brand", reseed, and click the link on the live page. As of 2026-12-30 sakinafoods.com said "Not on sale yet" and had no shop page.
+
+---
+
 ## Pantry (phase 2 of the Table · Pantry · Atlas revamp)
 
 - [x] **Pantry phase 2 shipped** (2026-07-05): `/pantry` route + entry overlay, navbar link, home teaser, FilterPanel collection chips, and seed-time `featuredIngredients` validation. The shelf/teaser show only entries whose ink art has landed (`lib/pantry/landed.ts`), so the pantry launched partial and fills in as renders arrive.
