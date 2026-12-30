@@ -137,7 +137,7 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '/recipes/kuraci-rezen-hero.webp',
+  image: '/recipes/kuraci-rezen-hero-2.webp',
   imageIsStock: false,
 };
 
