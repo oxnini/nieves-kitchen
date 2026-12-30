@@ -24,9 +24,11 @@ const heading = 'font-heading text-[25px] font-normal text-brown-dark border-b b
  * rest of the string as plain text. Deliberately internal-only: an href must
  * start with a single `/`, so recipe copy can point at another recipe (a
  * variation that reuses leftovers from one, say) but can never smuggle an
- * off-site or `javascript:` URL into the page.
+ * off-site or `javascript:` URL into the page. The one exception, by name, is
+ * sakinafoods.com, the family's own shop (Nieves, 2026-12-30).
  */
-const LINK_RE = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+const LINK_RE = /\[([^\]]+)\]\((\/(?!\/)[^)\s]*|https:\/\/sakinafoods\.com(?:\/[^)\s]*)?)\)/g;
+const linkClass = 'text-teal underline decoration-teal/35 underline-offset-[3px] transition-colors hover:decoration-teal';
 
 export function withLinks(text: string): React.ReactNode {
   const out: React.ReactNode[] = [];
@@ -35,13 +37,11 @@ export function withLinks(text: string): React.ReactNode {
     const at = m.index ?? 0;
     if (at > last) out.push(text.slice(last, at));
     out.push(
-      <Link
-        key={at}
-        href={m[2]}
-        className="text-teal underline decoration-teal/35 underline-offset-[3px] transition-colors hover:decoration-teal"
-      >
-        {m[1]}
-      </Link>,
+      m[2].startsWith('/') ? (
+        <Link key={at} href={m[2]} className={linkClass}>{m[1]}</Link>
+      ) : (
+        <a key={at} href={m[2]} target="_blank" rel="noopener" className={linkClass}>{m[1]}</a>
+      ),
     );
     last = at + m[0].length;
   }

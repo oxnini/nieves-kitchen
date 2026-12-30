@@ -275,7 +275,7 @@ export default function RecipeDetail({ recipe, pantry = [], related, ratings, in
       '--- Instructions ---',
       ...stepLines,
       ...(recipe.notes?.length
-        ? ['', '--- Notes ---', ...recipe.notes.map((note, i) => `${i + 1}. ${note}`)]
+        ? ['', '--- Notes ---', ...recipe.notes.map((note, i) => `${i + 1}. ${note.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')}`)]
         : []),
     ];
     return parts.join('\n');

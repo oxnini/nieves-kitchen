@@ -78,7 +78,7 @@ const recipe: RecipeInput = {
   ],
 
   notes: [
-    'Sakina Talbina or barley flour: Sakina is my favourite talbina to use, and it\'s my own family\'s brand. Pre-orders open soon at sakinafoods.com. It\'s a ready mix with dates and black seed already in it, so use 3 heaped tablespoons, about 42g, for each bowl. A good alternative is shop-bought barley flour with your own toppings. Use 20g, about 2 level tablespoons, for each bowl.',
+    'Sakina Talbina or barley flour: Sakina is my favourite talbina to use, and it\'s my own family\'s brand. Pre-orders open soon at [sakinafoods.com](https://sakinafoods.com). It\'s a ready mix with dates and black seed already in it, so use 3 heaped tablespoons, about 42g, for each bowl. A good alternative is shop-bought barley flour with your own toppings. Use 20g, about 2 level tablespoons, for each bowl.',
     'Milk: whole milk makes a richer, creamier bowl. Oat, almond or soya milk work too, and make it dairy-free if you\'re using barley flour. Sakina contains milk.',
     'Honey: date syrup works too, and gives a deeper, almost caramel sweetness. Don\'t give honey to babies under one.',
     'Black seed: also sold as nigella seeds or kalonji. It has a peppery taste, so start with a small pinch.',
