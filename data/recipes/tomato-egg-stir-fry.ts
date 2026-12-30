@@ -101,7 +101,7 @@ const recipe: RecipeInput = {
   quote:
     'Big, soft curds of egg folded through tomatoes cooked just long enough to slump into a sweet and sour sauce, all of it spooned over a bowl of rice.',
   description:
-    'Tomato and egg is one of the first dishes many Chinese home cooks learn, and it earns its place: two main ingredients, ten minutes at the hob, and a sauce that turns a bowl of plain rice into dinner. The eggs are beaten hard and cooked fast in a very hot pan, so they puff into big, soft curds, then lifted out while they are still underdone. The tomatoes go in as wedges and cook only until about half of them collapse. They are sweetened with a spoon of ketchup rather than a heap of sugar, the modern home cook\'s trick, which gives a deeper red and a sauce with more body, with a little sugar to top it up only if the tomatoes need it. Half a teaspoon of black vinegar at the very end sharpens all that sweetness so it tastes bright rather than sugary. The eggs go back in at the very end, so they finish cooking in the sauce and stay soft.',
+    'This is a comfort meal for me, and it\'s great with rice. My grandma makes it too, so I cook it when I miss her food, and this one is easy enough for me to copy. Tomato and egg is one of the first dishes many Chinese home cooks learn, and it\'s easy to see why: two main ingredients, ten minutes at the hob, and a sauce that turns a bowl of plain rice into dinner. The tomatoes are sweetened with a spoon of ketchup rather than a heap of sugar, the modern home cook\'s trick, which gives a deeper red and a sauce with more body.',
   attribution: 'A Nieves\'s Kitchen take on a Chinese home-cooking classic',
 
   headnoteIngredients:
@@ -110,11 +110,8 @@ const recipe: RecipeInput = {
     'Put the rice on first. The stir-fry itself takes about 10 minutes and moves quickly once the pan is hot, so have the eggs beaten, the tomatoes cut and everything else measured before you start.',
 
   tips: [
-    'Take the eggs out at about three-quarters cooked. They go back into a hot sauce, and eggs cooked through the first time end up firm and dry instead of soft.',
     'Use the full 2 tablespoons of oil and a very hot pan for the eggs. That is what makes them puff into big, fluffy curds rather than setting into a flat omelette, so this is not the place to cut back.',
-    'Beat the eggs for a whole minute, not a quick stir. The air you beat in is what makes the curds light.',
     'Pale, hard supermarket tomatoes usually want the ketchup and the full teaspoon of sugar. Very ripe summer tomatoes may need no sugar at all, so taste before you add any.',
-    'Go easy with the black vinegar. Drizzled around the hot edge of the pan it sizzles and mellows, and half a teaspoon is enough to make the sweetness taste bright. Too much and the dish tastes sour.',
     'Stop when about half the tomatoes have collapsed. Cooked longer, the whole thing turns to purée. Cooked less, there is no sauce for the rice.',
   ],
 
