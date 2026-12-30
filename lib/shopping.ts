@@ -255,7 +255,7 @@ const AISLE_WORDS: [Aisle, RegExp][] = [
   ['Dairy and eggs', /^(unsalted )?butter\b|\begg$/],
   ['Baking', /\b(corn)?flour\b(?! tortilla)|starch|baking powder|bicarbonate|yeast|sugar(?! snap)|chocolate(?! hazelnut)|vanilla|pecan|pistachio|almond/],
   ['Tins, jars and sauces', /coconut milk|sauce|paste|purée|passata|stock|vinegar|ketchup|mayonnaise|mustard$|honey|syrup|sesame oil|chili oil|chili crisp|chili jam|peanut butter|hazelnut spread|tinned|baked bean|olives?\b(?! oil)|gherkin|kimchi|pickled|zha cai|gochujang|sriracha|hoisin|tzatziki|curry roux|dripping|chicken fat|fried shallot|seaweed/],
-  ['Spices', /ground |powder|granule|paprika|cayenne|cumin|caraway|flake|peppercorn|sumac|dried (oregano|thyme|mint|marjoram|harissa|red chili|guindilla)|gochugaru|bay leaf|msg|seasoning|sesame seed$/],
+  ['Spices', /ground |powder|granule|paprika|cayenne|cumin|caraway|flake|peppercorn|sumac|dried (oregano|thyme|mint|marjoram|harissa|red chili|guindilla)|gochugaru|bay leaf|msg|seasoning|sesame seed$|black seed$/],
   ['Grains, pasta and bread', /rice|noodle|spaghetti|lasagna|vermicelli|bread|baguette|brioche|sourdough|bun|pita|khubz|wrap|tortilla|breadcrumb|yorkshire|couscous/],
   ['Meat and fish', /beef|lamb|chicken|steak|turkey|chorizo|sausage|prawn|squid|salmon/],
   ['Dairy and eggs', /milk|yogurt|mozzarella|cheddar|halloumi|cream|cheese|tofu/],

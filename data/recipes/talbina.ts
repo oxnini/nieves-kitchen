@@ -5,12 +5,12 @@ const recipe: RecipeInput = {
   title: 'Talbina',
   country: 'Saudi Arabia',
   isSunnah: true,
-  featuredIngredients: ['barley', 'milk', 'dates'],
+  featuredIngredients: ['barley', 'milk', 'dates', 'honey'],
   category: 'dessert',
   difficulty: 'Easy',
-  servings: 2,
-  time: { active: 15, total: 20 },
-  yield: 'Serves 2, a small bowl each',
+  servings: 1,
+  time: { active: 10, total: 10 },
+  yield: 'Serves 1',
   tags: ['quick', 'vegetarian', 'comfort food', 'budget-friendly'],
 
   region: 'Middle East',
@@ -20,56 +20,40 @@ const recipe: RecipeInput = {
     {
       heading: 'Talbina',
       items: [
-        { name: 'barley flour (about 3 rounded tablespoons)', amount: 30, unit: 'g', note: 1 },
-        { name: 'cold water', amount: 100, unit: 'ml' },
-        { name: 'semi-skimmed milk, plus a splash more to loosen', amount: 250, unit: 'ml', note: 2 },
-        { name: 'ground cinnamon', amount: 1, unit: 'tsp', note: 3 },
-        { name: 'salt, a small pinch', amount: 0, unit: '' },
-        { name: 'date syrup', amount: 1, unit: 'tbsp', note: 4 },
+        { name: 'finely ground wholegrain barley flour, or Sakina Talbina (amount in the note)', amount: 20, unit: 'g', note: 1 },
+        { name: 'cold semi-skimmed milk, plus a splash more to loosen', amount: 200, unit: 'ml', note: 2 },
       ],
     },
     {
       heading: 'To finish',
       items: [
-        { name: 'Medjool dates, pitted and chopped', amount: 2, unit: '' },
-        { name: 'pistachios or almonds, roughly chopped', amount: 15, unit: 'g', note: 5 },
-        { name: 'ground cinnamon, for dusting', amount: 0.5, unit: 'tsp' },
-        { name: 'a little more date syrup, to drizzle (optional)', amount: 0, unit: '' },
+        { name: 'honey, or to taste', amount: 1, unit: 'tsp', note: 3 },
+        { name: 'Medjool date, pitted and chopped', amount: 1, unit: '' },
+        { name: 'black seed (nigella), a sprinkle', amount: 0, unit: '', note: 4 },
+        { name: 'ground cinnamon, a pinch (optional)', amount: 0, unit: '' },
+        { name: 'pistachios or almonds, a few, chopped (optional)', amount: 0, unit: '' },
       ],
     },
   ],
 
   steps: [
     {
-      heading: 'Before you start',
+      heading: 'Make the talbina',
       items: [
-        'Chop the dates and nuts, measure the cold water into a jug, and set a mixing bowl and a whisk beside the hob. Once the flour is toasting you will be stirring the whole time, so get the toppings out of the way first.',
+        'Put the barley flour in a small saucepan, off the heat. Pour in the cold milk a little at a time, whisking until it\'s smooth, with no lumps.',
+        'Set the pan over a low heat and bring it to a gentle simmer, whisking often and reaching into the corners, where it thickens first.',
+        'Keep it at a gentle simmer for 3 minutes, stirring the whole time, until it\'s smooth and creamy and coats the back of a spoon. Take it off the heat while it still looks a little loose, because it thickens as it stands. If it\'s too thick, whisk in a splash of milk.',
       ],
     },
     {
-      heading: 'Toast the flour',
+      heading: 'Add your toppings',
       items: [
-        'Put the barley flour in a small, dry, heavy-based saucepan over medium-low heat. Stir it constantly with a whisk or wooden spoon for 3 to 4 minutes, until it smells nutty, like toasted biscuits, and has turned one shade darker, from pale sand to light beige. Keep it moving. Once it starts to colour at the edges it can scorch quickly, and dark brown flour tastes bitter.',
-        'Take the pan off the heat and tip the toasted flour straight into the mixing bowl, so it stops cooking. Pour in about 2 tablespoons of the cold water and whisk to a thick, smooth paste, pressing out any dry pockets against the side of the bowl. Then whisk in the rest of the water a little at a time, until the paste is smooth and runny. This is what keeps it free of lumps. Whisk the teaspoon of cinnamon into the paste too, so it spreads evenly instead of floating in clumps.',
-      ],
-    },
-    {
-      heading: 'Cook it through',
-      items: [
-        'Pour the milk into the saucepan, then whisk in the barley paste and the pinch of salt. Set it over medium heat and keep whisking, reaching into the corners where it thickens first. For the first 3 to 4 minutes very little happens, then as it nears a simmer it thickens quite suddenly.',
-        'When it starts to bubble, turn the heat down to low and keep cooking, stirring, for 3 minutes. This cooks the flour through, so it tastes of toasted grain rather than raw flour. It is ready when it coats the back of a spoon thickly and a finger drawn through it leaves a clean line, like a loose custard or a soft porridge that still pours. If it gets thicker than that, whisk in a splash more milk.',
-        'Take the pan off the heat and fold in the date syrup with a few turns of the spoon, until it streaks through and turns the talbina a shade deeper, the colour of milky tea. Taste, and add a little more date syrup if you like it sweeter.',
-      ],
-    },
-    {
-      heading: 'To the bowl',
-      items: [
-        'Pour into two small bowls and leave for 2 minutes, so it settles and firms slightly. Dust each bowl with a quarter teaspoon of cinnamon, enough to cover most of the surface, then top with the chopped dates and nuts and a thin drizzle of date syrup if you like. Eat it warm, with a spoon.',
+        'Pour it into a bowl and drizzle over the honey. Scatter over the chopped date and the black seed, plus a pinch of cinnamon or a few nuts if you like. Eat it warm.',
       ],
     },
   ],
 
-  nutrition: { calories: 270, protein: 8, carbs: 49, fat: 6 },
+  nutrition: { calories: 270, protein: 10, carbs: 48, fat: 5 },
   flavorProfile: { sweet: 3, salty: 1, sour: 0, bitter: 0, umami: 1, spicy: 0 },
 
   isVegetarian: true,
@@ -78,38 +62,35 @@ const recipe: RecipeInput = {
   isDairyFree: false,
 
   quote:
-    'Barley flour toasted until it smells of biscuits, simmered in milk with plenty of cinnamon until soft and smooth, with date syrup folded through and chopped dates on top.',
+    'Barley flour whisked into milk until soft and creamy, with honey, chopped dates and a sprinkle of black seed on top.',
   description:
-    'Talbina is a soft porridge of barley flour cooked in milk, and a dish the Prophet ﷺ spoke of. Aisha, may Allah be pleased with her, would order talbina for the grieving and the sick, and related that the Prophet ﷺ called it a soother for the sick heart that carries away some of the sorrow (Sahih al-Bukhari 5689). Its name comes from laban, the Arabic for milk, for its pale, milky look. This version toasts the flour first, which takes away the raw, floury taste and makes the whole bowl nutty, then whisks it to a smooth, spoonable porridge in semi-skimmed milk, with a generous amount of cinnamon cooked right through it. It is sweetened with date syrup folded through at the end rather than honey, which gives it a deeper, almost caramel sweetness, and finished with more cinnamon dusted over the top, chopped dates and a few nuts for something to bite. It takes about twenty minutes and one small pan.',
+    'Talbina is my go-to for suhoor during Ramadan, because it\'s so comforting and nourishing. No two bowls have to be the same: I always come back to honey, my favourite and a Sunnah ingredient too, but I also love chopped dates with a sprinkle of black seed, which adds a nice spice. It\'s a soft porridge of barley flour, and a dish the Prophet ﷺ spoke of. Aisha, may Allah be pleased with her, would order talbina for the grieving and the sick, and related that the Prophet ﷺ called it a soother for the sick heart that carries away some of the sorrow (Sahih al-Bukhari 5689). Its name comes from laban, the Arabic for milk, for its pale, milky look.',
   attribution: 'A Nieves\'s Kitchen take on a dish the Prophet ﷺ spoke of',
 
   headnoteIngredients:
-    'Barley flour is the one thing you may need to hunt for. Semi-skimmed milk keeps it light and still makes a creamy bowl. Be generous with the cinnamon: a full teaspoon cooked in and another half teaspoon dusted over the two bowls is what gives this talbina its warmth, without tipping into bitterness. Barley contains gluten, so this is not one for a gluten-free table.',
-  headnoteInstructions:
-    'Three things make talbina smooth: toast the flour dry until it smells nutty, whisk it into cold water before it meets the milk, and keep whisking until it has simmered for a few minutes. Take it off the heat while it still pours. It keeps thickening as it cools, so a bowl that looks a little loose in the pan is right by the time you sit down.',
+    'All you need is barley flour and milk, and the rest is toppings. Talbina contains gluten and milk.',
 
   tips: [
-    'Toast by smell and colour, not the clock. You want nutty and one shade darker, light beige rather than brown. Scorched flour tastes bitter and there is no rescuing it, so if your hob runs hot, turn it down and give it an extra minute.',
-    'Cold water first, every time. A smooth paste of flour and cold water cannot clump. If a few lumps sneak through anyway, whisk hard off the heat for 30 seconds, or pour it through a sieve into the bowls.',
-    'Give it the full 3 minutes after it thickens. Barley flour that has only just thickened still tastes chalky and raw. A few minutes at a gentle bubble is what turns it sweet and rounded.',
-    'Pull it while it still pours. Talbina sets as it cools: warm in the bowl it is a soft porridge, at room temperature it holds the shape of the spoon, and cold from the fridge it is a pudding.',
-    'Fold the date syrup in off the heat. It is thick and sugary and catches easily on the hot base of the pan, and off the heat its caramel flavour stays bright.',
+    'I sometimes cook the chopped date in the talbina. Add it to the pan with the milk. It goes softer and makes the porridge sweeter, so taste it before you add the honey.',
+    'If you\'re using plain barley flour, you can toast it first for a nuttier bowl. Stir it in a dry pan over a medium-low heat for 3 to 4 minutes, until it smells like toasted biscuits and has turned one shade darker. Tip it out and let the pan cool before you start. Stop at light beige, because scorched flour tastes bitter.',
+    'For suhoor, measure the flour or mix into the pan the night before. Then all you have to do is whisk in the milk and cook it.',
+    'If a few lumps sneak through, take the pan off the heat and whisk hard for 30 seconds, or pour it through a sieve into the bowl.',
   ],
 
   notes: [
-    'Barley flour: health food shops and online grocers sell it, and South Asian shops often stock it as jau ka atta. No barley flour? Blitz pearl barley to a fine powder in a spice grinder and sieve it. Use the same weight.',
-    'Milk: whole milk makes a richer, creamier bowl. Any other milk works too: oat milk makes it dairy-free and keeps it creamy, though plant milks are thinner, so start with a little less water and loosen at the end if needed.',
-    'Cinnamon: a cinnamon stick can go into the milk in place of the ground cinnamon in the paste. Lift it out before the date syrup goes in. It gives a softer warmth, so still dust ground cinnamon on top.',
-    'Date syrup: look for one made from dates alone; some are blended with glucose syrup and taste flatter. Honey works too: 2 teaspoons, stirred in off the heat. It is lighter and more floral.',
-    'Nuts: walnuts work in place of the pistachios or almonds, or a spoonful of toasted sesame seeds.',
+    'Sakina Talbina or barley flour: Sakina is my favourite talbina to use, and it\'s my own family\'s brand. Pre-orders open soon at sakinafoods.com. It\'s a ready mix with dates and black seed already in it, so use 3 heaped tablespoons, about 42g, for each bowl. A good alternative is shop-bought barley flour with your own toppings. Use 20g, about 2 level tablespoons, for each bowl.',
+    'Milk: whole milk makes a richer, creamier bowl. Oat, almond or soya milk work too, and make it dairy-free if you\'re using barley flour. Sakina contains milk.',
+    'Honey: date syrup works too, and gives a deeper, almost caramel sweetness. Don\'t give honey to babies under one.',
+    'Black seed: also sold as nigella seeds or kalonji. It has a peppery taste, so start with a small pinch.',
+    'Finding barley flour: health food shops and online grocers sell it, and South Asian shops often stock it as jau ka atta. You can also blitz pearl barley to a fine powder in a spice grinder and sieve it.',
   ],
 
   variations: [
-    'Water only: use 350ml water and no milk for a lighter talbina, closer to a barley broth. It tastes plainer, so be a little more generous with the date syrup.',
-    'Cardamom and rose water: add a pinch of ground cardamom to the flour for the last 30 seconds of toasting, then stir a few drops of rose water in with the date syrup. Go easy on the rose water, a few drops is plenty.',
+    'Water only: use 200ml of water and no milk for a lighter talbina, closer to a barley broth. It tastes plainer, so be a little more generous with the honey.',
+    'Cardamom and rose water: whisk a pinch of ground cardamom in with the flour, then stir in a few drops of rose water at the end. Go easy on the rose water, a few drops is plenty.',
     'Figs on top: sliced fresh figs, or chopped dried ones, alongside the dates.',
-    'Chilled pudding: use 40g of barley flour to the same liquid, so it sets firmer. Pour into small glasses, cool, cover and chill for at least 2 hours, then top with the dates, nuts and date syrup just before serving.',
-    'To drink: whisk in up to 150ml more warm milk at the end for a pourable talbina you can sip from a cup.',
+    'Chilled pudding: use 25g of barley flour to the same amount of milk, so it sets firmer. Pour into a small glass, cool, cover and chill for at least 2 hours, then add the toppings just before serving.',
+    'To drink: whisk in up to 75ml more warm milk at the end for a pourable talbina you can sip from a cup.',
   ],
 
   storage:
@@ -117,8 +98,8 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '',
-  imageIsStock: true,
+  image: '/recipes/talbina-hero.webp',
+  imageIsStock: false,
 };
 
 export default recipe;
