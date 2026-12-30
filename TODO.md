@@ -10,7 +10,7 @@ A running list of things to come back to. Check items off as they're done.
 
 ## Sakina Talbina: link to the shop (Nieves asked, 2026-12-30)
 
-- [ ] **When Sakina Talbina goes on sale or pre-orders open, add a clickable link from the talbina recipe to the page where people can buy it.** Today note 1 in `data/recipes/talbina.ts` says "Pre-orders open soon at sakinafoods.com" as plain text, and `withLinks` (`components/recipe/SupplementarySections.tsx`) allows only links within this site, on purpose, so the shop link needs a small, deliberate exception for sakinafoods.com. Get the exact shop address from Nieves, change the wording, keep "my own family's brand", reseed, and click the link on the live page. As of 2026-12-30 sakinafoods.com said "Not on sale yet" and had no shop page.
+- [ ] **When Sakina Talbina goes on sale or pre-orders open, add a clickable link from the talbina recipe to the page where people can buy it.** Note 1 in `data/recipes/talbina.ts` already links to the sakinafoods.com home page (`withLinks` allows that one outside address, any page on it). Get the exact shop address from Nieves, point the link at it, change "Pre-orders open soon", keep "my own family's brand", reseed, and click the link on the live page. A reminder email to Nieves is scheduled for 25 January 2027, 9am. As of 2026-12-30 sakinafoods.com said "Not on sale yet" and had no shop page.
 
 ---
 
