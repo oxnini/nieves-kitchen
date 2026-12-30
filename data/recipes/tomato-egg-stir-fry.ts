@@ -138,8 +138,8 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '',
-  imageIsStock: true,
+  image: '/recipes/tomato-egg-stir-fry-hero.webp',
+  imageIsStock: false,
 };
 
 export default recipe;
