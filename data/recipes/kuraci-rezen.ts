@@ -8,7 +8,7 @@ const recipe: RecipeInput = {
   category: 'main',
   difficulty: 'Medium',
   servings: 4,
-  time: { active: 65, total: 220, resting: 120 },
+  time: { active: 65, total: 100, resting: 30 },
   yield: 'Serves 4, one large schnitzel each with potato salad, and salad left over',
   tags: ['high-protein', 'comfort food', 'weekend feast'],
 
@@ -52,18 +52,18 @@ const recipe: RecipeInput = {
 
   steps: [
     {
-      heading: 'The potato salad, ideally the day before',
+      heading: 'The potato salad',
       items: [
         'Put the whole unpeeled potatoes and the whole carrots in a large pan, cover with cold water by about 2cm and salt it well. Bring to the boil, then turn down to a steady simmer. Lift the carrots out after 15 to 20 minutes, once a knife slides in easily. Give the potatoes 20 to 25 minutes from when the water boils, until a knife meets just a little resistance at the very centre. They should hold their shape when sliced, not crumble. Drain and leave them to steam dry for 15 minutes, until you can handle them.',
         'While they cook, put the chopped onions in a large bowl with 2 tablespoons of the gherkin brine, the sugar and a pinch of salt. Twenty minutes in the brine takes the harsh edge off raw onion. Put the frozen peas in a small bowl, cover them with boiling water from the kettle, leave for 2 minutes and drain. Boil the 4 eggs for the salad for 10 minutes from when the water comes to the boil, cool them under cold running water, then peel and roughly chop them.',
         'Peel the potatoes while they are still warm, when the skins slip off easily, and slice them into 5mm half-moons. Dice the carrots small. Add both to the onion bowl, pour over the remaining 2 tablespoons of brine and toss gently. Warm potatoes drink up the brine, which seasons them all the way through. Leave them to cool completely, about 30 minutes. Mayonnaise turns oily on warm potatoes.',
-        'Add the gherkins, peas, chopped boiled eggs, mayonnaise and mustard and fold everything together gently, so the slices stay whole. Season with salt and pepper. It should be creamy and a little loose. If it looks stiff, add a splash more brine from the jar. Cover and chill for at least 2 hours, ideally overnight.',
+        'Add the gherkins, peas, chopped boiled eggs, mayonnaise and mustard and fold everything together gently, so the slices stay whole. Season with salt and pepper. It should be creamy and a little loose. If it looks stiff, add a splash more brine from the jar. Cover it and put it in the fridge while you make the schnitzel. It is even better made the day before.',
       ],
     },
     {
       heading: 'Prepare the chicken',
       items: [
-        'Take the potato salad out of the fridge so it loses its hard chill while you cook. Lay a chicken breast flat and slice into it horizontally from the thick side, almost all the way through, then open it out like a book. Put it between two sheets of cling film or baking paper and pound it with a rolling pin or the base of a heavy pan, working from the middle outwards, to an even 5mm all over. Repeat with the rest. Even thickness is what lets the meat cook through in the time it takes the crust to brown.',
+        'If you made the potato salad the day before, take it out of the fridge now so it loses its hard chill. Lay a chicken breast flat and slice into it horizontally from the thick side, almost all the way through, then open it out like a book. Put it between two sheets of cling film or baking paper and pound it with a rolling pin or the base of a heavy pan, working from the middle outwards, to an even 5mm all over. Repeat with the rest. Even thickness is what lets the meat cook through in the time it takes the crust to brown.',
         'Set out three wide plates in a row. Put the flour on the first. On the second, beat the eggs with the water and the tablespoon of oil, just until combined. Put the breadcrumbs on the third. Heat the oven to 120°C (100°C fan) and set a wire rack over a tray beside the hob, ready to slide into the oven with the cooked schnitzels.',
         'Pour the frying oil into a large, deep frying pan to a depth of about 1cm and heat it over medium-high heat to 170 to 175°C. Without a thermometer, drop in a pinch of breadcrumbs: they should fizz at once and float, and turn golden in about 30 seconds. If it climbs past 180°C or starts to smoke, take the pan off the heat for a minute.',
       ],
@@ -94,7 +94,7 @@ const recipe: RecipeInput = {
   isDairyFree: true,
 
   quote:
-    'Chicken beaten thin and fried in swirling oil until the crumb lifts away in golden waves, with lemon and a cold, tangy potato salad made the day before.',
+    'Chicken beaten thin and fried in swirling oil until the crumb lifts away in golden waves, with lemon and a cold, tangy potato salad.',
   description:
     'I tried schnitzel once in Vienna, where the classic is made with veal. This is the Slovak version with chicken, and the name says exactly that: kurací means chicken and rezeň means schnitzel. The breast is beaten thin, coated in flour, egg and fine breadcrumbs, then fried, and it\'s a Slovak Sunday lunch. The crust borrows the Viennese technique, so the coating puffs away from the meat into a crisp, airy shell while the chicken inside stays juicy. The salad is the classic Slovak kind, with carrots, peas, gherkins, boiled egg and mayonnaise, brightened with a little of the gherkin brine. I also love a good schnitzel with some mash.',
   attribution: "A Nieves's Kitchen take on a Slovak classic",
@@ -102,7 +102,7 @@ const recipe: RecipeInput = {
   headnoteIngredients:
     'Buy the chicken from a halal butcher. Use fine dried breadcrumbs, the plain sandy kind, not panko. Fine crumbs make a compact shell that traps steam and puffs, while panko gives a spikier, flatter crust. For the salad you want waxy potatoes, which hold a clean slice, and the sweet-sour gherkins sold in jars. Viennese kitchens traditionally fry in clarified butter, which you will find in the variations. Sunflower oil gives just as good a crust for far less. The potato salad makes a big family bowl, about twice what goes on the plates. The calories count one schnitzel and about 190g of salad each.',
   headnoteInstructions:
-    'Make the potato salad first, ideally the day before. It needs at least 2 hours in the fridge, and it is better after a night. The schnitzel takes about 40 minutes: pound the chicken, set up the three plates, get the oil hot, then coat each cutlet only just before it goes into the pan. Breaded cutlets left waiting glue their crumbs down flat and will not puff.',
+    'Make the potato salad first, so it can sit in the fridge while you make the schnitzel. If you have time, make it the day before: it is better after a night. The schnitzel takes about 40 minutes: pound the chicken, set up the three plates, get the oil hot, then coat each cutlet only just before it goes into the pan. Breaded cutlets left waiting glue their crumbs down flat and will not puff.',
 
   equipment: [
     'A large, deep frying pan or a wide, shallow casserole, so the cutlet can float in oil about 1cm deep with room to swirl. A heavy base holds its heat when a cold cutlet goes in.',

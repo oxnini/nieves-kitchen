@@ -71,7 +71,7 @@ const recipe: RecipeInput = {
       items: [
         'Bake on the middle shelf. Most ovens take 25 to 35 minutes, but ovens vary a lot, so start checking at 22 minutes and keep checking every 3 minutes. Push a skewer or toothpick into a pale patch of cake near the centre, not a swirl, which stays sticky: the moment it comes out mostly clean, with a few moist crumbs, take it out. Going from sticky to dry can take seconds or minutes. If the top is browning too fast, lay foil loosely over it.',
         'While it bakes, whisk the icing sugar with 3 tablespoons of the milk and the teaspoon of vanilla until smooth. Add the last tablespoon of milk only if it is too stiff to pour: it should fall from the whisk in a thick ribbon.',
-        'Let the cake cool in the tin for 10 minutes, then drizzle the glaze over the warm cake and spread it gently to the edges. Leave it for 20 to 30 minutes to set, then cut it into 15 pieces (2 cuts along the length, 4 across). It is best still a little warm.',
+        'Let the cake cool in the tin for 10 minutes, then drizzle the glaze over the warm cake with a spoon, or spread it gently to the edges for a fuller layer. Leave it for 20 to 30 minutes to set, then cut it into 15 pieces (2 cuts along the length, 4 across). It is best still a little warm.',
       ],
     },
   ],
@@ -125,8 +125,16 @@ const recipe: RecipeInput = {
 
   dropcap: true,
 
-  image: '',
-  imageIsStock: true,
+  image: '/recipes/cinnamon-swirl-cake-hero.webp',
+  imageIsStock: false,
+  images: [
+    {
+      url: '/recipes/cinnamon-swirl-cake-before-glaze.webp',
+      caption: 'Another time I made it, just out of the oven, before the icing is drizzled on',
+      width: 1600,
+      height: 1278,
+    },
+  ],
 };
 
 export default recipe;
