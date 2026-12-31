@@ -6,7 +6,7 @@ import { SITE_URL, absoluteUrl } from '@/lib/site';
 // Rebuilt at most hourly, so a newly seeded recipe appears without a deploy.
 export const revalidate = 3600;
 
-const STATIC_ROUTES = ['', '/recipes', '/atlas', '/pantry', '/promise', '/about', '/contact', '/privacy'];
+const STATIC_ROUTES = ['', '/recipes', '/atlas', '/pantry', '/ramadan', '/promise', '/about', '/contact', '/privacy'];
 
 /** Without a catalogue (CI builds have no keys) only the fixed pages. A failed
     read throws, which keeps the last good sitemap in place. */
