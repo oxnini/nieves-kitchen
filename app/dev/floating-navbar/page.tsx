@@ -75,7 +75,7 @@ export default function FloatingNavbarPreviewPage() {
         }}
       />
 
-      {variant === 'current' ? <LegacyNavbar /> : <Navbar />}
+      {variant === 'current' ? <LegacyNavbar /> : <Navbar builtAt={0} />}
 
       <button
         type="button"

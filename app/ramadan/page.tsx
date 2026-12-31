@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import CatalogueBoundary from '@/components/CatalogueBoundary';
 import { pageMeta } from '@/lib/seo';
-import { firstFastLine, RAMADAN } from '@/lib/ramadan';
+import { RAMADAN } from '@/lib/ramadan';
+import { firstFastLine } from '@/lib/ramadan-season';
 import RamadanLists from './RamadanLists';
 
 export const metadata = pageMeta('/ramadan', 'Ramadan recipes for iftar and suhoor',

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { firstFastLine, isRamadanSeason, RAMADAN, ramadanSections } from '../lib/ramadan';
+import { RAMADAN, ramadanSections } from '../lib/ramadan';
+import { asksAboutRamadan, firstFastLine, isRamadanSeason } from '../lib/ramadan-season';
 import { FREEZER, IFTAR, SUHOOR } from '../lib/search/concepts';
 import { catalogue } from './catalogue';
 
@@ -43,4 +44,9 @@ test('dated lines take themselves down', () => {
   assert.equal(firstFastLine(new Date('2027-02-08')), null);
   assert.ok(isRamadanSeason(new Date('2027-01-10')));
   assert.ok(!isRamadanSeason(new Date('2027-03-20')));
+});
+
+test('a search for Ramadan, iftar or suhoor is offered the page, and others are not', () => {
+  for (const q of ['ramadan', 'Ramadhan recipes', 'ramzan', 'iftar', 'iftaar', 'quick suhoor', 'suhur', 'sehri']) assert.ok(asksAboutRamadan(q), q);
+  for (const q of ['', 'ramen', 'after dinner', 'eid', 'sour', 'chicken']) assert.ok(!asksAboutRamadan(q), q);
 });

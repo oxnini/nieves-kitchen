@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { isRamadanSeason } from '@/lib/ramadan';
+import { isRamadanSeason } from '@/lib/ramadan-season';
 import { useToday } from './useToday';
 
 /** A ruled line on home that leads to /ramadan, only in the weeks around it. */

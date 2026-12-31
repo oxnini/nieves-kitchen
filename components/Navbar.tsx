@@ -13,6 +13,8 @@ import { Ribbon } from './NavIcons';
 import NavSearch from './NavSearch';
 import ShoppingCount, { useShoppingCount } from './shopping/ShoppingCount';
 import NavMenuDropdown from './NavMenuDropdown';
+import { useToday } from './home/useToday';
+import { isRamadanSeason } from '@/lib/ramadan-season';
 
 /**
  * The lg+ inline nav only, in the configurator's order (spec §5). The mobile
@@ -27,6 +29,7 @@ import NavMenuDropdown from './NavMenuDropdown';
  */
 const LINKS = [
   { href: '/recipes', label: 'Recipes' },
+  { href: '/ramadan', label: 'Ramadan' }, // in season only
   { href: '/atlas',   label: 'Atlas'   },
   { href: '/pantry',  label: 'Pantry'  },
   { href: '/journal', label: 'Journal' },
@@ -42,7 +45,9 @@ const ICON_BTN =
 /** Icon size and stroke for the tools and the menu toggle (/dev/navbar). */
 const ICON = { size: 22, strokeWidth: 1.5 } as const;
 
-export default function Navbar() {
+/** `builtAt`: when the server made this page, so the seasonal link matches its HTML. */
+export default function Navbar({ builtAt }: { builtAt: number }) {
+  const ramadan = isRamadanSeason(useToday(builtAt));
   const pathname = usePathname();
   const [favorites] = useFavorites();
   const favCount = favorites.size;
@@ -125,13 +130,15 @@ export default function Navbar() {
               ink are about equally dark). The bold weight is reserved by an
               invisible copy in the same grid cell, so the word doesn't
               nudge its neighbours when it becomes active. */}
-          <ul className="hidden lg:flex self-stretch items-stretch gap-7">
-            {LINKS.map(({ href, label }) => {
+          <ul className="hidden lg:flex self-stretch items-stretch gap-7 max-[1179px]:data-[full]:gap-5" data-full={ramadan || undefined}>
+            {LINKS.filter((l) => ramadan || l.href !== '/ramadan').map(({ href, label }) => {
               // No '/' entry, so a plain prefix test is enough (and correctly
               // marks Recipes active on /recipes/[slug]).
               const active = pathname.startsWith(href);
               return (
-                <li key={href} className="flex">
+                // In season the narrowest bar has no room for all six: About is
+                // in the footer too.
+                <li key={href} className={`flex ${ramadan && href === '/about' ? 'max-[1179px]:hidden' : ''}`}>
                   <Link
                     href={href}
                     aria-current={active ? 'page' : undefined}
@@ -232,6 +239,7 @@ export default function Navbar() {
 
       <NavMenuDropdown
         open={menuOpen}
+        ramadan={ramadan}
         onClose={() => setMenuOpen(false)}
         triggerRef={menuButtonRef}
       />

@@ -90,7 +90,7 @@ export default function RootLayout({
           >
             Skip to content
           </a>
-          <Navbar />
+          <Navbar builtAt={Date.now()} />
           {/* Top padding clears the fixed Courtyard nav band on routes whose
               content starts at the top of <main>. --nav-h (globals.css) is
               the band's 64px on mobile plus room (4.5rem, which also matches
