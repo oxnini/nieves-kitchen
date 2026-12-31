@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AIR_FRYER } from '../lib/search/concepts';
+import { AIR_FRYER, EID, FREEZER, IFTAR, LEFTOVER_RICE, NEAREST, SUHOOR } from '../lib/search/concepts';
+import { applyFilters, DEFAULT_FILTERS } from '../lib/filters';
 import { searchRecipes } from '../lib/search/search';
 import { catalogue } from './catalogue';
 import type { RecipeSummary } from '../lib/types';
@@ -192,4 +193,41 @@ test('an air fryer search finds dishes whose method has one', () => {
     assert.deepEqual(hits.map((h) => h.recipe.id).sort(), [...AIR_FRYER].sort(), q);
     assert.ok(hits.every((h) => h.why === 'Works in an air fryer'), q);
   }
+});
+
+test('Ramadan, freezer, family and ingredient-count searches find dishes', () => {
+  for (const q of ['iftar', 'suhoor', 'ramadan', 'eid', 'ramadan recipes', 'freezer', 'family', 'kids', 'kid friendly', '5 ingredients', 'leftover rice', 'day old rice'])
+    assert.ok(find(q).length > 0, q);
+  assert.equal(find('suhoor').includes('talbina'), true);
+  assert.deepEqual(find('leftover rice').sort(), [...LEFTOVER_RICE].sort());
+  assert.ok(find('vegetarian iftar').every((id) => by.get(id)!.isVegetarian));
+});
+
+test('the hand-made lists name real dishes, and tell the truth about them', () => {
+  for (const id of [...IFTAR, ...SUHOOR, ...EID, ...FREEZER, ...LEFTOVER_RICE, ...Object.values(NEAREST).flat()]) assert.ok(by.has(id), id);
+  for (const id of FREEZER) assert.match((by.get(id) as unknown as { storage: string }).storage, /fr(?:ee|o)z/i, id);
+});
+
+test('a dish that is not here yet says so, and offers the nearest', () => {
+  for (const q of ['biryani', 'butter chicken', 'samosa', 'lentil', 'lentils', 'chickpeas', 'slow cooker', 'lentil soup', 'chicken biryani']) {
+    const r = searchRecipes(all, q);
+    assert.deepEqual(r.hits, [], q);
+    assert.equal(r.corrected, null, q);
+    assert.ok(r.closest.length > 0, q);
+  }
+  assert.equal(searchRecipes(all, 'butter chicken').closest[0].id, 'thai-green-curry');
+  assert.ok(searchRecipes(all, 'vegan biryani').closest.every((r) => r.isVegan));
+  assert.ok(find('butter').length > 0 && find('beans').length > 0);
+});
+
+test('a time on its own is a limit, never words in an ingredient', () => {
+  assert.ok(find('15 minutes').length > 0);
+  for (const id of find('15 minutes')) assert.ok(by.get(id)!.time.total <= 15, id);
+});
+
+test('talbina is breakfast, not dessert', () => {
+  assert.ok(find('breakfast').includes('talbina'));
+  assert.ok(!find('dessert').includes('talbina'));
+  const breakfast = applyFilters(all, { ...DEFAULT_FILTERS, mealType: 'breakfast' }).map((r) => r.id);
+  assert.ok(breakfast.includes('talbina') && breakfast.includes('shakshuka'));
 });

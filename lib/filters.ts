@@ -1,3 +1,4 @@
+import { isMeal } from './meals';
 import type { Diet, Filters, RecipeSummary } from './types';
 
 export const TAG_GROUPS = [
@@ -94,7 +95,7 @@ export const DEFAULT_FILTERS: Filters = {
     since a dish has only one. */
 export function applyFilters<T extends RecipeSummary>(allRecipes: T[], filters: Filters): T[] {
   return allRecipes.filter(r => {
-    if (filters.mealType !== 'all' && r.category !== filters.mealType) return false;
+    if (!isMeal(r, filters.mealType)) return false;
     if (r.nutrition.protein < filters.minProtein) return false;
     if (filters.maxCalories !== null && r.nutrition.calories > filters.maxCalories) return false;
     if (filters.maxTime !== null && r.time.total > filters.maxTime) return false;

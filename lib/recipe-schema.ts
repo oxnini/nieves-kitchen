@@ -107,7 +107,7 @@ export const DbRecipeSchema = z.object({
   is_dairy_free: z.boolean(),
   servings: z.number(),
   difficulty: z.enum(['Easy', 'Medium', 'Hard']),
-  category: z.enum(['main', 'dessert', 'drink', 'side']),
+  category: z.enum(['main', 'breakfast', 'dessert', 'drink', 'side']),
   coordinates: CoordinatesSchema.nullable(),
   is_fusion: z.boolean(),
   // Optional + nullable so rows predating the influences migration still parse.

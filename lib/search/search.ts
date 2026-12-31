@@ -1,6 +1,6 @@
 import { tagLabel } from '@/lib/filters';
 import type { RecipeSummary } from '@/lib/types';
-import { ALIASES, CONCEPTS, DIET_CONCEPTS, LEFT_OUT, NATIONALITIES, NEVER_HERE, NOT_A_TYPO, type Concept } from './concepts';
+import { ALIASES, CONCEPTS, DIET_CONCEPTS, LEFT_OUT, NATIONALITIES, NEAREST, NEVER_HERE, NOT_A_TYPO, type Concept } from './concepts';
 import { distance, words } from './text';
 
 export interface SearchHit {
@@ -55,6 +55,10 @@ function docOf(r: RecipeSummary): Doc {
 
 /** One thing the cook asked for; `score` is 0 when the dish does not have it. */
 interface Term {
+  /** A limit on time, calories or ingredients: no word of it is a food. */
+  measure?: boolean;
+  /** Not in the kitchen yet: matches nothing, but these dishes are closest. */
+  nearest?: string[];
   /** A diet: must hold, whatever else about the dish fits. */
   strict?: boolean;
   match: (d: Doc) => { score: number; why: string | null };
@@ -122,12 +126,25 @@ function countryTerm(country: string, q: string): Term {
 }
 
 function timeTerm(minutes: number): Term {
-  return { match: ({ recipe: r }) => (r.time.total <= minutes ? { score: 50, why: `Ready in ${r.time.total} min` } : { score: 0, why: null }) };
+  return { measure: true, match: ({ recipe: r }) => (r.time.total <= minutes ? { score: 50, why: `Ready in ${r.time.total} min` } : { score: 0, why: null }) };
 }
 
 function calorieTerm(most: number): Term {
-  return { match: ({ recipe: r }) => (r.nutrition.calories <= most ? { score: 50, why: `${r.nutrition.calories} kcal` } : { score: 0, why: null }) };
+  return { measure: true, match: ({ recipe: r }) => (r.nutrition.calories <= most ? { score: 50, why: `${r.nutrition.calories} kcal` } : { score: 0, why: null }) };
 }
+
+/** Oil, salt, pepper and water are in every kitchen, and optional is optional. */
+const NOT_COUNTED = /\b(?:oil|salt|(?:black|white) pepper|water|optional)\b/i;
+const mainIngredients = (r: RecipeSummary) => r.ingredients.flatMap((g) => g.items).filter((i) => !NOT_COUNTED.test(i.name)).length;
+
+function ingredientsTerm(most: number): Term {
+  return { measure: true, match: ({ recipe: r }) => {
+    const n = mainIngredients(r);
+    return n <= most ? { score: 50, why: `${n} ingredients, plus the basics` } : { score: 0, why: null };
+  } };
+}
+
+const NEAREST_KEYS = new Map(Object.keys(NEAREST).map((k) => [words(k).join(' '), NEAREST[k]]));
 
 const CONCEPT_KEYS = new Map<string, string>();
 for (const key of [...Object.keys(CONCEPTS), ...Object.keys(NATIONALITIES)]) CONCEPT_KEYS.set(words(key).join(' '), key);
@@ -194,7 +211,7 @@ function readNegations(tokens: string[]): { rest: string[]; leftOut: string | nu
   return { rest, leftOut, negated };
 }
 
-function read(tokens: string[], vocabulary: Set<string>): { terms: Term[]; fixes: Map<string, string> } {
+function read(tokens: string[], vocabulary: Set<string>, named: (phrase: string) => boolean): { terms: Term[]; fixes: Map<string, string> } {
   const terms: Term[] = [];
   const fixes = new Map<string, string>();
 
@@ -224,6 +241,25 @@ function read(tokens: string[], vocabulary: Set<string>): { terms: Term[]; fixes
     const glued = /^(\d+)(m|min|minute|h|hr|hour)$/.exec(a);
     if (glued) {
       terms.push(timeTerm(Number(glued[1]) * (glued[2].startsWith('h') ? 60 : 1)));
+      continue;
+    }
+    if (/^\d+$/.test(a) && b === 'ingredient') {
+      terms.push(ingredientsTerm(Number(a)));
+      i++;
+      continue;
+    }
+    const triple = lookup(CONCEPT_KEYS.get(tokens.slice(i, i + 3).join(' ')), tokens.slice(i, i + 3).join(' '));
+    if (triple && i + 2 < tokens.length) {
+      terms.push(triple);
+      i += 2;
+      continue;
+    }
+    // Two words before one, so "butter chicken" is a curry and not a roast
+    // chicken with butter under its skin.
+    const missing = [b ? `${a} ${b}` : '', a].find((k) => NEAREST_KEYS.has(k) && !named(k));
+    if (missing) {
+      terms.push({ nearest: NEAREST_KEYS.get(missing), match: () => ({ score: 0, why: null }) });
+      if (missing !== a) i++;
       continue;
     }
     if (b) {
@@ -277,7 +313,9 @@ export function searchRecipes(recipes: RecipeSummary[], query: string): SearchRe
   for (const d of all) for (const w of [...d.title, ...d.place, ...d.tags, ...d.ingredients.flatMap((i) => words(i.name.split(/[,(]/)[0]))]) if (/^[a-z]{3,}$/.test(w)) vocabulary.add(w);
   for (const key of CONCEPT_KEYS.keys()) if (!key.includes(' ')) vocabulary.add(key);
 
-  const { terms, fixes } = read(tokens, vocabulary);
+  // In a title, or for a single word anywhere at all: then it is here after all.
+  const named = (phrase: string) => all.some((d) => ` ${d.title.join(' ')} `.includes(` ${phrase} `) || (!phrase.includes(' ') && textMatch(d, phrase).score > 0));
+  const { terms, fixes } = read(tokens, vocabulary, named);
   if (fixes.size > 0) {
     // Search again as if it had been spelled right the first time.
     const corrected = query.trim().split(/\s+/).map((w) => fixes.get(words(w)[0]) ?? w).join(' ');
@@ -287,7 +325,7 @@ export function searchRecipes(recipes: RecipeSummary[], query: string): SearchRe
 
   const phrase = tokens.join(' ');
   // "air fryer" describes a dish; the words in "or, for the air fryer: oil" do not.
-  const described = CONCEPT_KEYS.has(phrase);
+  const described = CONCEPT_KEYS.has(phrase) || terms.every((t) => t.measure) || terms.some((t) => t.nearest);
   const scored = all.map((d) => {
     const fits = terms.every((t) => !t.strict || t.match(d).score > 0);
     const whole = tokens.length > 1 && !negated && !described && fits ? phraseMatch(d, phrase) : null;
@@ -301,13 +339,17 @@ export function searchRecipes(recipes: RecipeSummary[], query: string): SearchRe
       why: whole ? whole.why : [...new Set(matches.map((m) => m.why).filter(Boolean))].slice(0, 2).join(' · ') || null,
     };
   });
+  const near = terms.flatMap((t) => t.nearest ?? []);
   // Array.sort is stable, so ties keep the order the caller passed in.
   scored.sort((a, b) => b.matched - a.matched || b.score - a.score);
   const hits = scored.filter((s) => s.complete);
   return {
     hits: hits.map(({ recipe, why }) => ({ recipe, why })),
     corrected: null,
-    closest: hits.length ? [] : scored.filter((s) => s.fits && s.matched > 0).slice(0, 6).map((s) => s.recipe),
+    closest: hits.length ? [] : [
+      ...scored.filter((s) => s.fits && near.includes(s.recipe.id)).sort((a, b) => near.indexOf(a.recipe.id) - near.indexOf(b.recipe.id)),
+      ...scored.filter((s) => s.fits && s.matched > 0 && !near.includes(s.recipe.id)),
+    ].slice(0, 6).map((s) => s.recipe),
     leftOut: null,
   };
 }

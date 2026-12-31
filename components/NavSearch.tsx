@@ -6,6 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { X } from 'lucide-react';
+import { useCountMiss } from '@/hooks/useCountMiss';
 import { useRecipes } from '@/hooks/useRecipes';
 import { formatMinutes } from '@/lib/recipes/format';
 import { searchRecipes } from '@/lib/search/search';
@@ -35,6 +36,8 @@ export default function NavSearch({ iconClass }: { iconClass: string }) {
 
   const typed = query.trim();
   const result = useMemo(() => (typed ? searchRecipes(recipes, typed) : null), [recipes, typed]);
+  // "No eggs" is never kept: what someone cannot eat is their own business.
+  useCountMiss(typed, recipes.length > 0 && !!result && result.hits.length === 0 && !result.leftOut);
   const rows = useMemo(
     () => (result ? (result.hits.length ? result.hits : result.closest.map((recipe) => ({ recipe, why: null }))) : []).slice(0, SHOWN),
     [result],

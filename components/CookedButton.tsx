@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { RotateCcw, Undo2, X } from 'lucide-react';
+import { count } from '@/lib/count';
 import type { Recipe } from '@/lib/types';
 import type { ExplorerTitle } from '@/lib/passport';
 import { useLogCook, useUndoCook, type CookTier } from '@/hooks/useLogCook';
@@ -133,6 +134,7 @@ export default function CookedButton({ recipe }: { recipe: Recipe }) {
     setConfirmingRemove(false);
     try {
       const result = await logCook.mutateAsync(recipe);
+      count('cooked', recipe.id);
       setJustStamped(true);
       void fireConfetti(result.tier);
       setToast({

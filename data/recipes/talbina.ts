@@ -6,7 +6,7 @@ const recipe: RecipeInput = {
   country: 'Saudi Arabia',
   isSunnah: true,
   featuredIngredients: ['barley', 'milk', 'dates', 'honey'],
-  category: 'dessert',
+  category: 'breakfast',
   difficulty: 'Easy',
   servings: 1,
   time: { active: 10, total: 10 },
