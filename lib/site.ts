@@ -13,6 +13,9 @@ export const SITE_NAME = "Nieves's Kitchen";
 
 export const SITE_DESCRIPTION = 'Recipes from around the world, cooked at home. Every one halal.';
 
+/** Where readers write. Cloudflare Email Routing passes it on. */
+export const CONTACT_EMAIL = 'hello@nieveskitchen.com';
+
 /** Absolute URL for a site path or an already-absolute (remote) URL. */
 export function absoluteUrl(pathOrUrl: string): string {
   return /^https?:\/\//.test(pathOrUrl) ? pathOrUrl : new URL(pathOrUrl, SITE_URL).toString();

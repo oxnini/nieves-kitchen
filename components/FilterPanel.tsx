@@ -16,6 +16,7 @@ import { useRecipes } from '@/hooks/useRecipes';
 const MEAL_OPTIONS: { value: MealFilter; label: string }[] = [
   { value: 'all',     label: 'All'      },
   { value: 'main',    label: 'Mains'    },
+  { value: 'breakfast', label: 'Breakfast' },
   { value: 'dessert', label: 'Desserts' },
   { value: 'drink',   label: 'Drinks'   },
   { value: 'side',    label: 'Sides'    },

@@ -76,7 +76,7 @@ export interface Recipe {
   featuredIngredients: string[];
   /** ISO timestamp from the DB row; powers "latest from the kitchen". */
   createdAt: string;
-  category: 'main' | 'dessert' | 'drink' | 'side';
+  category: 'main' | 'breakfast' | 'dessert' | 'drink' | 'side';
   tags: string[];
   isFusion: boolean;
   inspiredBy?: string[];
@@ -206,7 +206,7 @@ export type SubCulinaryRegion =
   | 'South America (sub)'
   | 'Oceania';
 
-export type MealFilter = 'all' | 'main' | 'dessert' | 'drink' | 'side';
+export type MealFilter = 'all' | 'main' | 'breakfast' | 'dessert' | 'drink' | 'side';
 
 export type Diet = 'vegetarian' | 'vegan' | 'gluten-free' | 'dairy-free';
 
@@ -248,7 +248,7 @@ export interface DbRecipe {
   is_dairy_free: boolean;
   servings: number;
   difficulty: 'Easy' | 'Medium' | 'Hard';
-  category: 'main' | 'dessert' | 'drink' | 'side';
+  category: 'main' | 'breakfast' | 'dessert' | 'drink' | 'side';
   coordinates: { lat: number; lng: number } | null;
   is_fusion: boolean;
   /** Optional/nullable so rows from before the column existed still parse. */

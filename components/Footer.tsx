@@ -12,6 +12,8 @@ const FOOTER_LINKS = [
   { href: '/journal', label: 'Journal'           },
   { href: '/promise', label: 'The halal promise' },
   { href: '/about',   label: 'About'             },
+  { href: '/contact', label: 'Contact'           },
+  { href: '/privacy', label: 'Privacy'           },
 ] as const;
 
 /**

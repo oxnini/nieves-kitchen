@@ -13,12 +13,13 @@ npm test                 # node:test over tests/*.test.ts, against the real data
 npm run seed:recipes     # Upsert data/recipes/ into Supabase (needs SERVICE_ROLE_KEY)
 npm run recipes:check    # Offline report on data/recipes/ vs the live catalogue
 npm run recipes:copy -- <slug>  # Copy check: repeats, banned words (rules: .claude/skills/writerecipe/voice.md)
+npm run site:counts      # What visitors opened, cooked, saved, and searched for in vain (reads site_counts)
 npm run optimize-images  # Convert all PNG/JPG in public/ to WebP
 ```
 
 There is also a `lint` script (`next lint`), but no ESLint flat config is checked in and `next lint` is deprecated in this Next version, so it does nothing useful — **use `npm run typecheck` and `npm test` to validate changes**. The tests cover the pure logic in `lib/` and the editorial data (short methods, glossary, reasons), not components.
 
-CI: `.github/workflows/ci.yml` runs `npm run typecheck`, `npm test`, then `npm run build` on every PR into `main` (Node 20, `npm ci --legacy-peer-deps`). Match it locally before pushing.
+CI: `.github/workflows/ci.yml` runs `npm run typecheck`, `npm test`, then `npm run build` on every PR into `main` (Node from `.nvmrc`, `npm ci --legacy-peer-deps`). Match it locally before pushing.
 
 `husky` is wired via the `prepare` script — installs a pre-commit hook that auto-converts staged PNG/JPG → WebP for files inside `AUTO_CONVERT_DIRS` (`.husky/pre-commit`).
 
@@ -49,6 +50,8 @@ App Router structure under `app/`. The root layout uses a **parallel `@modal` sl
 | `/shopping` | `app/shopping/page.tsx` | Client — the shopping list, kept in `localStorage` (`nieves-shopping`); noindex. The navbar shows its basket only once something is on it |
 | `/about` | `app/about/page.tsx` | Server — static |
 | `/journal` | `app/journal/page.tsx` | Client — **the Cook's Journal, the live progression surface.** Thin shell: mounts `PaperTexture`, hands off to the self-fetching `JournalScroll` |
+| `/contact`, `/privacy` | `app/contact/page.tsx`, `app/privacy/page.tsx` | Server, static. **Keep `/privacy` true**: anything new the site stores or sends to someone changes that page and its date |
+| `/photos/[shape]/[file]` | `app/photos/[shape]/[file]/route.ts` | Every photo in `public/recipes/` cut to 16x9, 4x3 and 1x1 at build time, for the recipe JSON-LD (`lib/recipes/photo-shapes.ts`) |
 | `/promise` | `app/promise/page.tsx` | Server — the halal promise page |
 | `@modal/(.)recipes/[slug]` | `app/@modal/(.)recipes/[slug]/page.tsx` | Server — intercepts in-app navigation to a recipe and renders `RecipeDetail` inside `RecipeModal`. **Keep it `force-dynamic`**: a static copy turns into a 404 at its first revalidation, and clicks then load the full page |
 | `@modal/default.tsx` | — | Returns `null` so the slot collapses on direct navigation / refresh |
@@ -62,9 +65,9 @@ Navigation uses `next/link`; active state uses `usePathname()` in `components/Na
 ### Finding a recipe (spec: `docs/superpowers/specs/2026-12-23-findability-design.md`)
 
 - **Filters live in the URL and hide nothing by default.** `hooks/useUrlFilters.ts` reads and writes them with `history.replaceState`; `lib/filters-url.ts` owns the keys (`meal, protein, kcal, time, easy, diet, region, tags`). Tags combine as "and". Every choice in `FilterPanel` shows how many dishes it would leave (`countWith`), and one that would leave none is not offered.
-- **One search everywhere**: `searchRecipes()` in `lib/search/search.ts`, used by `/recipes`, the navbar (`components/NavSearch.tsx`) and the atlas. It reads intent ("quick", "no meat"), UK and US names, and typos, and says why a dish matched. Everyday words live in `lib/search/concepts.ts`; add one there with a test.
+- **One search everywhere**: `searchRecipes()` in `lib/search/search.ts`, used by `/recipes`, the navbar (`components/NavSearch.tsx`) and the atlas. It reads intent ("quick", "no meat"), UK and US names, and typos, and says why a dish matched. Everyday words live in `lib/search/concepts.ts`; add one there with a test. Iftar, suhoor, Eid, freezer and leftover rice are hand-made lists there: check them for each new recipe. `NEAREST` names dishes we do not have yet (biryani, butter chicken) and what to show as closest; they are never a match.
 - **Home** opens with `SentenceFinder` (`lib/finder.ts`; up to two moods, "vegetarian and cheap to make"; its counts must equal the `/recipes` list it links to), then `TonightsDish` (`lib/tonight.ts`, one dish per London day) and `FirstTimeShelf` (`lib/first-time.ts`, chosen by hand, also the `first-time` collection).
-- **On a recipe**: `lib/cook-next.ts` (every reason must be true), `data/glossary.ts`, `hooks/useRecipeNotes.ts` (this device only), and `data/short-method/<slug>.ts`. **A new recipe needs a short method** and a line in both index files there, or `npm test` fails. Never import `data/short-method/index.server.ts` from client code: it holds every recipe.
+- **On a recipe**: `lib/cook-next.ts` (every reason must be true), `data/glossary.ts`, `hooks/useRecipeNotes.ts` (this device only), and `data/short-method/<slug>.ts`. **A new recipe needs a short method** and a line in both index files there, plus a line in `data/cook-times.ts` (prep and cook minutes, shown above the method and given to Google), or `npm test` fails. Never import `data/short-method/index.server.ts` from client code: it holds every recipe.
 - **Shopping list**: `lib/shopping.ts` merges two lines only when they are certainly the same thing to buy; a duplicate is harmless, a wrong merge ruins dinner.
 
 ### The Cook's Journal (`/journal`) — the live progression surface
@@ -108,17 +111,21 @@ Cooked stamps are scoped to a Supabase user, but there's no login UI. Supabase e
 
 ### Data layer
 
-Three Supabase tables. `scripts/schema.sql` is the current canonical schema (recipe-detail v2 shape: grouped `ingredients`/`steps` jsonb, split `time_active`/`time_total`/`time_resting`, dietary booleans, editorial fields). The `scripts/migrations/*.sql` files are the dated, idempotent steps that got an existing DB there — apply new schema changes as a new migration file, then fold the result into `schema.sql`:
+Four Supabase tables. `scripts/schema.sql` is the current canonical schema (recipe-detail v2 shape: grouped `ingredients`/`steps` jsonb, split `time_active`/`time_total`/`time_resting`, dietary booleans, editorial fields). The `scripts/migrations/*.sql` files are the dated, idempotent steps that got an existing DB there — apply new schema changes as a new migration file, then fold the result into `schema.sql`:
 
 - `2026-05-05-rate-limit-stamps.sql` — `before insert` trigger on `passport_stamps`: max 5 stamps per (user, recipe_slug) per 24h, 10k lifetime cap per user. Anti-spam.
 - `2026-05-22-recipe-detail-v2.sql` — migrates flat ingredients/steps → grouped shape, splits time fields, adds editorial columns.
 - `2026-12-23-recipe-ratings.sql` — `recipe_ratings`, its RLS, column grants, triggers and the public read function.
+- `2026-12-31-breakfast-and-counts.sql` — the `breakfast` category, `site_counts` and `count_event()`.
 - `2026-05-31-region-check-and-image-not-null.sql` — `CHECK` constraint pinning `recipes.region` to the 11 `CulinaryRegion` values, `image_url` NOT NULL default `''`, B-tree indexes on `region` and `country`. Has a preflight that aborts if any row's region is off-whitelist.
 
 Tables:
 - `public.recipes` — anon-readable SELECT policy (`to anon, authenticated using (true)`); no write policy, so writes only happen via the service role (`seed:recipes`).
 - `public.passport_stamps` — RLS scoped to `auth.uid()` for select/insert/delete, plus the rate-limit trigger above.
 - `public.recipe_ratings` — one row per cook per recipe, only for a recipe they have stamped (RLS), and deleted with their last stamp of it. Cooks have no right to write `comment_status`; the owner approves a comment by setting it to `approved` in the Table Editor. Visitors read only through `recipe_ratings_public(slug)`, which never returns user ids.
+- `public.site_counts` — daily totals (day, name, detail, n), nothing about who. No policies: visitors only call `count_event()`, which adds one and refuses unknown recipes and anything like an email or phone number. `lib/count.ts` sends only from the live address; `hooks/useCountMiss.ts` counts searches that found nothing, never "no X" searches (allergies). Not Vercel events: the free plan has none.
+
+**Breakfast** (`lib/meals.ts`): a category of its own, and the Breakfast filter also takes mains and puddings named there.
 
 **Ratings** (spec: `docs/superpowers/specs/2026-12-23-ratings-design.md`): `RateDish` sits in the cooked slip; `lib/recipes/ratings.ts` reads the totals on the server; `shownAverage()` in `lib/ratings.ts` holds the average back until 3 ratings and feeds both the page and the JSON-LD, so Google is never told something the page does not show. Sandbox: `/dev/ratings`.
 

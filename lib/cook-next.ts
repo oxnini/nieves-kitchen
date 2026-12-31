@@ -60,7 +60,7 @@ const MAINS: readonly [RegExp, string][] = [
 const NOT_A_MAIN = /\b(stock|broth|fat|dripping|sausages?|goulash|optional|water)\b/;
 
 function mainOf(r: RecipeSummary): string | null {
-  if (r.category === 'dessert' || r.category === 'drink') return null;
+  if (r.category === 'breakfast' || r.category === 'dessert' || r.category === 'drink') return null;
   for (const group of r.ingredients) {
     for (const { name } of group.items) {
       const n = name.toLowerCase().replace(/\d+[^,]*% fat/g, '').replace(/trimmed.*$/, '');

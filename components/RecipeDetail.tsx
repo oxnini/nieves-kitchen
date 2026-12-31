@@ -18,6 +18,9 @@ import { useUnitPref } from '@/hooks/useUnitPref';
 import { useWakeLock } from '@/hooks/useWakeLock';
 import { usePageTimer } from '@/hooks/usePageTimer';
 import { useStepPointer } from '@/hooks/useStepPointer';
+import { count } from '@/lib/count';
+import { formatMinutes } from '@/lib/recipes/format';
+import { COOK_TIMES } from '@/data/cook-times';
 import { formatRemaining } from '@/lib/recipes/timer-format';
 import { useModalScrollRef } from './recipe/ModalScrollContext';
 import { convertUnit, formatAmount as formatNum } from '@/lib/units';
@@ -102,6 +105,17 @@ export default function RecipeDetail({ recipe, pantry = [], related, ratings, in
   const [expandedImage, setExpandedImage] = useState<RecipeImage | null>(null);
 
   const isFavorited = favorites.has(recipe.id);
+  const cookTimes = COOK_TIMES[recipe.id];
+
+  useEffect(() => count('recipe_open', recipe.id), [recipe.id]);
+  const startCooking = () => {
+    count('cook_start', recipe.id);
+    setMode('cook');
+  };
+  const toggleSaved = () => {
+    if (!isFavorited) count('save', recipe.id);
+    toggleFavorite(recipe.id);
+  };
   const scale = servings / recipe.servings;
 
   // Title eyebrow: where the dish comes from (country · region), plus
@@ -496,8 +510,8 @@ export default function RecipeDetail({ recipe, pantry = [], related, ratings, in
                     <HeaderActions
                       recipe={recipe}
                       isSaved={isFavorited}
-                      onToggleSaved={() => toggleFavorite(recipe.id)}
-                      onStart={() => setMode('cook')}
+                      onToggleSaved={toggleSaved}
+                      onStart={startCooking}
                       onJumpIngredients={() => jumpTo(ingredientsRef.current)}
                       recipeText={fullRecipeText}
                       inModal={inModal}
@@ -564,7 +578,7 @@ export default function RecipeDetail({ recipe, pantry = [], related, ratings, in
           {/* In cook mode the ribbon's Exit is the single way out, so we don't
               render a competing affordance there. */}
           {!isCook && (
-            <CookModeEntry onEnter={() => setMode('cook')} inModal={inModal} />
+            <CookModeEntry onEnter={startCooking} inModal={inModal} />
           )}
 
           {/* ── Cookbook Spread: Ingredients + Instructions ── */}
@@ -710,6 +724,11 @@ export default function RecipeDetail({ recipe, pantry = [], related, ratings, in
                     />
                   )}
                 </div>
+                {!isCook && cookTimes && (
+                  <p className="pt-3 text-[14px] text-brown-medium">
+                    About {formatMinutes(cookTimes.prep)} to get ready, then {formatMinutes(cookTimes.cook)} of cooking.
+                  </p>
+                )}
                 <InstructionGroupList
                   groups={steps}
                   isChecked={isChecked}

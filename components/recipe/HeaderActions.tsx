@@ -3,6 +3,7 @@
 import { ArrowDown, Check, Copy, Share } from 'lucide-react';
 import type { Recipe } from '@/lib/types';
 import { absoluteUrl } from '@/lib/site';
+import { count } from '@/lib/count';
 import { Button } from '@/components/courtyard';
 import { Ribbon } from '@/components/NavIcons';
 import CopyFallback from './CopyFallback';
@@ -40,12 +41,14 @@ export default function HeaderActions({
     if (typeof navigator.share === 'function') {
       try {
         await navigator.share({ title: recipe.name, url });
+        count('share', recipe.id);
         return;
       } catch (e) {
         // Closing the share sheet is a choice, not a failure.
         if (e instanceof DOMException && e.name === 'AbortError') return;
       }
     }
+    count('share', recipe.id);
     link.copy(url);
   }
 

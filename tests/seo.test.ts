@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { listPages, recipeDescription, recipesPageMeta, recipeTitle } from '../lib/seo';
 import { toSummary } from '../lib/recipes/summary';
 import { recipeJsonLd, breadcrumbJsonLd } from '../lib/recipes/jsonld';
+import { photoShapes } from '../lib/recipes/photo-shapes';
 import { DETAIL_ONLY } from '../lib/types';
 import { catalogue } from './catalogue';
 
@@ -56,4 +57,23 @@ test('structured data holds what Google asks of a recipe', () => {
     assert.equal(ld.image === undefined, !r.image && !r.images?.length, r.id);
     assert.equal(breadcrumbJsonLd(r, r.id).itemListElement.at(-1)!.name, r.name);
   }
+});
+
+test('Google is told who, how long, how many and what meal', () => {
+  const ld = (id: string) => recipeJsonLd(all.find((r) => r.id === id)!, id);
+  for (const r of all) {
+    const d = recipeJsonLd(r, r.id);
+    assert.deepEqual([d.author['@type'], d.author.name], ['Person', 'Nieves']);
+    assert.match(d.prepTime!, /^PT\d/); assert.match(d.cookTime!, /^PT\d/);
+    assert.match(d.recipeYield, /^\d+ servings?$/);
+  }
+  assert.equal(ld('talbina').recipeCategory, 'Breakfast');
+  assert.equal(ld('talbina').recipeYield, '1 serving');
+  assert.deepEqual(ld('talbina').image!.slice(0, 3).map((u) => new URL(u).pathname),
+    ['16x9', '4x3', '1x1'].map((s) => `/photos/${s}/talbina-hero.jpg`));
+});
+
+test('every dish photo on the site gets the three shapes', () => {
+  for (const r of all.filter((x) => x.image)) assert.equal(photoShapes(r.image).length, 3, r.image);
+  assert.deepEqual(photoShapes(''), []);
 });

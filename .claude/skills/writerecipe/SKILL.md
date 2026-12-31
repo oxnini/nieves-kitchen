@@ -187,6 +187,11 @@ only the optional fields that have something new to say: `attribution`, `headnot
   same groups and count as `steps`; keep every time, temperature, doneness cue and
   safety step, change no number) and add its line to both index files there. Edited
   the method? Edit its short lines too. `npm test` checks all of this.
+- **Prep and cook times.** Add the recipe's line to `data/cook-times.ts`: minutes to get
+  ready and minutes on the heat, read off the method (resting is separate). The page
+  shows it above the method and Google reads it. `npm test` checks it.
+- **Freezer, iftar, suhoor.** If it freezes, is made from leftover rice, or suits iftar,
+  suhoor or Eid, add its slug to the lists at the top of `lib/search/concepts.ts`.
 - **Authoring conventions**: author amounts in
   metric base weights (`g`, `ml`) + standard spoon/cup units; do NOT hand-set
   `metricAmount`/`metricUnit` (`lib/units.ts` converts). "to taste" →

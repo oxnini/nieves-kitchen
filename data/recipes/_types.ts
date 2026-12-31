@@ -37,7 +37,7 @@ export interface RecipeInput {
    * Meal type. Every `dessert`, baked or not, lands in the Sweets and bakes
    * collection; bread and other non-dessert bakes join it via the `baking` tag.
    */
-  category: 'main' | 'dessert' | 'drink' | 'side';
+  category: 'main' | 'breakfast' | 'dessert' | 'drink' | 'side';
   difficulty: 'Easy' | 'Medium' | 'Hard';
   servings: number;
   time: { active: number; total: number; resting?: number };
@@ -143,7 +143,7 @@ export interface RecipeRow {
   is_dairy_free: boolean;
   servings: number;
   difficulty: 'Easy' | 'Medium' | 'Hard';
-  category: 'main' | 'dessert' | 'drink' | 'side';
+  category: 'main' | 'breakfast' | 'dessert' | 'drink' | 'side';
   coordinates: { lat: number; lng: number } | null;
   influences: string[];
   is_sunnah: boolean;

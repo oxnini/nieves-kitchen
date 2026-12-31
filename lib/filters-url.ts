@@ -5,7 +5,7 @@ import { CULINARY_REGION_ORDER, type CulinaryRegion, type Diet, type Filters, ty
    and being sent to a friend. Defaults are left out. Anything unrecognised is
    ignored: a mangled link shows more dishes, never none. */
 
-const MEALS: readonly MealFilter[] = ['main', 'dessert', 'drink', 'side'];
+const MEALS: readonly MealFilter[] = ['main', 'breakfast', 'dessert', 'drink', 'side'];
 const KEYS = ['meal', 'protein', 'kcal', 'time', 'easy', 'diet', 'region', 'tags'] as const;
 
 /** The parts of URLSearchParams both it and Next's read-only version have. */

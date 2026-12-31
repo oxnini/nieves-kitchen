@@ -15,7 +15,3 @@ If you've found a security issue in Nieves' Kitchen, please report it privately 
 In scope: the production app at the live domain (TBD) and the source code in this repository.
 
 Out of scope: third-party services we depend on (Supabase, Vercel, Next.js, npm packages — please report those upstream), and local development environments.
-
-## Out of scope / known issues
-
-- We're aware of a transitive `d3-color` ReDoS via `react-simple-maps`; it's tracked but not exploitable in this app since no user input flows into color parsing.

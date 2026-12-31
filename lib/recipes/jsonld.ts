@@ -2,6 +2,9 @@ import type { Recipe } from '@/lib/types';
 import { shownAverage, type RecipeRatings } from '@/lib/ratings';
 import { formatAmount } from '@/lib/units';
 import { tagLabel } from '@/lib/filters';
+import { isBreakfast } from '@/lib/meals';
+import { COOK_TIMES } from '@/data/cook-times';
+import { photoShapes } from '@/lib/recipes/photo-shapes';
 import { SITE_NAME, SITE_URL, absoluteUrl } from '@/lib/site';
 
 /**
@@ -24,6 +27,7 @@ function isoDuration(minutes: number): string {
 
 const CATEGORY: Record<Recipe['category'], string> = {
   main: 'Main course',
+  breakfast: 'Breakfast',
   side: 'Side dish',
   dessert: 'Dessert',
   drink: 'Drink',
@@ -55,7 +59,9 @@ export function recipeJsonLd(recipe: Recipe, slug: string, ratings?: RecipeRatin
     : toSteps(recipe.instructions.flatMap((g) => g.items));
 
   const { calories, protein, carbs, fat } = recipe.nutrition;
-  const images = [recipe.image, ...(recipe.images ?? []).map((i) => i.url)].filter(Boolean).map(absoluteUrl);
+  // Google asks for the dish in three shapes, and picks the one that fits.
+  const images = [...photoShapes(recipe.image), ...(recipe.images ?? []).map((i) => i.url)].filter(Boolean).map(absoluteUrl);
+  const times = COOK_TIMES[slug];
 
   return {
     '@context': 'https://schema.org',
@@ -64,11 +70,15 @@ export function recipeJsonLd(recipe: Recipe, slug: string, ratings?: RecipeRatin
     description: plain(recipe.description || recipe.quote),
     image: images.length ? images : undefined,
     url: `${SITE_URL}/recipes/${slug}`,
-    author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+    author: { '@type': 'Person', name: 'Nieves', url: `${SITE_URL}/about` },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
     datePublished: recipe.createdAt,
+    prepTime: times ? isoDuration(times.prep) : undefined,
+    cookTime: times ? isoDuration(times.cook) : undefined,
     totalTime: recipe.time.total ? isoDuration(recipe.time.total) : undefined,
-    recipeYield: recipe.yieldText?.trim() || `${recipe.servings} servings`,
-    recipeCategory: CATEGORY[recipe.category],
+    // A plain number: the calories below are for one of these.
+    recipeYield: `${recipe.servings} ${recipe.servings === 1 ? 'serving' : 'servings'}`,
+    recipeCategory: isBreakfast(recipe) ? CATEGORY.breakfast : CATEGORY[recipe.category],
     recipeCuisine: recipe.country ?? undefined,
     keywords: recipe.tags.map(tagLabel).join(', ') || undefined,
     suitableForDiet: diets,

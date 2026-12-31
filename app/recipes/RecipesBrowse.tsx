@@ -13,6 +13,7 @@ const FilterPanel = dynamic(() => import('@/components/FilterPanel'), {
   ssr: false,
   loading: () => null,
 });
+import { useCountMiss } from '@/hooks/useCountMiss';
 import { useFavorites } from '@/hooks/useFavorites';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { useCookedRecipeSlugs } from '@/hooks/useCookedRecipeSlugs';
@@ -42,6 +43,7 @@ const SORT_LABELS: Record<SortOption, string> = {
 
 const MEAL_LABELS: Record<Exclude<MealFilter, 'all'>, string> = {
   main:    'Mains',
+  breakfast: 'Breakfast',
   dessert: 'Desserts',
   drink:   'Drinks',
   side:    'Sides',
@@ -187,6 +189,7 @@ function RecipesPageInner() {
 
   /* ── Search → country → collection → filters → sort ── */
   const search = useMemo(() => searchRecipes(recipes, searchQuery), [recipes, searchQuery]);
+  useCountMiss(searchQuery, recipes.length > 0 && hasSearch && search.hits.length === 0 && !search.leftOut);
   const why = useMemo(() => new Map(search.hits.map(h => [h.recipe.id, h.why])), [search]);
   const searched = useMemo(() => {
     const found = search.hits.map(h => h.recipe);
