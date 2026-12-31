@@ -11,6 +11,7 @@ import { useRecipes } from '@/hooks/useRecipes';
 import { formatMinutes } from '@/lib/recipes/format';
 import { searchRecipes } from '@/lib/search/search';
 import { SearchLoupe } from './NavIcons';
+import RamadanSearchLink from './RamadanSearchLink';
 
 /** What to offer before anything is typed. Each is a real search. */
 const STARTERS = ['Quick', 'No meat', 'Spicy', 'Comforting', 'Breakfast', 'Something sweet'];
@@ -177,6 +178,8 @@ export default function NavSearch({ iconClass }: { iconClass: string }) {
                     ? `Search can’t leave out “${result.leftOut}” yet. Please check each recipe’s ingredients.`
                     : `Nothing for “${typed}” yet. Try an ingredient or a country.`}
         </p>
+
+        <RamadanSearchLink query={typed} onClick={close} />
 
         <ul id={listId} role="listbox" aria-label="Recipes" className="mt-1">
           {rows.map(({ recipe, why }, i) => (

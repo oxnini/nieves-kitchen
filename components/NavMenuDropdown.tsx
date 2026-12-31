@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BadgeCheck, Home, Map, BookOpen, NotebookPen, Info, ShoppingBasket, Wheat } from 'lucide-react';
+import { BadgeCheck, Home, Map, Moon, BookOpen, NotebookPen, Info, ShoppingBasket, Wheat } from 'lucide-react';
 
 import { useFavorites } from '@/hooks/useFavorites';
 import { Ribbon } from './NavIcons';
@@ -14,6 +14,7 @@ import { Ribbon } from './NavIcons';
 const LINKS = [
   { href: '/',          label: 'Home',      icon: Home       },
   { href: '/recipes',   label: 'Recipes',   icon: BookOpen   },
+  { href: '/ramadan',   label: 'Ramadan',   icon: Moon       }, // in season only
   { href: '/atlas',     label: 'Atlas',     icon: Map        },
   { href: '/pantry',    label: 'Pantry',    icon: Wheat      },
   { href: '/journal',   label: 'Journal',   icon: NotebookPen },
@@ -26,11 +27,13 @@ const LINKS = [
 interface Props {
   open: boolean;
   onClose: () => void;
+  /** Show the seasonal Ramadan row. */
+  ramadan: boolean;
   /** The trigger button — used to ignore its own clicks for outside-click detection and to return focus on close. */
   triggerRef: React.RefObject<HTMLElement | null>;
 }
 
-export default function NavMenuDropdown({ open, onClose, triggerRef }: Props) {
+export default function NavMenuDropdown({ open, onClose, ramadan, triggerRef }: Props) {
   const pathname = usePathname();
   const [favorites] = useFavorites();
   const favCount = favorites.size;
@@ -116,7 +119,7 @@ export default function NavMenuDropdown({ open, onClose, triggerRef }: Props) {
       }`}
     >
       <ul>
-        {LINKS.map(({ href, label, icon: Icon }, i) => {
+        {LINKS.filter((l) => ramadan || l.href !== '/ramadan').map(({ href, label, icon: Icon }, i) => {
           const isActive = href === '/' ? pathname === '/' : pathname.startsWith(href);
           return (
             <li key={href}>

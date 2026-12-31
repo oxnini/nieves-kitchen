@@ -13,6 +13,7 @@ const FilterPanel = dynamic(() => import('@/components/FilterPanel'), {
   ssr: false,
   loading: () => null,
 });
+import RamadanSearchLink from '@/components/RamadanSearchLink';
 import { useCountMiss } from '@/hooks/useCountMiss';
 import { useFavorites } from '@/hooks/useFavorites';
 import { useIsMobile } from '@/hooks/useIsMobile';
@@ -412,6 +413,8 @@ function RecipesPageInner() {
           ))}
         </div>
       )}
+
+      <RamadanSearchLink query={searchQuery} className="mt-4" />
 
       {search.corrected && search.hits.length > 0 && (
         <p className="mt-5 text-[15px] text-brown-dark" role="status">
