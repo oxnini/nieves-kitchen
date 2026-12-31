@@ -32,8 +32,8 @@ export default function RamadanPage() {
       </CatalogueBoundary>
       {/* Last on purpose, like the Sunnah collection everywhere else. */}
       <section id="prophets-table" aria-labelledby="prophets-table-heading" className="scroll-mt-[calc(var(--nav-h)+1rem)] pt-12 sm:pt-16 md:grid md:grid-cols-12 md:gap-10">
-        <h2 id="prophets-table-heading" className="md:col-span-4 font-heading font-normal text-[clamp(2rem,3.4vw,2.8rem)] leading-tight text-brown-dark text-balance">
-          From the Prophet’s ﷺ table
+        <h2 id="prophets-table-heading" className="md:col-span-4 font-heading font-normal text-[clamp(2rem,3.4vw,2.8rem)] leading-[1.4] text-brown-dark">
+          From the Prophet’s&nbsp;ﷺ table
         </h2>
         <div className="mt-6 border-t border-brown-dark pt-5 font-body text-base sm:text-lg leading-relaxed text-brown-dark md:col-span-8 md:mt-2">
           <p className="max-w-[60ch]">
