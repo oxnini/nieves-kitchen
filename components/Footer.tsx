@@ -9,6 +9,7 @@ const FOOTER_LINKS = [
   { href: '/recipes', label: 'Recipes'           },
   { href: '/atlas',   label: 'Atlas'             },
   { href: '/pantry',  label: 'Pantry'            },
+  { href: '/ramadan', label: 'Ramadan'           },
   { href: '/journal', label: 'Journal'           },
   { href: '/promise', label: 'The halal promise' },
   { href: '/about',   label: 'About'             },

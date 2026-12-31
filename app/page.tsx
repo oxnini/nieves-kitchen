@@ -1,6 +1,7 @@
 import PaintedHero from '@/components/home/PaintedHero';
 import SentenceFinder from '@/components/home/SentenceFinder';
 import TonightsDish from '@/components/home/TonightsDish';
+import RamadanLink from '@/components/home/RamadanLink';
 import CookSomethingNew from '@/components/home/CookSomethingNew';
 import FirstTimeShelf from '@/components/home/FirstTimeShelf';
 import WaysIn from '@/components/home/WaysIn';
@@ -41,6 +42,7 @@ export default function HomePage() {
       <CatalogueBoundary>
         <SentenceFinder builtAt={builtAt} />
         <TonightsDish builtAt={builtAt} />
+        <RamadanLink builtAt={builtAt} />
         <CookSomethingNew />
         <FirstTimeShelf />
         <div className="mx-auto max-w-[1160px] px-4 sm:px-10"><RuleDiamond /></div>
