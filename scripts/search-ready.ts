@@ -1,6 +1,7 @@
 // npm run recipes:search -- <slug>   is this recipe ready to be found?
 // npm run recipes:search             one line per recipe, a report only
 import { QUESTIONS } from '../data/questions';
+import { WAITING } from '../data/questions-waiting';
 import { cookNext, COOK_NEXT } from '../lib/cook-next';
 import { recipeDescription, recipeTitle, TITLE_MAX } from '../lib/seo';
 import { catalogue } from '../tests/catalogue';
@@ -16,7 +17,7 @@ for (const r of all.filter((x) => !wanted.length || wanted.includes(x.id))) {
   const todo = [
     title.length > TITLE_MAX && `title is ${title.length} characters, over ${TITLE_MAX}: shorten it in data/search-names.ts`,
     !r.image && 'no photo of our own yet',
-    !questions.length && 'no questions answered (data/questions.ts)',
+    !(r.id in QUESTIONS) && 'no questions answered (data/questions.ts)',
     !COOK_NEXT[r.id] && 'no hand-written links to other dishes (lib/cook-next.ts)',
     from.length < 2 && `only ${from.length} dish links here (lib/cook-next.ts)`,
   ].filter(Boolean);
@@ -25,4 +26,9 @@ for (const r of all.filter((x) => !wanted.length || wanted.includes(x.id))) {
   console.log(`    Google title: ${title}\n    Google text:  ${recipeDescription(r)}\n    Linked from:  ${from.join(', ') || 'nowhere'}`);
   for (const { q } of questions) console.log(`    Answers:      ${q}`);
   for (const t of todo) console.log(`    To do:        ${t}`);
+}
+
+if (!wanted.length) {
+  console.log(`\nQuestions done: ${Object.keys(QUESTIONS).length} of ${all.length}. Still to do, in order:`);
+  WAITING.filter((b) => b.slugs.length).forEach((b, i) => console.log(`  ${i + 1}. ${b.batch}: ${b.slugs.join(', ')}`));
 }
