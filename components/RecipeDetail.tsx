@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import type { Ingredient, Recipe, RecipeImage } from '@/lib/types';
 import type { PantryPlate } from '@/data/pantry';
+import type { RecipeQuestion } from '@/data/questions';
 import type { Related } from '@/lib/recipes/related';
 import { Eyebrow } from '@/components/courtyard';
 import { useFavorites } from '@/hooks/useFavorites';
@@ -35,6 +36,7 @@ import PantryLinks from './recipe/PantryLinks';
 import IngredientGroupList from './recipe/IngredientGroupList';
 import InstructionGroupList from './recipe/InstructionGroupList';
 import SupplementarySections from './recipe/SupplementarySections';
+import RecipeQuestions from './recipe/RecipeQuestions';
 import RecipeNotes from './recipe/RecipeNotes';
 import MyNotes from './recipe/MyNotes';
 import CookNext from './recipe/CookNext';
@@ -90,12 +92,14 @@ interface RecipeDetailProps {
   related?: Related;
   /** What cooks thought of it, read on the server (`getRatings`). */
   ratings?: RecipeRatings | null;
+  /** What people ask about the dish, answered (data/questions.ts). */
+  questions?: RecipeQuestion[];
   inModal?: boolean;
   /** For dev routes: force a starting mode. Defaults to 'read'. */
   initialMode?: 'read' | 'cook';
 }
 
-export default function RecipeDetail({ recipe, pantry = [], related, ratings, inModal = false, initialMode = 'read' }: RecipeDetailProps) {
+export default function RecipeDetail({ recipe, pantry = [], related, ratings, questions = [], inModal = false, initialMode = 'read' }: RecipeDetailProps) {
   const [servings, setServings] = useState(() =>
     Math.min(MAX_SERVINGS, Math.max(MIN_SERVINGS, recipe.servings)),
   );
@@ -777,6 +781,8 @@ export default function RecipeDetail({ recipe, pantry = [], related, ratings, in
               </motion.div>
             )}
           </AnimatePresence>
+
+          {!isCook && <RecipeQuestions items={questions} />}
 
           {/* ── I Cooked This (read-mode only) ── */}
           {!isCook && (

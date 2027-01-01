@@ -59,6 +59,7 @@ Each field has one job. A fact goes in the one field where the reader needs it, 
 | `variations` | A different dinner from the same recipe |
 | `equipment` | Only a special tool, with an everyday stand-in |
 | `storage` | How long, and how to reheat |
+| questions (`data/questions.ts`) | What people search about the dish, answered in the first sentence (`searchready`) |
 
 **There are no word limits.** Limits made us squash variations into shorthand and cut things Nieves had put in on
 purpose. Cut something only if it is already said elsewhere on the page, or is padding.

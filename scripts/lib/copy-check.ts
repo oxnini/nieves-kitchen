@@ -1,6 +1,7 @@
 // The countable half of the recipe copy rules (.claude/skills/writerecipe/voice.md).
 // There are no word limits: they made us squash variations into shorthand and cut details Nieves wanted.
 // Judgement (is it charming, is it true) stays with the writer.
+import type { RecipeQuestion } from '../../data/questions';
 import type { RecipeInput } from '../../data/recipes/_types';
 
 export interface CopyIssue {
@@ -51,6 +52,10 @@ export function repeats(lines: Line[]): CopyIssue[] {
       // the equipment line describes. That is the method, not padding.
       const inMethod = (where: string) => /^(?:step|equipment)/.test(where);
       if (inMethod(a.where) && inMethod(b.where)) continue;
+      // An answer is read on its own, by someone who came from a search, so it may give the
+      // method's times again. A tip or note that says the same thing is the one to cut.
+      const isAnswer = (where: string) => where.startsWith('question');
+      if ((isAnswer(a.where) && inMethod(b.where)) || (inMethod(a.where) && isAnswer(b.where))) continue;
       const shared = [...a.k].filter((w) => b.k.has(w)).length;
       if (shared >= 4 && shared / Math.min(a.k.size, b.k.size) >= 0.5) {
         out.push({ rule: 'repeat', where: `${a.where} + ${b.where}`, detail: `"${a.s}" / "${b.s}"` });
@@ -60,7 +65,7 @@ export function repeats(lines: Line[]): CopyIssue[] {
   return out;
 }
 
-export function checkCopy(r: RecipeInput): CopyIssue[] {
+export function checkCopy(r: RecipeInput, questions: RecipeQuestion[] = []): CopyIssue[] {
   const issues: CopyIssue[] = [];
   const lines: Line[] = [];
   const add = (where: string, text: string | undefined) => {
@@ -78,6 +83,7 @@ export function checkCopy(r: RecipeInput): CopyIssue[] {
   list('note', r.notes);
   list('variation', r.variations);
   add('storage', r.storage);
+  questions.forEach(({ a }, i) => add(`question ${i + 1}`, a));
 
   for (const { where, text } of lines) {
     for (const m of text.matchAll(BANNED_RE)) issues.push({ rule: 'word', where, detail: `"${m[0]}"` });

@@ -12,6 +12,8 @@
     "seed:recipes": "tsx scripts/seed-recipes.ts",
     "recipes:check": "tsx scripts/seed-recipes.ts --check",
     "recipes:copy": "tsx scripts/check-recipe-copy.ts",
+    "recipes:asked": "tsx scripts/asked.ts",
+    "recipes:search": "tsx scripts/search-ready.ts",
     "recipes:verify": "tsx scripts/seed-recipes.ts --check --require-stamps",
     "optimize-images": "bash scripts/optimize-images.sh",
     "prepare": "husky",
