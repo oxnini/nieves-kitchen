@@ -110,7 +110,7 @@ export const QUESTIONS: Record<string, RecipeQuestion[]> = {
     },
     {
       q: 'Is lángos halal?',
-      a: "This one is: the dough is flour, yeast and milk, and it's fried in sunflower oil. If you're buying it from a stall, ask what it's fried in, because lard is traditional. If you want cheese on top, check that too, since some is made with animal rennet.",
+      a: "This one is: the dough is flour, yeast and milk, and it's fried in sunflower oil. If you're buying it from a stall, ask what it's fried in. It's mostly vegetable oil now, but it used to be lard. If you want cheese on top, check that too, since some is made with animal rennet.",
     },
   ],
   'slovak-beef-goulash': [
