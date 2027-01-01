@@ -28,7 +28,10 @@ export const COOK_NEXT: Record<string, { slug: string; reason: string }[]> = {
   'tomato-egg-stir-fry': [{ slug: 'egg-fried-rice', reason: 'For any rice left in the fridge.' }],
   'honey-soy-salmon': [{ slug: 'salmon-rice-bowl', reason: 'Made for a leftover fillet of this.' }],
   'salmon-rice-bowl': [{ slug: 'honey-soy-salmon', reason: 'Cook one extra fillet for this bowl.' }],
-  'slovak-beef-goulash': [{ slug: 'zemiakove-placky', reason: 'Crisp potato pancakes to ladle it over.' }],
+  'slovak-beef-goulash': [
+    { slug: 'zemiakove-placky', reason: 'Crisp potato pancakes to ladle it over.' },
+    { slug: 'harissa-beef-tagine', reason: 'Another slow beef pot, with green olives.' },
+  ],
   'zemiakove-placky': [
     { slug: 'slovak-beef-goulash', reason: 'The stew to ladle over the top.' },
     { slug: 'slovak-langos', reason: 'Also Slovak and garlicky, this time a fried dough.' },
@@ -94,7 +97,10 @@ export const COOK_NEXT: Record<string, { slug: string; reason: string }[]> = {
   'brown-butter-brownies': [{ slug: 'chewy-chocolate-chip-cookies', reason: 'Dark chocolate again, in a chewy cookie.' }],
   'banana-bread': [{ slug: 'lemon-loaf', reason: 'Another loaf to slice, sharp with lemon.' }],
   'lemon-loaf': [{ slug: 'banana-bread', reason: 'Another loaf to slice, with brown butter.' }],
-  'harissa-beef-tagine': [{ slug: 'harissa-chicken-cutlets-sweet-potatoes', reason: 'The same jar of harissa, ready in an hour.' }],
+  'harissa-beef-tagine': [
+    { slug: 'harissa-chicken-cutlets-sweet-potatoes', reason: 'The same jar of harissa, ready in an hour.' },
+    { slug: 'slovak-beef-goulash', reason: 'Another slow beef pot, thick with onions.' },
+  ],
   'harissa-chicken-cutlets-sweet-potatoes': [{ slug: 'harissa-beef-tagine', reason: 'The same jar of harissa, cooked slowly.' }],
   'prawn-summer-rolls': [{ slug: 'yam-talay', reason: 'Prawns and fresh herbs again, in a sharp salad.' }],
   'yam-talay': [{ slug: 'prawn-summer-rolls', reason: 'Prawns and fresh herbs again, in rice paper.' }],
@@ -108,12 +114,17 @@ export const COOK_NEXT: Record<string, { slug: string; reason: string }[]> = {
     { slug: 'beef-cottage-pie', reason: 'Beef mince again, under potato.' },
   ],
   'halal-full-english': [{ slug: 'shakshuka', reason: 'Eggs for breakfast again, all in one pan.' }],
+  'french-toast': [{ slug: 'talbina', reason: 'Another warm breakfast, ready in 10 minutes.' }],
   talbina: [
     { slug: 'congee', reason: 'Another warm bowl, made with leftover rice.' },
     { slug: 'french-toast', reason: 'Another breakfast, when there is more time.' },
   ],
   'smash-beef-tacos': [{ slug: 'korean-smash-burger', reason: 'The same smashed beef, in a bun.' }],
-  'spanish-tortilla': [{ slug: 'gambas-al-ajillo', reason: 'Another one from Spain, heavy on the garlic.' }],
+  'spanish-tortilla': [
+    { slug: 'gambas-al-ajillo', reason: 'Another one from Spain, heavy on the garlic.' },
+    { slug: 'potato-corn-soup-grilled-cheese', reason: 'Potatoes and onions again, as a warming soup.' },
+  ],
+  'potato-corn-soup-grilled-cheese': [{ slug: 'spanish-tortilla', reason: 'Potatoes and onions again, this time with eggs.' }],
   'golden-tofu-soba-bowl': [{ slug: 'salmon-rice-bowl', reason: 'Another bowl, with salmon and warm rice.' }],
 };
 
