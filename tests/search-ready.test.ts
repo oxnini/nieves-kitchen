@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { QUESTIONS } from '../data/questions';
+import { WAITING } from '../data/questions-waiting';
 import { SEARCH_NAMES } from '../data/search-names';
 import { cookNext } from '../lib/cook-next';
 import { recipeTitle, TITLE_MAX } from '../lib/seo';
@@ -52,4 +53,15 @@ test('questions belong to a real dish, read as questions, and follow the house r
       for (const [, to] of a.matchAll(/\]\(\/recipes\/([^)]+)\)/g)) assert.ok(byId.has(to), `${q} -> ${to}`);
     }
   }
+});
+
+test('every recipe has had its questions looked at, or is on the list still to do', () => {
+  const waiting = WAITING.flatMap((b) => b.slugs);
+  assert.equal(new Set(waiting).size, waiting.length, 'a dish is listed twice');
+  for (const s of waiting) {
+    assert.ok(byId.has(s), s);
+    assert.ok(!(s in QUESTIONS), `${s} is done: take it off data/questions-waiting.ts`);
+  }
+  for (const r of all)
+    assert.ok(r.id in QUESTIONS || waiting.includes(r.id), `${r.id}: run the searchready skill and add it to data/questions.ts`);
 });

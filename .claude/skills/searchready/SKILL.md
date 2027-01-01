@@ -64,7 +64,8 @@ repeat a time or temperature from the method, because its reader came from a sea
 - **Answer:** the first sentence answers it alone, with the number in it ("Yes, if you dry it first."). Then why, or
   what she does. Two to four sentences, 30 to 70 words.
 - Anything with "I" comes from her. Anything she hasn't tried says so or is left out.
-- Food safety comes from the Food Standards Agency or the NHS, never a blog. Halal as in `voice.md`, no rulings.
+- Food safety comes from the Food Standards Agency or the NHS, never a blog. If Nieves does it differently, give the
+  advice as the advice and hers as hers, and never print hers as the rule. Halal as in `voice.md`, no rulings.
 - Link to another dish only when it really helps: `[congee](/recipes/congee)`.
 
 **Name.** What would someone type who doesn't know the dish? Add an English name for a foreign one, and make sure
@@ -90,8 +91,13 @@ Look again with `sitecheck` after four weeks. Sooner says nothing.
 
 ## Which older recipe next
 
-Best first: pages at position 5 to 20 for a question, then dishes few big sites cover well (Slovak, Uyghur, the
-halal version of a dish), then the rest. A page past 30 for a famous dish name is not won by editing it.
+`/searchready next` means the first batch in `data/questions-waiting.ts` (`npm run recipes:search` prints what is
+left). Do the whole batch in one go and send **one** message: for each dish the Google name, the questions and answers,
+the tips that move, and any question only Nieves can answer. After the yes, publish, take the dishes off the list, and
+say which batch is next. Nothing worth answering for a dish? Give it `[]` in `data/questions.ts`, and say so.
+
+Move a dish up if `sitecheck` shows it at position 5 to 20 for a question. A page past 30 for a famous dish name is
+not won by editing it.
 
 ## What does not help, so don't do it
 
