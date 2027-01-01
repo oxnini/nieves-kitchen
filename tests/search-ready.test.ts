@@ -4,6 +4,7 @@ import { QUESTIONS } from '../data/questions';
 import { WAITING } from '../data/questions-waiting';
 import { SEARCH_NAMES } from '../data/search-names';
 import { cookNext } from '../lib/cook-next';
+import { isBreakfast } from '../lib/meals';
 import { recipeTitle, TITLE_MAX } from '../lib/seo';
 import { catalogue } from './catalogue';
 
@@ -31,7 +32,8 @@ test('a search name promises nothing the recipe does not say', () => {
   for (const [slug, name] of Object.entries(SEARCH_NAMES)) {
     const r = byId.get(slug);
     assert.ok(r, slug);
-    const page = JSON.stringify(r).toLowerCase();
+    // The Breakfast filter is the site saying it too.
+    const page = JSON.stringify(r).toLowerCase() + (isBreakfast(r) ? ' breakfast' : '');
     for (const w of name.toLowerCase().match(/[\p{L}-]{4,}/gu) ?? [])
       assert.ok(w === 'without' || page.includes(w.replace(/e?s$/, '')), `${slug}: "${w}"`);
   }

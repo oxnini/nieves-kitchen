@@ -1,6 +1,6 @@
 ---
 name: searchready
-description: Use when a cooked dish or an existing recipe page on nieves-kitchen should be found in Google or by AI assistants, or when deciding which questions, tips, name or links a recipe page needs. Triggered by `/searchready <dish>`, "what do people ask about X", "optimise this recipe for Google", "answer questions on the page", "why doesn't this recipe rank". Also a step inside `writerecipe` and `addcooked`.
+description: Use when a cooked dish or an existing recipe page on nieves-kitchen should be found in Google or by AI assistants, or when deciding which questions, tips, name or links a recipe page needs. Triggered by `/searchready <dish>`, "what do people ask about X", "optimise this recipe for Google", "answer questions on the page", "why doesn't this recipe rank". Also a step inside `writerecipe`.
 ---
 
 # searchready
@@ -87,7 +87,7 @@ two others pointing to it.
    it, point to where each of its details now lives. Anything with no new home goes back before you publish. An empty
    list is the normal result.
 4. Show Nieves the questions and answers in full, which tips moved, which lines are from a source and not from
-   cooking, and the Google name. Wait for a yes. Coming from `writerecipe` or `addcooked`, this is part of their one
+   cooking, and the Google name. Wait for a yes. Coming from `writerecipe`, this is part of their one
    message.
 5. After the yes: code goes live with the push; a changed recipe file also needs `npm run seed:recipes`.
 6. Offer to ask Google to read the page again: Search Console, URL inspection, Request indexing.

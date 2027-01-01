@@ -6,7 +6,6 @@
 // means we looked, and there was nothing worth answering). New recipes never
 // join: `npm test` fails until they have an entry. Scripts and tests only.
 export const WAITING: { batch: string; slugs: string[] }[] = [
-  { batch: 'Halal versions people look for', slugs: ['halal-full-english', 'beef-doner', 'chicken-katsu', 'korean-smash-burger', 'classic-lasagna', 'sunday-roast-chicken'] },
   { batch: 'Our own twists', slugs: ['dumpling-lasagna', 'smash-beef-tacos', 'salmon-rice-bowl', 'golden-tofu-soba-bowl', 'kimchi-fried-rice', 'chinese-prawn-spaghetti'] },
   { batch: 'Noodles and the wok', slugs: ['beef-udon-noodles', 'beef-chow-mein', 'beef-and-broccoli', 'crispy-chili-beef', 'kung-pao-chicken', 'tomato-egg-stir-fry', 'cumin-lamb'] },
   { batch: 'Chicken', slugs: ['air-fryer-gochujang-chicken', 'gochujang-fried-chicken', 'hainanese-chicken-rice', 'honey-garlic-chicken-stir-fry', 'chicken-gyros', 'harissa-chicken-cutlets-sweet-potatoes', 'thai-green-curry'] },
