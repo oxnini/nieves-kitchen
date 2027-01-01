@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 import localFont from 'next/font/local';
-import { Analytics } from '@vercel/analytics/next';
+import VisitCounts from '@/components/VisitCounts';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -104,9 +104,8 @@ export default function RootLayout({
           <Footer />
           {modal}
         </Providers>
-        {/* Anonymous visit counts: no cookies, nothing kept on the device. Only
-            on Vercel, which serves the script. */}
-        {process.env.VERCEL ? <Analytics /> : null}
+        {/* Only on Vercel, which serves the script. */}
+        {process.env.VERCEL ? <VisitCounts /> : null}
       </body>
     </html>
   );
