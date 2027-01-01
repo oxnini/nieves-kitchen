@@ -87,6 +87,10 @@ export default function AboutPage() {
             The map is there because that&apos;s how I think about food: through places, memories, and
             flavours I&apos;ve picked up along the way. This collection is always growing, so keep coming back.
           </p>
+          <p className="mb-6">
+            Some of the photos here are edited with AI, mostly for better light and a tidier background. A few were
+            made with AI to show the dish as I cook it.
+          </p>
         </div>
 
         {/* Full story dropdown */}
