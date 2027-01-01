@@ -34,7 +34,7 @@ export const QUESTIONS: Record<string, RecipeQuestion[]> = {
     },
     {
       q: 'Is leftover rice safe to fry?',
-      a: 'Yes, if it went into the fridge within an hour of cooking and you fry it within a day, until it is steaming hot all the way through. Rice should only be reheated once, and this is that once.',
+      a: "Yes, if you cool it quickly. Get it into the fridge within an hour of cooking, and fry it until it's steaming hot all the way through. The UK advice is to use it within a day. I've fried mine after two days in the fridge, but sooner is better.",
     },
   ],
   'hot-honey-halloumi': [
