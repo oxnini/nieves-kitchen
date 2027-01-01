@@ -117,7 +117,6 @@ const recipe: RecipeInput = {
   ],
 
   tips: [
-    'Cook or freeze them within about 30 minutes of folding, so the wrappers don\'t go soggy.',
     'Buy the wrappers from a Chinese supermarket. They\'re cheap and come in generous packs, so the only real work is the filling and the folding.',
     'Don\'t overfill. A heaped tablespoon is the most they\'ll take. Any fuller and they\'re harder to seal and more likely to split.',
   ],

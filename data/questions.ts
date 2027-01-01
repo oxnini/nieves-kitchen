@@ -70,11 +70,15 @@ export const QUESTIONS: Record<string, RecipeQuestion[]> = {
     },
     {
       q: 'Can you prepare schnitzel in advance?',
-      a: "Only partly. You can pound the chicken and make the potato salad the day before, and keep both in the fridge. Leave the flour, egg and crumbs until the oil is hot, because a coated schnitzel that sits around won't puff.",
+      a: "Yes. We've breaded them in advance and it works well. The crust doesn't puff up in the same way, but it still tastes great. Keep them in the fridge until you fry. If you want the puff, leave the flour, egg and crumbs until the oil is hot.",
+    },
+    {
+      q: 'Can you use panko for schnitzel?',
+      a: 'Yes, we use it a lot of the time. Panko gives you a spikier, crunchier crust that stays flatter, while fine breadcrumbs make the thin, airy shell that puffs. Coat and fry it in the same way.',
     },
     {
       q: 'What is the difference between schnitzel and katsu?',
-      a: 'Mostly the crumbs and what comes with them. This schnitzel has fine breadcrumbs that puff into a thin, airy shell, with lemon and potato salad. Katsu has panko, which is spikier and crunchier, and I serve [my chicken katsu](/recipes/chicken-katsu) with rice and curry sauce.',
+      a: 'Mostly what comes with them. Katsu is always in panko, and I serve [my chicken katsu](/recipes/chicken-katsu) with rice and curry sauce. Schnitzel is classically in fine breadcrumbs, and this one comes with lemon and a cold potato salad.',
     },
   ],
   'zemiakove-placky': [
@@ -88,7 +92,7 @@ export const QUESTIONS: Record<string, RecipeQuestion[]> = {
     },
     {
       q: 'How do you stop grated potato going grey?',
-      a: "Work quickly, and fry the batter as soon as it's mixed. Grated potato goes grey when it meets the air. It's harmless, and you won't notice it once they're fried, but the batter also gets watery as it sits, so don't make it ahead.",
+      a: "Don't leave it sitting out. Grated potato goes grey when it meets the air, so squeeze it, mix it and fry it straight away. A bit of grey is harmless, and you won't notice it once they're fried. Green is different: if a potato is green before you grate it, cut those parts away.",
     },
     {
       q: 'Are potato pancakes the same as latkes?',
@@ -106,7 +110,7 @@ export const QUESTIONS: Record<string, RecipeQuestion[]> = {
     },
     {
       q: 'Can you make lángos in the air fryer?',
-      a: "Yes, but it won't taste fried. Shape it the same way, brush both sides with oil and cook it at 200°C for 6 to 8 minutes, until golden. Brush on the garlic water while it's hot.",
+      a: "Other cooks do, but it won't taste fried. Shape it the same way, brush both sides with oil and cook it at 200°C for 6 to 8 minutes, until golden. Brush on the garlic water while it's hot.",
     },
     {
       q: 'Is lángos halal?',
@@ -157,6 +161,10 @@ export const QUESTIONS: Record<string, RecipeQuestion[]> = {
     {
       q: 'Why is my dumpling filling dry?',
       a: 'The lamb was probably too lean. A little fat in the mince keeps the filling juicy. So does the tablespoon of water, and mixing it all in one direction until it turns slightly sticky and holds together.',
+    },
+    {
+      q: 'Can you make dumpling filling the day before?',
+      a: "Yes, it's fine to. Keep it covered in the fridge and wrap when you're ready to cook. Once they're folded, cook or freeze them within about 30 minutes, so the wrappers don't go soggy.",
     },
     {
       q: 'How do you stop dumplings sticking to the steamer?',
