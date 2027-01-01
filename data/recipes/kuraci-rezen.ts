@@ -110,7 +110,6 @@ const recipe: RecipeInput = {
   ],
 
   tips: [
-    'Do not skip the oil in the egg. It keeps the coat supple, which is what lets steam lift it off the meat into those waves.',
     'Use enough oil for the schnitzel to float. In a thin film the crumb sticks to the pan and tears when you turn it.',
   ],
 

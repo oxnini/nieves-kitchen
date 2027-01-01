@@ -102,11 +102,6 @@ const recipe: RecipeInput = {
     'A wire rack set over a tray, for draining and keeping the placky warm. Kitchen paper steams the underside soft. The rack from your grill pan works just as well.',
   ],
 
-  tips: [
-    'Wring the potatoes harder than feels necessary. Water is what turns placky soggy and makes the oil spit, and a properly squeezed potato needs far less flour to hold together.',
-    'Get the oil properly hot before each batch. If the batter does not sizzle hard the moment it lands, the placky drink the oil instead of frying in it.',
-  ],
-
   notes: [
     'Potatoes: floury ones such as Maris Piper or King Edward.',
     'Gluten-free: swap the flour for 3 tablespoons of potato starch or cornflour and let the batter sit for 5 minutes before frying. The goulash itself has no gluten.',
