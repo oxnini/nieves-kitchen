@@ -83,11 +83,14 @@ two others pointing to it.
 
 1. `npm run recipes:search -- <slug>` shows what Google will show and what is missing.
 2. `npm run recipes:copy -- <slug>`, `npm run typecheck` and `npm test`.
-3. Show Nieves the questions and answers in full, which tips moved, which lines are from a source and not from
+3. `git diff origin/main -- data/recipes | grep '^-'` prints every line taken out of a recipe. For each tip or note in
+   it, point to where each of its details now lives. Anything with no new home goes back before you publish. An empty
+   list is the normal result.
+4. Show Nieves the questions and answers in full, which tips moved, which lines are from a source and not from
    cooking, and the Google name. Wait for a yes. Coming from `writerecipe` or `addcooked`, this is part of their one
    message.
-4. After the yes: code goes live with the push; a changed recipe file also needs `npm run seed:recipes`.
-5. Offer to ask Google to read the page again: Search Console, URL inspection, Request indexing.
+5. After the yes: code goes live with the push; a changed recipe file also needs `npm run seed:recipes`.
+6. Offer to ask Google to read the page again: Search Console, URL inspection, Request indexing.
 
 Look again with `sitecheck` after four weeks. Sooner says nothing.
 
@@ -123,4 +126,5 @@ Checked January 2027, in Google's own guide to AI search and studies of which pa
 > Yes, if you dry it first. Cook it with a little less water than usual, spread it on a tray for 10 minutes, then
 > chill it uncovered for at least 1 hour. Straight from the pan it's too soft and wet, so it steams and clumps.
 
-The tip that explained why day-old rice fries was deleted: the answer now says it.
+The old tip also said a night in the fridge firms and dries the grains. The answer above lost that, so it had to be put
+back. Either the answer carries the whole tip, or the tip stays.
