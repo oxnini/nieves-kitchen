@@ -3,6 +3,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { QUESTIONS } from '../data/questions';
 import { checkCopy, words } from './lib/copy-check';
 import type { RecipeInput } from '../data/recipes/_types';
 
@@ -22,9 +23,9 @@ async function main() {
       continue;
     }
     const r = await load(file);
-    const issues = checkCopy(r);
     const method = words(r.steps.flatMap((g) => g.items).join(' '));
     const name = file.split('/').pop()!.replace(/\.ts$/, '');
+    const issues = checkCopy(r, QUESTIONS[name]);
     console.log(`${issues.length ? '✗' : '✓'} ${name}: ${issues.length} issue(s), method ${method} words`);
     if (args.length) for (const i of issues) console.log(`    ${i.rule.padEnd(7)} ${i.where}: ${i.detail}`);
     if (issues.length) failed = true;

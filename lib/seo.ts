@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { collectionBySlug } from './collections';
 import { applyFilters, DEFAULT_FILTERS } from './filters';
+import { SEARCH_NAMES } from '@/data/search-names';
 import { formatMinutes } from './recipes/format';
 import { SITE_NAME } from './site';
 import type { Diet, Recipe, RecipeSummary } from './types';
@@ -37,11 +38,29 @@ export function pageMeta(path: string, title: string, description: string): Meta
   };
 }
 
-/** "halal" and "recipe" are what people type, and the name alone has neither. */
-export const recipeTitle = (r: Pick<Recipe, 'name'>) => `${r.name}, a halal recipe · ${SITE_NAME}`;
+const MEAT = /\b(beef|chicken|lamb|turkey|steak|mince|sujuk)\b/i;
+const NOT_MEAT = /\b(stock|broth|dripping|seasoning|optional)\b/i;
+const hasMeat = (r: Pick<Recipe, 'isVegetarian' | 'ingredients'>) =>
+  !r.isVegetarian && r.ingredients.some((g) => g.items.some((i) => MEAT.test(i.name) && !NOT_MEAT.test(i.name)));
+
+/** Google cuts a title at about this many characters. */
+export const TITLE_MAX = 60;
+
+/** What people type: the dish, by the name they know (data/search-names.ts),
+    "halal" where the meat makes it a real question, and "recipe". Google asks
+    for titles that do not all repeat the same words, and shows the site's name
+    above the title anyway, so that goes when there is no room. */
+export function recipeTitle(r: Pick<Recipe, 'id' | 'name' | 'isVegetarian' | 'ingredients'>): string {
+  const name = SEARCH_NAMES[r.id] ?? r.name;
+  const halal = hasMeat(r) && !/halal/i.test(name) && !name.includes('(') ? 'Halal ' : '';
+  const recipe = /\(| with(out)? /.test(name) ? '' : ' Recipe';
+  const title = `${halal}${name}${recipe}`;
+  const full = `${title} · ${SITE_NAME}`;
+  return full.length <= TITLE_MAX ? full : title;
+}
 
 export function recipeDescription(r: Pick<Recipe, 'quote' | 'time' | 'servings' | 'nutrition'>): string {
-  const facts = [`Ready in ${formatMinutes(r.time.total)}`, `serves ${r.servings}`, r.nutrition.calories ? `${r.nutrition.calories} calories each` : null];
+  const facts = [`Halal, ready in ${formatMinutes(r.time.total)}`, `serves ${r.servings}`, r.nutrition.calories ? `${r.nutrition.calories} calories each` : null];
   return `${r.quote.trim()} ${facts.filter(Boolean).join(', ')}.`;
 }
 

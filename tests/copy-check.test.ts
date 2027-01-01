@@ -49,3 +49,10 @@ test('finds the same fact told twice, and leaves different facts alone', () => {
     [],
   );
 });
+
+test('an answer may repeat the method, but not a tip', () => {
+  const a = 'Fry the beef over high heat for 1 minute, until browned underneath.';
+  assert.deepEqual(checkCopy(good, [{ q: 'How long do you fry it?', a }]), []);
+  const tip = 'Freeze the steak for 20 minutes and it slices far more easily.';
+  assert.deepEqual(checkCopy(good, [{ q: 'How do you slice it thinly?', a: tip }]).map((i) => i.rule), ['repeat']);
+});

@@ -1,4 +1,5 @@
 import 'server-only';
+import { QUESTIONS } from '@/data/questions';
 import { landedPantryPlates } from '@/lib/pantry/landed';
 import { dbToRecipe } from '@/lib/types';
 import { getCatalogue } from './catalogue';
@@ -16,6 +17,7 @@ export async function recipePageData(slug: string) {
     recipe,
     pantry: landedPantryPlates(recipe.featuredIngredients),
     ratings,
+    questions: QUESTIONS[slug] ?? [],
     related: catalogue ? relatedTo(catalogue, slug) : undefined,
   };
 }
