@@ -129,9 +129,6 @@ const recipe: RecipeInput = {
   ],
 
   tips: [
-    'Day-old rice fries because a night in the fridge firms the grains and dries their surface. Fresh, warm rice is soft and wet, so it steams and clumps together in the pan.',
-    'Using leftover rice? Only if it went into the fridge within an hour of cooking, and fry it within a day.',
-    'Do not double the recipe in one go. 500g of rice is about as much as a home wok or a big frying pan can fry rather than steam. For four, cook it in two batches.',
     'Be generous with the green chili and coriander. This is meant to taste green.',
   ],
 

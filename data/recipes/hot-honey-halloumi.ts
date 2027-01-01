@@ -97,10 +97,7 @@ const recipe: RecipeInput = {
     'Mix the honey and get the plates out before you fry. The pan part takes about 7 minutes, and the honey only goes in at the very end.',
 
   tips: [
-    'Don\'t skip the drying. Even a little water makes the slices spit and steam, and they come out pale.',
-    'If a slice sticks, give it another 30 seconds. Once a crust has formed, it lets go by itself.',
     'Taste the honey before it goes in. Want more heat? Add another pinch of flakes. Too sweet? A few more drops of lemon.',
-    'Cook it last, just before you eat. Halloumi firms up and turns squeaky as it cools.',
   ],
 
   notes: [
