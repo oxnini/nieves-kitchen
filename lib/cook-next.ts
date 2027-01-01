@@ -29,7 +29,10 @@ export const COOK_NEXT: Record<string, { slug: string; reason: string }[]> = {
   'honey-soy-salmon': [{ slug: 'salmon-rice-bowl', reason: 'Made for a leftover fillet of this.' }],
   'salmon-rice-bowl': [{ slug: 'honey-soy-salmon', reason: 'Cook one extra fillet for this bowl.' }],
   'slovak-beef-goulash': [{ slug: 'zemiakove-placky', reason: 'Crisp potato pancakes to ladle it over.' }],
-  'zemiakove-placky': [{ slug: 'slovak-beef-goulash', reason: 'The stew to ladle over the top.' }],
+  'zemiakove-placky': [
+    { slug: 'slovak-beef-goulash', reason: 'The stew to ladle over the top.' },
+    { slug: 'slovak-langos', reason: 'Also Slovak and garlicky, this time a fried dough.' },
+  ],
   'slovak-langos': [{ slug: 'zemiakove-placky', reason: 'Also Slovak, garlicky and fried until crisp.' }],
   'kuraci-rezen': [{ slug: 'chicken-katsu', reason: 'The Japanese breaded cutlet, with curry.' }],
   'chicken-katsu': [{ slug: 'kuraci-rezen', reason: 'The Slovak breaded cutlet, with potato salad.' }],

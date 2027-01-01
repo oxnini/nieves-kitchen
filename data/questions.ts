@@ -59,4 +59,116 @@ export const QUESTIONS: Record<string, RecipeQuestion[]> = {
       a: 'I have it as a quick side, or put it into wraps or a salad. For wraps, go for thick yogurt, tomato, cucumber and herbs: something cool next to the salt and the chili.',
     },
   ],
+  'kuraci-rezen': [
+    {
+      q: 'How do you get schnitzel to puff up?',
+      a: "Use fine breadcrumbs, don't press them on, and give the schnitzel about 1cm of hot oil to float in. Swirl the pan or spoon oil over the top, and the steam lifts the crust off the meat. A tablespoon of oil beaten into the egg helps too, because it keeps the coating supple.",
+    },
+    {
+      q: 'Why does the coating fall off my schnitzel?',
+      a: 'The chicken was probably salted or coated too early. Salt draws out water, and the crumbs slide off a wet surface. Season it just before coating, shake off the extra flour, and turn it with a fish slice and tongs, never a fork.',
+    },
+    {
+      q: 'Can you prepare schnitzel in advance?',
+      a: "Yes. We've breaded them in advance and it works well. The crust doesn't puff up in the same way, but it still tastes great. Keep them in the fridge until you fry. If you want the puff, leave the flour, egg and crumbs until the oil is hot.",
+    },
+    {
+      q: 'Can you use panko for schnitzel?',
+      a: 'Yes, we use it a lot of the time. Panko gives you a spikier, crunchier crust that stays flatter, while fine breadcrumbs make the thin, airy shell that puffs. Coat and fry it in the same way.',
+    },
+    {
+      q: 'What is the difference between schnitzel and katsu?',
+      a: 'Mostly what comes with them. Katsu is always in panko, and I serve [my chicken katsu](/recipes/chicken-katsu) with rice and curry sauce. Schnitzel is classically in fine breadcrumbs, and this one comes with lemon and a cold potato salad.',
+    },
+  ],
+  'zemiakove-placky': [
+    {
+      q: 'Why are my potato pancakes falling apart?',
+      a: "There's too much water in the batter, or not enough starch. Wring the grated potato harder than feels necessary, then scrape the white starch from the bottom of the bowl back in. Use floury potatoes, and if the first one still breaks, stir in another tablespoon of flour.",
+    },
+    {
+      q: 'Why are my potato pancakes not crispy?',
+      a: "Usually the oil isn't hot enough, or they're too thick. If the batter doesn't sizzle hard the moment it lands, the pancakes drink the oil instead of frying in it. Aim for about 180°C, spread them no thicker than 5mm, and rest them on a rack.",
+    },
+    {
+      q: 'How do you stop grated potato going grey?',
+      a: "Don't leave it sitting out. Grated potato goes grey when it meets the air, so squeeze it, mix it and fry it straight away. A bit of grey is harmless, and you won't notice it once they're fried. Green is different: if a potato is green before you grate it, cut those parts away.",
+    },
+    {
+      q: 'Are potato pancakes the same as latkes?',
+      a: 'Nearly. Both are grated potato, egg and a little flour or something like it, fried until crisp. Latkes usually have onion in them. Zemiakové placky, the Slovak ones, get their flavour from garlic and a lot of dried marjoram.',
+    },
+  ],
+  'slovak-langos': [
+    {
+      q: 'Why is my lángos heavy or dense?',
+      a: "The dough was too dry, or it was rolled out. It should be sticky and soft, so don't add flour to make it neat. Stretch it by hand and never use a rolling pin, which presses out all the air the dough spent an hour making.",
+    },
+    {
+      q: 'Why is my lángos greasy?',
+      a: "The oil wasn't hot enough. At 180 to 190°C the outside crisps before the dough can soak up much oil. Fry one at a time, and let the oil heat back up before the next one goes in.",
+    },
+    {
+      q: 'Can you make lángos in the air fryer?',
+      a: "Other cooks do, but it won't taste fried. Shape it the same way, brush both sides with oil and cook it at 200°C for 6 to 8 minutes, until golden. Brush on the garlic water while it's hot.",
+    },
+    {
+      q: 'Is lángos halal?',
+      a: "This one is: the dough is flour, yeast and milk, and it's fried in sunflower oil. If you're buying it from a stall, ask what it's fried in. It's mostly vegetable oil now, but it used to be lard. If you want cheese on top, check that too, since some is made with animal rennet.",
+    },
+  ],
+  'slovak-beef-goulash': [
+    {
+      q: 'Why is my goulash bitter?',
+      a: "The paprika burned, or the onions did. Turn the heat off before the paprika goes in, stir it for 30 seconds, then add the beef and stock straight away. With the onions, lift out any black bits as you go. Once paprika is burnt you can't fix it, so start that part again.",
+    },
+    {
+      q: 'Why is the beef in my goulash tough?',
+      a: "It needs longer. Shin takes 2½ to 3 hours at a gentle simmer, and it stays chewy until quite near the end. Keep going until it breaks with a spoon, and keep the heat low, because boiling it hard won't get you there faster.",
+    },
+    {
+      q: 'How do you thicken goulash without flour?',
+      a: "With onions, and a lot of them. Nearly a kilo cooks down to a paste here and thickens the whole pot. Go easy on the stock at the start too, as it's easier to thin a goulash than to thicken one. Still runny? Simmer it with the lid off for 15 to 20 minutes.",
+    },
+    {
+      q: 'Can you make goulash in a slow cooker?',
+      a: "Yes, but do the onions, beef and paprika in a pan first, because a slow cooker won't brown them. Use about 500ml of stock instead of 750ml, since hardly any of it cooks away, and give it 8 to 9 hours on low. Stir in the garlic, vinegar and last of the marjoram at the end.",
+    },
+  ],
+  'uyghur-lamb-polo': [
+    {
+      q: 'What is Uyghur polo?',
+      a: "It's a one-pot lamb pilaf from Xinjiang, with carrots, onions and cumin, and the rice steamed on top in the lamb broth. In Chinese it's called zhuafan (抓饭), which means \"grabbed rice\", because it was traditionally eaten with the hands.",
+    },
+    {
+      q: 'Why is my polo rice mushy?',
+      a: "There was too much liquid. Skim the fat off the broth before you measure it, because floating fat makes the jug read wrong, then use 400ml for 350g of jasmine rice. Don't stir once the rice is in, and keep the lid on until it has rested.",
+    },
+    {
+      q: 'Do you need to soak the rice for polo?',
+      a: "Not for this one. Rinse it until the water runs clear, then let it drain. The 400ml of broth is measured for rice that hasn't been soaked, so soaked rice would come out too wet.",
+    },
+    {
+      q: 'What do you serve with polo?',
+      a: 'A sharp salad of tomato, raw red onion and green chili. The lamb and rice are rich, and they want something bright beside them.',
+    },
+  ],
+  'xinjiang-lamb-dumplings': [
+    {
+      q: 'How long do you steam lamb dumplings?',
+      a: "About 12 minutes over boiling water. From frozen, give them a couple of minutes more, and don't thaw them first. Cut one open to check: there should be no pink left in the middle.",
+    },
+    {
+      q: 'Why is my dumpling filling dry?',
+      a: 'The lamb was probably too lean. A little fat in the mince keeps the filling juicy. So does the tablespoon of water, and mixing it all in one direction until it turns slightly sticky and holds together.',
+    },
+    {
+      q: 'Can you make dumpling filling the day before?',
+      a: "Yes, it's fine to. Keep it covered in the fridge and wrap when you're ready to cook. Once they're folded, cook or freeze them within about 30 minutes, so the wrappers don't go soggy.",
+    },
+    {
+      q: 'How do you stop dumplings sticking to the steamer?',
+      a: 'Line the basket, or brush it with a little oil, and leave a small gap between the dumplings. Skip that and they weld themselves to the basket.',
+    },
+  ],
 };

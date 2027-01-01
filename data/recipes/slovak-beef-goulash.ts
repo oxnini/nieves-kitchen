@@ -113,7 +113,6 @@ const recipe: RecipeInput = {
   ],
 
   tips: [
-    'Don\'t add too much stock at the start. It\'s easier to thin a goulash than to thicken one.',
     'Don\'t cut back on the oil. Paprika needs fat to give up its colour and flavour.',
     'Crush the caraway with the side of a knife, so it flavours the whole pot.',
   ],

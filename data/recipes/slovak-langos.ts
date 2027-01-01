@@ -99,7 +99,6 @@ const recipe: RecipeInput = {
 
   tips: [
     'No thermometer? Drop in a small scrap of dough. It should sink briefly, then rise and sizzle steadily within about a second. Instant furious bubbling means the oil is too hot, sluggish means too cool.',
-    'Never a rolling pin. It presses out the air the rise created, which is the entire reason the dough was left to prove.',
     'Oil your hands rather than flouring the worktop when you are stretching. Extra flour at this stage stiffens the dough and fights you.',
   ],
 

@@ -100,7 +100,7 @@ const recipe: RecipeInput = {
   attribution: "A Nieves's Kitchen take on a Slovak classic",
 
   headnoteIngredients:
-    'Buy the chicken from a halal butcher. Use fine dried breadcrumbs, the plain sandy kind, not panko. Fine crumbs make a compact shell that traps steam and puffs, while panko gives a spikier, flatter crust. For the salad you want waxy potatoes, which hold a clean slice, and the sweet-sour gherkins sold in jars. Viennese kitchens traditionally fry in clarified butter, which you will find in the variations. Sunflower oil gives just as good a crust for far less. The potato salad makes a big family bowl, about twice what goes on the plates. The calories count one schnitzel and about 190g of salad each.',
+    'Buy the chicken from a halal butcher. For a crust that puffs, use fine dried breadcrumbs, the plain sandy kind. They make a compact shell that traps the steam. We often use panko too. For the salad you want waxy potatoes, which hold a clean slice, and the sweet-sour gherkins sold in jars. Viennese kitchens traditionally fry in clarified butter, which you will find in the variations. Sunflower oil gives just as good a crust for far less. The potato salad makes a big family bowl, about twice what goes on the plates. The calories count one schnitzel and about 190g of salad each.',
   headnoteInstructions:
     'Make the potato salad first, so it can sit in the fridge while you make the schnitzel. If you have time, make it the day before: it is better after a night. The schnitzel takes about 40 minutes: pound the chicken, set up the three plates, get the oil hot, then coat each cutlet only just before it goes into the pan. Breaded cutlets left waiting glue their crumbs down flat and will not puff.',
 
@@ -110,7 +110,6 @@ const recipe: RecipeInput = {
   ],
 
   tips: [
-    'Do not skip the oil in the egg. It keeps the coat supple, which is what lets steam lift it off the meat into those waves.',
     'Use enough oil for the schnitzel to float. In a thin film the crumb sticks to the pan and tears when you turn it.',
   ],
 

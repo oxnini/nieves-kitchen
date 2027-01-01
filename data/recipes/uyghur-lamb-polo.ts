@@ -104,7 +104,7 @@ const recipe: RecipeInput = {
   quote:
     'Slow-braised lamb shoulder over cumin-scented rice and sweet carrots. Measure the broth properly and the rice stays fluffy, not wet.',
   description:
-    'Xinjiang style polo is the one-pot cousin of Uzbek plov, and the dish I reach for when I want the house to smell like cumin for the rest of the day. Bone-in lamb gives everything it has to the broth, and the broth cooks the rice. The cumin is whole, never ground, and there\'s a heavy hand of white pepper. The rice comes out fragrant and separate, not sticky.',
+    'Xinjiang style polo is a lamb pilaf, the one-pot cousin of Uzbek plov, and the dish I reach for when I want the house to smell like cumin for the rest of the day. Bone-in lamb gives everything it has to the broth, and the broth cooks the rice. The cumin is whole, never ground, and there\'s a heavy hand of white pepper. The rice comes out fragrant and separate, not sticky.',
   attribution: 'A Nieves\'s Kitchen original',
   headnoteIngredients:
     'There\'s no oil anywhere in this recipe. A fatty shoulder gives off more than enough to sear itself and cook the onions, and that fat is half the flavour.',
@@ -117,10 +117,8 @@ const recipe: RecipeInput = {
   ],
 
   tips: [
-    'Always skim before you measure. Floating fat makes the jug read high, and that\'s how polo turns out wet.',
     'Rice a little dry for your taste? Go up to 450ml of broth next time, not all the way to 1:1 with the rice.',
     'Splitting the carrots is worth it. The braised half goes soft and sweet, and the half under the rice keeps some bite.',
-    'Serve it with a sharp salad of tomato, raw red onion and green chili. The dish is rich and wants something bright beside it.',
     'Leftover broth makes an excellent noodle soup, or your next pot of rice. Use it within 3 days or freeze it.',
     'Save the skimmed fat for roast potatoes. Get the tray smoking hot before the parboiled potatoes go in. They\'ll taste of cumin too.',
   ],

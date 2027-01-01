@@ -19,7 +19,7 @@ export const SEARCH_NAMES: Record<string, string> = {
   'spanish-tortilla': 'Spanish Tortilla (Tortilla de Patatas)',
   talbina: 'Talbina (Barley Porridge)',
   'turkish-eggs': 'Turkish Eggs with Garlic Yogurt',
-  'uyghur-lamb-polo': 'Uyghur Polo (One-Pot Lamb and Rice)',
+  'uyghur-lamb-polo': 'Uyghur Lamb Pilaf (Polo)',
   'yam-talay': 'Yam Talay (Thai Seafood Salad)',
   'zemiakove-placky': 'Zemiakové Placky (Slovak Potato Pancakes)',
 };
