@@ -58,6 +58,7 @@ export const COOK_NEXT: Record<string, { slug: string; reason: string }[]> = {
   'turkish-eggs': [
     { slug: 'shakshuka', reason: 'Eggs and tomatoes again, all in one pan.' },
     { slug: 'hot-honey-halloumi', reason: 'Another quick one with yogurt and chili.' },
+    { slug: 'beef-doner', reason: 'Garlic yogurt again, with crisp ribbons of beef.' },
   ],
   'kimchi-fried-rice': [
     { slug: 'egg-fried-rice', reason: 'Leftover rice again, without the kimchi.' },
@@ -113,7 +114,10 @@ export const COOK_NEXT: Record<string, { slug: string; reason: string }[]> = {
     { slug: 'dumpling-lasagna', reason: 'Layers again, made with dumpling wrappers.' },
     { slug: 'beef-cottage-pie', reason: 'Beef mince again, under potato.' },
   ],
-  'halal-full-english': [{ slug: 'shakshuka', reason: 'Eggs for breakfast again, all in one pan.' }],
+  'halal-full-english': [
+    { slug: 'shakshuka', reason: 'Eggs for breakfast again, all in one pan.' },
+    { slug: 'sunday-roast-chicken', reason: 'Another British classic, made halal.' },
+  ],
   'french-toast': [{ slug: 'talbina', reason: 'Another warm breakfast, ready in 10 minutes.' }],
   talbina: [
     { slug: 'congee', reason: 'Another warm bowl, made with leftover rice.' },

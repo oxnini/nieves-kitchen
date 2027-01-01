@@ -198,6 +198,10 @@ export const QUESTIONS: Record<string, RecipeQuestion[]> = {
       q: 'Why is my congee watery?',
       a: 'It probably needs longer. For the first 25 minutes it looks like rice sitting in water, then it thickens quickly. Keep it at a steady simmer with the lid off, and give it another 5 to 10 minutes before you worry.',
     },
+    {
+      q: 'Can you make congee in a rice cooker?',
+      a: "Yes, I've done it. Use 1 part raw rice to 8 parts water and the porridge or congee setting, and stay below the porridge line, because it bubbles up. It takes 1 to 2 hours, depending on the cooker. Leftover rice works too, with about 4 parts water. With no porridge setting, make a small batch, leave the lid open and stay close by.",
+    },
   ],
   'harissa-beef-tagine': [
     {
@@ -257,6 +261,110 @@ export const QUESTIONS: Record<string, RecipeQuestion[]> = {
     {
       q: 'Why put mayonnaise on a grilled cheese?',
       a: 'It browns more evenly than butter and spreads straight from the jar without tearing the bread. It goes on the outside only. The inside gets garlic butter, which keeps the bread from going soft under the filling.',
+    },
+  ],
+  'halal-full-english': [
+    {
+      q: 'What is in a halal full English breakfast?',
+      a: "Turkey or halal beef rashers in place of pork bacon, with eggs, mushrooms, tomatoes, baked beans and toast. Mine has homemade hash browns too. Halal beef sausages or sujuk are extras, and there's no black pudding.",
+    },
+    {
+      q: 'What order do you cook a full English in?',
+      a: 'Start with whatever takes longest: sausages and hash browns, then the tomatoes, then the mushrooms and rashers. Those all wait in a low oven, at 100°C (80°C fan), while the beans warm. Eggs and toast go last.',
+    },
+    {
+      q: 'Can you cook a full English in an air fryer?',
+      a: "Part of it. The hash browns do best there: 20 to 25 minutes at 200°C, shaken every 5. I'd keep the tomatoes and any sausages in the oven and use a frying pan for the rest, because a crowded basket steams instead of browning.",
+    },
+  ],
+  'beef-doner': [
+    {
+      q: 'Can you make a doner kebab at home without a spit?',
+      a: 'Yes, in an ordinary oven. Roll seasoned beef mince out thin, roll it up inside baking paper and roast it for 20 minutes. It unrolls as thin sheets, which you slice into ribbons and crisp under the grill for 3 to 5 minutes.',
+    },
+    {
+      q: 'What is doner meat made of?',
+      a: "In the UK it's usually minced lamb or beef, seasoned and pressed into a big cone. In Turkey it's often stacked slices of meat instead. Mine is beef mince with onion juice, garlic, yogurt, harissa, cumin, coriander, paprika and oregano.",
+    },
+    {
+      q: 'What is the difference between doner, shawarma and gyros?',
+      a: 'All three are meat stacked on a turning spit and shaved off as it browns. Döner is Turkish, shawarma comes from the Levant and uses more warm spices, and [gyros](/recipes/chicken-gyros) is Greek, with oregano and tzatziki.',
+    },
+    {
+      q: 'Can you reheat doner meat?',
+      a: "Yes, once, until it's steaming hot all the way through. Use a hot, dry pan or the air fryer, because a microwave makes it soft. Homemade döner can go in the freezer too, and straight from there into the pan.",
+    },
+  ],
+  'chicken-katsu': [
+    {
+      q: 'What is katsu curry sauce made of?',
+      a: 'Onion, carrot, garlic and ginger, thickened with Japanese curry roux, which is a block of flour, fat and spices. Some blocks contain animal fat or meat extract, so look for a halal one. You can also make it with flour, curry powder and garam masala, and the amounts are in the variations.',
+    },
+    {
+      q: 'Can you make chicken katsu in an air fryer?',
+      a: "Yes, and it's how I usually make it. Toast the panko in a little oil first, because it barely browns in there on its own. Then cook at 200°C for 12 to 15 minutes, turning once, and spray both sides well.",
+    },
+    {
+      q: 'Why does the breadcrumb fall off chicken katsu?',
+      a: 'Usually the chicken was wet, or had too much flour on it. Pat it dry, shake off the extra flour and press the panko on firmly. Then leave the cutlets alone for 10 minutes before you cook them, and turn them only once.',
+    },
+    {
+      q: 'What is the difference between katsu and schnitzel?',
+      a: 'Mostly the crumb and what goes with it. Katsu is coated in big, flaky panko and served with curry or tonkatsu sauce. Schnitzel usually has a finer crumb, and comes with lemon or potatoes. I make a [Slovak one](/recipes/kuraci-rezen) too.',
+    },
+  ],
+  'korean-smash-burger': [
+    {
+      q: 'How long do you cook a smash burger?',
+      a: "About 3 to 4 minutes in all. Give the first side 2 to 2½ minutes, until the edges are deep brown and frilly, then flip and cook for 1 minute more. Check there's no pink left in the middle.",
+    },
+    {
+      q: 'Do you need a burger press for smash burgers?',
+      a: "No. A spatula or the base of a small saucepan does it, with a square of baking parchment between it and the beef. Lean on it for a slow count of ten, so the patty doesn't spring back.",
+    },
+    {
+      q: 'Why do smash burgers stick to the pan?',
+      a: "They're meant to, at first. That's the crust forming. Wait until the edges are deep brown, then scrape hard underneath with a stiff metal spatula so the crust comes up with the burger. If you flip too early, it stays behind in the pan.",
+    },
+    {
+      q: 'What is a Korean burger?',
+      a: 'A burger with Korean flavours, usually gochujang, kimchi or beef seasoned like bulgogi. Mine is a smash burger with kimchi, charred spring onions, gochujang mayo and a crisp round of mozzarella.',
+    },
+  ],
+  'classic-lasagna': [
+    {
+      q: 'What can I use instead of béchamel in lasagna?',
+      a: "You don't have to replace it. I just use mozzarella, between the layers and on top, and keep the tomato and beef sauce loose enough to cook the pasta. If you miss something creamy, ricotta is the usual swap.",
+    },
+    {
+      q: 'Do you need to boil lasagna sheets first?',
+      a: "Usually not. Most dried sheets go in as they are and soften in the sauce, which is why it can't be too dry. Check the packet, because some need a soak in hot water first.",
+    },
+    {
+      q: 'Can you freeze lasagna?',
+      a: "Yes, baked or unbaked, for up to 3 months. Let it cool, cover it tightly and freeze it. Defrost it overnight in the fridge, then put it in the oven until it's steaming hot in the middle.",
+    },
+    {
+      q: 'Why is my lasagna watery?',
+      a: "Either the sauce was too thin, the fresh mozzarella was wet, or it was cut too soon. Simmer the sauce until it's thick but still loose, pat fresh mozzarella dry, and let the lasagna rest for 10 minutes before you slice it.",
+    },
+  ],
+  'sunday-roast-chicken': [
+    {
+      q: 'How long does a whole chicken take to roast?',
+      a: "At 220°C (200°C fan), about 65 minutes for a 1.6kg chicken and 75 minutes for 1.8kg. In a cooler oven, 200°C (180°C fan), allow about 45 minutes per kilo plus 20 minutes. Either way, it's done when the thickest part of the thigh reads 74°C.",
+    },
+    {
+      q: 'Can you roast chicken and potatoes at the same time?',
+      a: 'Yes. The chicken goes in first, and the potatoes join it about 30 minutes later in their own tin, on the shelf above. When the chicken comes out to rest, turn the oven up and give them another 15 to 20 minutes.',
+    },
+    {
+      q: 'How do you make gravy from roast chicken juices?',
+      a: 'Leave about 2 tablespoons of fat in the tin with the juices, and stir in 2 tablespoons of flour over a medium heat. Add 500ml of hot stock a little at a time, let it bubble for 5 to 8 minutes, then strain it.',
+    },
+    {
+      q: 'Should you cover a chicken with foil when roasting?',
+      a: "Not while it roasts, because foil traps steam and the skin goes soft. If the top is getting too dark before the middle is cooked, lay a piece loosely over it. Once it's out, rest it under loose foil as well.",
     },
   ],
 };
