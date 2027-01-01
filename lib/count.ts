@@ -20,10 +20,25 @@ export function searchDetail(query: string): string | null {
   return q.length < 3 || q.length > 60 || PERSONAL.test(q.replace(/[\s()+.-]/g, '')) ? null : q;
 }
 
+const OFF_KEY = 'nieves-count';
+
+/** True in a browser that asked to be left out of every count, by opening any
+    page with ?count=off. Meant for the cook's own devices. */
+export function countingOff(): boolean {
+  try {
+    const asked = new URLSearchParams(window.location.search).get('count');
+    if (asked === 'off') localStorage.setItem(OFF_KEY, 'off');
+    if (asked === 'on') localStorage.removeItem(OFF_KEY);
+    return localStorage.getItem(OFF_KEY) === 'off';
+  } catch {
+    return false; // storage is blocked
+  }
+}
+
 export function count(name: CountName, detail: string): void {
   if (typeof window === 'undefined') return;
   // Only the real site: previews and local work would spoil the numbers.
-  if (window.location.hostname !== new URL(SITE_URL).hostname || navigator.webdriver) return;
+  if (window.location.hostname !== new URL(SITE_URL).hostname || navigator.webdriver || countingOff()) return;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return;

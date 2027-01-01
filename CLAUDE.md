@@ -124,7 +124,7 @@ Tables:
 - `public.recipes` — anon-readable SELECT policy (`to anon, authenticated using (true)`); no write policy, so writes only happen via the service role (`seed:recipes`).
 - `public.passport_stamps` — RLS scoped to `auth.uid()` for select/insert/delete, plus the rate-limit trigger above.
 - `public.recipe_ratings` — one row per cook per recipe, only for a recipe they have stamped (RLS), and deleted with their last stamp of it. Cooks have no right to write `comment_status`; the owner approves a comment by setting it to `approved` in the Table Editor. Visitors read only through `recipe_ratings_public(slug)`, which never returns user ids.
-- `public.site_counts` — daily totals (day, name, detail, n), nothing about who. No policies: visitors only call `count_event()`, which adds one and refuses unknown recipes and anything like an email or phone number. `lib/count.ts` sends only from the live address; `hooks/useCountMiss.ts` counts searches that found nothing, never "no X" searches (allergies). Not Vercel events: the free plan has none.
+- `public.site_counts` — daily totals (day, name, detail, n), nothing about who. No policies: visitors only call `count_event()`, which adds one and refuses unknown recipes and anything like an email or phone number. `lib/count.ts` sends only from the live address; Opening any page with `?count=off` leaves that browser out of these and of Vercel's visits (`components/VisitCounts.tsx`). `hooks/useCountMiss.ts` counts searches that found nothing, never "no X" searches (allergies). Not Vercel events: the free plan has none.
 
 **Breakfast** (`lib/meals.ts`): a category of its own, and the Breakfast filter also takes mains and puddings named there.
 
