@@ -55,7 +55,9 @@ whether you need a wok. What do you use?" Two at most.
 | A different dinner | `variations` |
 | Why something goes wrong, can I, what with | `data/questions.ts` |
 
-If a tip already says it, **move the tip**: delete it there and answer the question with her words. An answer may
+**Leave her tips alone by default.** Delete one only when the answer says everything in it, every reason and side detail
+included, and check that line by line against the old tip. If one detail doesn't fit the answer, the tip stays and the
+answer covers something else. Show her each tip you move beside the answer that replaces it. An answer may
 repeat a time or temperature from the method, because its reader came from a search. It may not repeat a tip or note.
 
 ## 4. Write

@@ -18,7 +18,7 @@ export const QUESTIONS: Record<string, RecipeQuestion[]> = {
   'egg-fried-rice': [
     {
       q: 'Can you make egg fried rice with fresh rice?',
-      a: "Yes, if you dry it first. Cook it with a little less water than usual, spread it on a tray for 10 minutes, then chill it uncovered for at least 1 hour. Straight from the pan it's too soft and wet, so it steams and clumps.",
+      a: "Yes, if you dry it first. Day-old rice fries so well because a night in the fridge firms and dries the grains. For fresh, cook it with a little less water than usual, spread it on a tray for 10 minutes, then chill it uncovered for at least 1 hour. Straight from the pan it's too soft and wet, so it steams and clumps.",
     },
     {
       q: 'Why is my egg fried rice mushy or sticky?',
@@ -84,7 +84,7 @@ export const QUESTIONS: Record<string, RecipeQuestion[]> = {
   'zemiakove-placky': [
     {
       q: 'Why are my potato pancakes falling apart?',
-      a: "There's too much water in the batter, or not enough starch. Wring the grated potato harder than feels necessary, then scrape the white starch from the bottom of the bowl back in. Use floury potatoes, and if the first one still breaks, stir in another tablespoon of flour.",
+      a: "There's too much water in the batter, or not enough starch. Wring the grated potato harder than feels necessary, then scrape the white starch from the bottom of the bowl back in. Use floury potatoes, and if the first one still breaks, stir in another tablespoon of flour. Well-squeezed potato needs far less of it, and the oil spits less too.",
     },
     {
       q: 'Why are my potato pancakes not crispy?',
@@ -160,7 +160,7 @@ export const QUESTIONS: Record<string, RecipeQuestion[]> = {
     },
     {
       q: 'Why is my dumpling filling dry?',
-      a: 'The lamb was probably too lean. A little fat in the mince keeps the filling juicy. So does the tablespoon of water, and mixing it all in one direction until it turns slightly sticky and holds together.',
+      a: 'The lamb was probably too lean. A little fat in the mince keeps the filling juicy, though leaner mince still tastes good. So does the tablespoon of water, and mixing it all in one direction until it turns slightly sticky and holds together.',
     },
     {
       q: 'Can you make dumpling filling the day before?',
@@ -169,6 +169,94 @@ export const QUESTIONS: Record<string, RecipeQuestion[]> = {
     {
       q: 'How do you stop dumplings sticking to the steamer?',
       a: 'Line the basket, or brush it with a little oil, and leave a small gap between the dumplings. Skip that and they weld themselves to the basket.',
+    },
+  ],
+  talbina: [
+    {
+      q: 'Is talbina the same as barley porridge?',
+      a: "It's one kind of barley porridge. Talbina is made from finely ground barley flour, so it's smooth and creamy and cooks in minutes. Porridge made from barley flakes or whole grains is chewier and takes longer. There are no oats in it.",
+    },
+    {
+      q: 'How long does talbina take to cook?',
+      a: 'About 10 minutes from start to finish, and only 3 of those are simmering. Take it off the heat while it still looks a little loose, because it keeps thickening in the bowl.',
+    },
+    {
+      q: 'Why is my talbina lumpy?',
+      a: "The milk was probably hot, or it all went in at once. Start with cold milk and the pan off the heat, and whisk it in a little at a time until it's smooth. Then keep whisking as it warms, and get into the corners, where it thickens first.",
+    },
+  ],
+  congee: [
+    {
+      q: 'What is the rice to water ratio for congee?',
+      a: "For cooked rice, use about four times its weight in liquid: 1.6 litres for 400g here. Raw rice needs more, about 8 parts liquid to 1 part rice by volume. It looks like far too much at first, and it isn't.",
+    },
+    {
+      q: 'Is congee just overcooked rice?',
+      a: 'More or less, but on purpose. The rice simmers in so much water that the grains break down and thicken it, so you get something silky that falls off the spoon in a slow ribbon. Overcooked rice is only soft rice.',
+    },
+    {
+      q: 'Why is my congee watery?',
+      a: 'It probably needs longer. For the first 25 minutes it looks like rice sitting in water, then it thickens quickly. Keep it at a steady simmer with the lid off, and give it another 5 to 10 minutes before you worry.',
+    },
+  ],
+  'harissa-beef-tagine': [
+    {
+      q: 'What cut of beef is best for a tagine?',
+      a: "Stewing or braising beef, such as chuck or shin. Those cuts start out tough and turn soft with slow cooking, while lean steak just dries out. Cut it into 3 to 4cm chunks, so it's tender at the same time as the sauce is ready.",
+    },
+    {
+      q: 'How long does beef tagine take to cook?',
+      a: "About 2 to 2½ hours in the oven at 160°C (140°C fan). In a clay tagine on the hob, allow 2½ to 3 hours, and in a pressure cooker, 35 minutes. If the beef is still tough, it isn't ruined. It needs more time.",
+    },
+    {
+      q: 'Is beef tagine spicy?',
+      a: 'Not usually. Most tagines are warmly spiced rather than hot. Mine has harissa in it because I really like it, so start with half a teaspoon if you want it mild, or leave it out.',
+    },
+  ],
+  shakshuka: [
+    {
+      q: 'How long do the eggs take in shakshuka?',
+      a: "About 5 to 10 minutes on a low heat with the lid on. Start checking at 5. They're ready when the whites are solid right up to the yolks and the yolks still wobble. Then take the pan off the heat and leave it for 2 minutes.",
+    },
+    {
+      q: 'Why is my shakshuka watery?',
+      a: 'The sauce needed longer before the eggs went in. Simmer it until a spoon dragged across the pan leaves a trail that holds for a second. Fresh tomatoes hold more water than tinned, so they take longer.',
+    },
+    {
+      q: 'Can you make shakshuka in the oven?',
+      a: "Yes, for the eggs. Make the sauce on the hob in a pan that can go in the oven, add the eggs, then bake at 190°C (170°C fan) for 8 to 10 minutes, until the whites are just set. They keep cooking once they're out, so take them out early.",
+    },
+  ],
+  'turkish-eggs': [
+    {
+      q: 'What is the difference between Turkish eggs and shakshuka?',
+      a: 'Turkish eggs are poached in water and served on cool garlic yogurt with spiced butter. In [shakshuka](/recipes/shakshuka), the eggs cook in the tomato and pepper sauce itself. Mine has tomatoes too: slow-cooked with onions, and spooned over the yogurt.',
+    },
+    {
+      q: 'Can you use Greek yogurt for Turkish eggs?',
+      a: "Yes, a full-fat one works well. It's thicker than plain yogurt, so if it won't spread, stir in a teaspoon or two of water. Whichever you use, let it lose its fridge chill before the hot eggs go on.",
+    },
+    {
+      q: 'How do you stop poached eggs falling apart?',
+      a: 'Keep the water at a gentle simmer, because a hard boil tears the whites. Add a tablespoon of vinegar, crack each egg into a cup, and slide it in close to the water. Fresh eggs hold together best.',
+    },
+  ],
+  'potato-corn-soup-grilled-cheese': [
+    {
+      q: 'Can you make corn chowder without cream or bacon?',
+      a: "Yes, and this soup is very close to one. There's milk instead of cream, no bacon, and no flour either, because the mashed potatoes thicken it. If you want it richer, there's a version with cream in the variations.",
+    },
+    {
+      q: 'Why is my potato soup gluey?',
+      a: "The potatoes were worked too hard. Mash them by hand, 15 to 20 presses, and stop while you can still see pieces. A blender breaks up too much of the starch, and that's what turns it to glue.",
+    },
+    {
+      q: 'How do you stop milk curdling in soup?',
+      a: "Take the pot off the heat and let it stop bubbling before the milk goes in. If you're using lemon, stir it in before the milk, and don't let the soup boil again when you reheat it.",
+    },
+    {
+      q: 'Why put mayonnaise on a grilled cheese?',
+      a: 'It browns more evenly than butter and spreads straight from the jar without tearing the bread. It goes on the outside only. The inside gets garlic butter, which keeps the bread from going soft under the filling.',
     },
   ],
 };
